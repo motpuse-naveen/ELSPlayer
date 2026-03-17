@@ -8,8 +8,30 @@ export default class ControlsManager {
   init() {
     // hide native controls
     this.media.controls = false;
+    this.applyFallbackPoster();
     this.createControls();
     this.attachEvents();
+  }
+
+  applyFallbackPoster() {
+    if (this.player.type !== "video") return;
+
+    const posterMode = (this.media.getAttribute("data-poster") || "").toLowerCase();
+    const shouldUseFallback =
+      posterMode === "fallback" || posterMode === "default";
+
+    if (!shouldUseFallback) return;
+
+    // only apply fallback if poster is missing
+    if (this.media.getAttribute("poster")) return;
+
+    const svg = Icons.videoFallback;
+    if (!svg) return;
+
+    const encoded =
+      "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+
+    this.media.setAttribute("poster", encoded);
   }
 
   createControls() {

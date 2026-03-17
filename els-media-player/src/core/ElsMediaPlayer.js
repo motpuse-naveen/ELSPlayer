@@ -1,4 +1,5 @@
 import HlsAdapter from "../streaming/HlsAdapter"
+import { Icons } from "../ui/icons"
 export default class ElsMediaPlayer {
   constructor(media) {
     if (!media) {
@@ -37,6 +38,7 @@ export default class ElsMediaPlayer {
   init() {
     this.buildStructure();
     this.applyMediaTypeClass();
+    this.applyAudioFallbackArtwork();
     this.attachEvents();
 
     const source = this.detectSource();
@@ -57,6 +59,30 @@ export default class ElsMediaPlayer {
     } else if (this.type === "audio") {
       this.container.classList.add("els-audio");
     }
+  }
+
+  applyAudioFallbackArtwork() {
+    if (this.type !== "audio") return;
+    if (!this.wrapper) return;
+
+    const posterMode = (this.media.getAttribute("data-poster") || "").toLowerCase();
+    const shouldUseFallback =
+      posterMode === "fallback" || posterMode === "default";
+    if (!shouldUseFallback) return;
+
+    // Don't duplicate if init() is called more than once
+    if (this.wrapper.querySelector(".els-audio-fallback")) return;
+
+    const svg = Icons.audioFallback;
+    if (!svg) return;
+
+    const fallback = document.createElement("div");
+    fallback.className = "els-audio-fallback";
+    fallback.setAttribute("aria-hidden", "true");
+    fallback.innerHTML = svg;
+
+    // Insert above <audio> to behave like a poster area
+    this.wrapper.insertBefore(fallback, this.media);
   }
 
   buildStructure() {

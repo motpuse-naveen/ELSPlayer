@@ -209,4 +209,12 @@ export const Icons = {
   checkmark: `<svg class="els-icon els-check" width="16" height="16" viewBox="0 0 16 16">
       <path d="M2 8.5L6.5 13L14 3.5" stroke="currentColor" stroke-width="2" fill="none"/>
     </svg>`,
+  videoFallback: `<svg viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg">
+      <rect width="160" height="90" fill="#000"/>
+      <circle cx="80" cy="45" r="8" fill="#4d4d4d"/>
+      <polygon points="78,41 78,49 84,45" fill="#fff"/>
+    </svg>`,
+  audioFallback: `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M9 3v12a3 3 0 1 0 2 2.83V8l8-2v9a3 3 0 1 0 2 2.83V3l-12 3z" fill="rgba(0,0,0,0.8)"/>
+    </svg>`,
 };
