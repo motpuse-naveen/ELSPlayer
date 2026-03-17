@@ -2,6 +2,7 @@ import ElsMediaPlayer from "../core/ElsMediaPlayer.js"
 import ControlsManager from "../controls/ControlsManager.js"
 import CaptionRenderer from "../features/CaptionRenderer.js"
 import TranscriptRenderer from "../features/TranscriptRenderer.js"
+import KeyboardManager from "../accessibility/KeyboardManager.js"
 
 export default class ElsAudioPlayer extends ElsMediaPlayer {
 
@@ -29,11 +30,14 @@ export default class ElsAudioPlayer extends ElsMediaPlayer {
         ? new TranscriptRenderer(this)
         : null
 
+    this.keyboard = new KeyboardManager(this)
+
     this.controls = new ControlsManager(this)
 
     this.features = [
       this.captions,
       this.transcript,
+      this.keyboard,
       this.controls
     ].filter(Boolean)
 

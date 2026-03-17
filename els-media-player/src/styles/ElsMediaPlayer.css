@@ -585,6 +585,29 @@ input.els-volume::-moz-range-track {
   outline-offset:2px;
 }
 
+input.els-volume:focus-visible,
+input.els-progress:focus-visible{
+  outline:2px solid #2a8f00;
+  outline-offset:2px;
+}
+
+.els-progress-bar.els-focus-visible,
+.els-volume-container.els-focus-visible{
+  outline:2px solid #2a8f00;
+  outline-offset:2px;
+}
+
+/* Focus styles for transcript and description interactive items */
+.els-transcript-item:focus-visible {
+  outline: 2px solid #2a8f00;
+  outline-offset: 2px;
+}
+
+.els-panel-close:focus-visible {
+  outline: 2px solid #2a8f00;
+  outline-offset: 2px;
+}
+
 .cls-reset {
   fill: none;
   stroke: #fff;

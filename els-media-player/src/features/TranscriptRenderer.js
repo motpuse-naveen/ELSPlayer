@@ -70,7 +70,7 @@ export default class TranscriptRenderer {
     this.transcriptPanel = transcriptPanel;
     this.transcriptBody = body;
   
-    // Close button behavior — keep toggle button state in sync
+    // Close button behavior — keep toggle button state in sync and restore focus
     closeBtn.addEventListener("click", () => {
       this.visible = false;
       transcriptPanel.classList.remove("active");
@@ -78,6 +78,7 @@ export default class TranscriptRenderer {
       if (trBtn) {
         trBtn.setAttribute("aria-pressed", "false");
         trBtn.classList.remove("active");
+        trBtn.focus();
       }
     });
   
@@ -188,9 +189,21 @@ export default class TranscriptRenderer {
 
       if (entry.seekable) {
         item.classList.add("seekable");
+        item.setAttribute("role", "button");
+        item.setAttribute("tabindex", "0");
 
-        item.addEventListener("click", () => {
-          this.media.currentTime = entry.time;
+        const seekToTime = () => {
+          if (typeof entry.time === "number") {
+            this.media.currentTime = entry.time;
+          }
+        };
+
+        item.addEventListener("click", seekToTime);
+        item.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            seekToTime();
+          }
         });
       }
 

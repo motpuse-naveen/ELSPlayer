@@ -3,6 +3,7 @@ import ControlsManager from "../controls/ControlsManager.js"
 import CaptionRenderer from "../features/CaptionRenderer.js"
 import AudioDescriptionRenderer from "../features/AudioDescriptionRenderer.js"
 import TranscriptRenderer from "../features/TranscriptRenderer.js"
+import KeyboardManager from "../accessibility/KeyboardManager.js"
 
 export default class ElsVideoPlayer extends ElsMediaPlayer {
 
@@ -19,7 +20,9 @@ export default class ElsVideoPlayer extends ElsMediaPlayer {
     this.audioDescription = descTrack ? new AudioDescriptionRenderer(this) : null
 
     this.transcript = (embeddedTranscript || transcriptFile || captionTrack)? 
-    new TranscriptRenderer(this): null    
+    new TranscriptRenderer(this): null   
+    
+    this.keyboard = new KeyboardManager(this)
     
     this.controls = new ControlsManager(this)
     //create a feature registry array. for feature initialization.
@@ -28,6 +31,7 @@ export default class ElsVideoPlayer extends ElsMediaPlayer {
       this.captions,
       this.audioDescription,
       this.transcript,
+      this.keyboard,
       //always last in features.
       this.controls
     ].filter(Boolean)

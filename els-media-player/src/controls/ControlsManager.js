@@ -37,16 +37,18 @@ export default class ControlsManager {
   createControls() {
     const controls = document.createElement("div");
     controls.className = "els-controls";
+    controls.setAttribute("role", "group");
+    controls.setAttribute("aria-label", "Media controls");
 
     const isVideo = this.player.type === "video";
 
     controls.innerHTML = `
         <div class="els-row">
           <div class="els-progress-container els-ctrl-container">
-            <div class="els-progress-bar">
+            <div class="els-progress-bar" role="presentation">
               <div class="els-progress-buffered"></div>
               <div class="els-progress-played"></div>
-              <input class="els-progress" type="range" min="0" max="100" value="0" aria-label="Seek">
+              <input class="els-progress" type="range" min="0" max="100" value="0" aria-label="Seek video position">
             </div>
             <span class="els-time">0:00 / 0:00</span>
           </div>
@@ -54,17 +56,21 @@ export default class ControlsManager {
         <div class="els-row">
           <div class="section-left">
             <div class="group1">
-              <button class="els-rewind els-btn-icon"></button>
+              <button class="els-rewind els-btn-icon" aria-label="Rewind 10 seconds"></button>
               <button class="els-play els-btn-icon" aria-label="Play"></button>
-              <button class="els-forward els-btn-icon"></button>
+              <button class="els-forward els-btn-icon" aria-label="Forward 10 seconds"></button>
             </div>
             <button class="els-reset els-btn-icon" aria-label="Reset"></button>
             <div class="els-volume-container els-ctrl-container">
-              <button class="els-mute els-btn-icon"></button>
+              <button class="els-mute els-btn-icon" aria-label="Mute"></button>
               <input class="els-volume" type="range" 
                 min="0" max="1" step="0.1"
                 value="${this.media.volume}"
-                aria-label="Volume">
+                aria-label="Volume"
+                role="slider"
+                aria-valuemin="0"
+                aria-valuemax="1"
+                aria-valuenow="${this.media.volume}">
             </div>
           </div>
           <div class="section-right">
@@ -73,50 +79,50 @@ export default class ControlsManager {
             <button class="els-tr els-btn-icon"></button>
             <div class="els-settings-container els-ctrl-container">
               <button class="els-settings els-btn-icon" aria-label="Settings"></button>
-              <div class="els-settings-panel">
+              <div class="els-settings-panel" role="dialog" aria-modal="false" aria-label="Playback settings">
                 <div class="els-settings-main">
                   <div class="els-setting-item dd">
                     <span>Detail Description</span>
-                    <button class="els-dd els-btn-toggle"></button>
+                    <button class="els-dd els-btn-toggle" aria-pressed="false"></button>
                   </div>
                   ${
                     isVideo
                       ? `<div class="els-setting-item hv">
                           <span>Hide Video</span>
-                          <button class="els-hide-video els-btn-toggle"></button>
+                          <button class="els-hide-video els-btn-toggle" aria-pressed="false"></button>
                         </div>`
                       : ""
                   }
                   <div class="els-setting-item vl">
                     <span>${isVideo ? "Video Loop" : "Audio Loop"}</span>
-                    <button class="els-loop els-btn-toggle"></button>
+                    <button class="els-loop els-btn-toggle" aria-pressed="false"></button>
                   </div>
                   <div class="els-setting-item ps els-speed-menu">
                     <span>Playback Speed</span>
-                    <button class="els-speed-display"><span class="els-speed-value">Normal</span><span class="els-speed-icon"></span></button>
+                    <button class="els-speed-display" aria-haspopup="true" aria-expanded="false"><span class="els-speed-value">Normal</span><span class="els-speed-icon"></span></button>
                   </div>
                 </div>
                 <div class="els-speed-panel">
                   <div class="els-speed-panel-header">
-                    <button class="els-back-btn"></button>
+                    <button class="els-back-btn" aria-label="Back to settings"></button>
                     <span>Playback Speed</span>
                   </div>
                   <ul class="els-speed-options">
-                    <li class="els-speed-option" data-speed="0.25">0.25</li>
-                    <li class="els-speed-option" data-speed="0.5">0.50</li>
-                    <li class="els-speed-option" data-speed="0.75">0.75</li>
-                    <li class="els-speed-option active" data-speed="1">Normal</li>
-                    <li class="els-speed-option" data-speed="1.25">1.25</li>
-                    <li class="els-speed-option" data-speed="1.5">1.50</li>
-                    <li class="els-speed-option" data-speed="1.75">1.75</li>
-                    <li class="els-speed-option" data-speed="2">2.00</li>
+                    <li class="els-speed-option" data-speed="0.25" role="menuitemradio" aria-checked="false" tabindex="-1">0.25</li>
+                    <li class="els-speed-option" data-speed="0.5" role="menuitemradio" aria-checked="false" tabindex="-1">0.50</li>
+                    <li class="els-speed-option" data-speed="0.75" role="menuitemradio" aria-checked="false" tabindex="-1">0.75</li>
+                    <li class="els-speed-option active" data-speed="1" role="menuitemradio" aria-checked="true" tabindex="0">Normal</li>
+                    <li class="els-speed-option" data-speed="1.25" role="menuitemradio" aria-checked="false" tabindex="-1">1.25</li>
+                    <li class="els-speed-option" data-speed="1.5" role="menuitemradio" aria-checked="false" tabindex="-1">1.50</li>
+                    <li class="els-speed-option" data-speed="1.75" role="menuitemradio" aria-checked="false" tabindex="-1">1.75</li>
+                    <li class="els-speed-option" data-speed="2" role="menuitemradio" aria-checked="false" tabindex="-1">2.00</li>
                   </ul>
                 </div>
               </div>
             </div>
             ${
               isVideo
-                ? `<button class="els-fullscreen els-btn-icon" aria-label="Fullscreen"></button>`
+                ? `<button class="els-fullscreen els-btn-icon" aria-label="Enter fullscreen"></button>`
                 : ""
             }
           </div>
@@ -183,6 +189,7 @@ export default class ControlsManager {
   attachEvents() {
     const playBtn = this.controls.querySelector(".els-play");
     const progress = this.controls.querySelector(".els-progress");
+    const progressBar = this.controls.querySelector(".els-progress-bar");
     const bufferedBar = this.controls.querySelector(".els-progress-buffered");
     const playedBar = this.controls.querySelector(".els-progress-played");
 
@@ -340,10 +347,10 @@ export default class ControlsManager {
         this.player.toggleLoop();
         if (this.media.loop) {
           loopBtn.classList.add("active");
-          //loopBtn.textContent = "Loop On";
+          loopBtn.setAttribute("aria-pressed", "true");
         } else {
           loopBtn.classList.remove("active");
-          //loopBtn.textContent = "Loop";
+          loopBtn.setAttribute("aria-pressed", "false");
         }
       });
     }
@@ -354,6 +361,9 @@ export default class ControlsManager {
       const percent = (this.media.currentTime / this.media.duration) * 100;
 
       progress.value = percent;
+      progress.setAttribute("aria-valuemin", "0");
+      progress.setAttribute("aria-valuemax", "100");
+      progress.setAttribute("aria-valuenow", String(Math.round(percent)));
       if (playedBar) {
         playedBar.style.width = percent + "%";
       }
@@ -402,7 +412,19 @@ export default class ControlsManager {
         }
         const value = e.target.value; // value is between 0 and 1
         const percent = value * 100 + "%";
-        e.target.style.setProperty("--volume-percent", percent);
+        const volumeEl = e.target;
+        volumeEl.style.setProperty("--volume-percent", percent);
+        volumeEl.setAttribute("aria-valuenow", value);
+      });
+    }
+
+    // focus indicator for progress bar when using keyboard
+    if (progress && progressBar) {
+      progress.addEventListener("focus", () => {
+        progressBar.classList.add("els-focus-visible");
+      });
+      progress.addEventListener("blur", () => {
+        progressBar.classList.remove("els-focus-visible");
       });
     }
 
@@ -446,6 +468,13 @@ export default class ControlsManager {
       speedMenu.addEventListener("click", () => {
         mainMenu.classList.add("els-hidden");
         speedPanel.classList.add("active");
+        // focus the currently active speed option when panel opens
+        const current = this.controls.querySelector(
+          ".els-speed-options .els-speed-option.active"
+        );
+        if (current) {
+          current.focus();
+        }
       });
 
       speedBackBtn.addEventListener("click", () => {
@@ -453,21 +482,61 @@ export default class ControlsManager {
         mainMenu.classList.remove("els-hidden");
       });
 
-      speedOptions.forEach((option) => {
+      const updateSpeedSelection = (newOption) => {
+        const rate = parseFloat(newOption.dataset.speed);
+        this.player.setPlaybackRate(rate);
+
+        speedOptions.forEach((o) => {
+          o.classList.remove("active");
+          o.setAttribute("aria-checked", "false");
+          o.setAttribute("tabindex", "-1");
+        });
+
+        newOption.classList.add("active");
+        newOption.setAttribute("aria-checked", "true");
+        newOption.setAttribute("tabindex", "0");
+
+        speedLabel.textContent = newOption.textContent;
+      };
+
+      speedOptions.forEach((option, index) => {
         if (parseFloat(option.dataset.speed) === this.media.playbackRate) {
           option.classList.add("active");
+          option.setAttribute("aria-checked", "true");
+          option.setAttribute("tabindex", "0");
         }
+
         option.addEventListener("click", () => {
-          const rate = parseFloat(option.dataset.speed);
-          this.player.setPlaybackRate(rate);
-
-          speedOptions.forEach((o) => o.classList.remove("active"));
-          option.classList.add("active");
-
-          speedLabel.textContent = option.textContent;
-
+          updateSpeedSelection(option);
           speedPanel.classList.remove("active");
           mainMenu.classList.remove("els-hidden");
+          speedMenu.focus();
+        });
+
+        option.addEventListener("keydown", (event) => {
+          const { key } = event;
+          if (key === "ArrowDown") {
+            event.preventDefault();
+            const next = speedOptions[index + 1] || speedOptions[0];
+            next.focus();
+          } else if (key === "ArrowUp") {
+            event.preventDefault();
+            const prev =
+              speedOptions[index - 1] ||
+              speedOptions[speedOptions.length - 1];
+            prev.focus();
+          } else if (key === "Enter" || key === " ") {
+            event.preventDefault();
+            updateSpeedSelection(option);
+            speedPanel.classList.remove("active");
+            mainMenu.classList.remove("els-hidden");
+            speedMenu.focus();
+          } else if (key === "Escape") {
+            event.preventDefault();
+            speedPanel.classList.remove("active");
+            mainMenu.classList.remove("els-hidden");
+            speedMenu.focus();
+          }
         });
       });
 

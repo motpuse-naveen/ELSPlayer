@@ -91,10 +91,14 @@ export default class AudioDescriptionRenderer {
     
       this.descriptionPanel = descriptionPanel
       this.descriptionBody = body
-    
-      // Close button behavior — keep toggle button state in sync
+
+      // Close button behavior — keep toggle button state in sync and restore focus
       closeBtn.addEventListener("click", () => {
         this.closeTextPanel()
+        const ddBtn = this.getDdButton()
+        if (ddBtn) {
+          ddBtn.focus()
+        }
       })
     }
   
