@@ -78,13 +78,17 @@ export default class ControlsManager {
                   <div class="els-setting-item dd">
                     <span>Detail Description</span>
                     <button class="els-dd els-btn-toggle"></button>
-                  </div>              
-                  <div class="els-setting-item hv">
-                    <span>Hide Video</span>
-                    <button class="els-hide-video els-btn-toggle"></button>
                   </div>
+                  ${
+                    isVideo
+                      ? `<div class="els-setting-item hv">
+                          <span>Hide Video</span>
+                          <button class="els-hide-video els-btn-toggle"></button>
+                        </div>`
+                      : ""
+                  }
                   <div class="els-setting-item vl">
-                    <span>Video Loop</span>
+                    <span>${isVideo ? "Video Loop" : "Audio Loop"}</span>
                     <button class="els-loop els-btn-toggle"></button>
                   </div>
                   <div class="els-setting-item ps els-speed-menu">
@@ -197,6 +201,7 @@ export default class ControlsManager {
     const settingsBtn = this.controls.querySelector(".els-settings");
     const settingsPanel = this.controls.querySelector(".els-settings-panel");
     const fsBtn = this.controls.querySelector(".els-fullscreen");
+    const hideBtn = this.controls.querySelector(".els-hide-video");
 
     if (ccBtn && this.player.captions) {
       ccBtn.setAttribute("aria-label", "Toggle closed captions");
@@ -408,12 +413,17 @@ export default class ControlsManager {
 
       const resetSettingsToMainMenu = () => {
         if (speedPanel) speedPanel.classList.remove("active");
-        if (mainMenu) mainMenu.classList.remove("hidden");
+        if (mainMenu) mainMenu.classList.remove("els-hidden");
       };
 
       settingsBtn.addEventListener("click", () => {
         const active = settingsPanel.classList.toggle("active");
         settingsBtn.setAttribute("aria-expanded", active);
+        if (active) {
+          settingsBtn.classList.add("active");
+        } else {
+          settingsBtn.classList.remove("active");
+        }
         if (!active) resetSettingsToMainMenu();
       });
 
@@ -434,13 +444,13 @@ export default class ControlsManager {
         this.controls.querySelector(".els-speed-options");
 
       speedMenu.addEventListener("click", () => {
-        mainMenu.classList.add("hidden");
+        mainMenu.classList.add("els-hidden");
         speedPanel.classList.add("active");
       });
 
       speedBackBtn.addEventListener("click", () => {
         speedPanel.classList.remove("active");
-        mainMenu.classList.remove("hidden");
+        mainMenu.classList.remove("els-hidden");
       });
 
       speedOptions.forEach((option) => {
@@ -457,13 +467,15 @@ export default class ControlsManager {
           speedLabel.textContent = option.textContent;
 
           speedPanel.classList.remove("active");
-          mainMenu.classList.remove("hidden");
+          mainMenu.classList.remove("els-hidden");
         });
       });
 
       document.addEventListener("click", (e) => {
         if (!this.controls.contains(e.target)) {
           settingsPanel.classList.remove("active");
+          settingsBtn.classList.remove("active");
+          settingsBtn.setAttribute("aria-expanded", "false");
           resetSettingsToMainMenu();
         }
       });
@@ -490,6 +502,18 @@ export default class ControlsManager {
           fsBtn.classList.remove("fullscreen");
           this.player.container.classList.remove("els-fullscreen");
         }
+      });
+    }
+
+    if (hideBtn) {
+      hideBtn.setAttribute("aria-label", "Hide video");
+      hideBtn.setAttribute("aria-pressed", "false");
+    
+      hideBtn.addEventListener("click", () => {
+        const isHidden = !this.player.videoComponent.classList.contains("els-hidden");
+        loopBtn.classList.add("active");
+        this.player.toggleVideoView(isHidden);    
+        hideBtn.setAttribute("aria-pressed", isHidden);
       });
     }
   }

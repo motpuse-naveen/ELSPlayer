@@ -1,11 +1,11 @@
-import HlsAdapter from "../streaming/HlsAdapter"
-import { Icons } from "../ui/icons"
+import HlsAdapter from "../streaming/HlsAdapter";
+import { Icons } from "../ui/icons";
 export default class ElsMediaPlayer {
   constructor(media) {
     if (!media) {
       throw new Error("ElsMediaPlayer requires a media element.");
     }
-    this.streaming = null
+    this.streaming = null;
     this.media = media;
     this.type = media.tagName.toLowerCase();
     // Apply recommended attributes for remote streaming
@@ -65,7 +65,9 @@ export default class ElsMediaPlayer {
     if (this.type !== "audio") return;
     if (!this.wrapper) return;
 
-    const posterMode = (this.media.getAttribute("data-poster") || "").toLowerCase();
+    const posterMode = (
+      this.media.getAttribute("data-poster") || ""
+    ).toLowerCase();
     const shouldUseFallback =
       posterMode === "fallback" || posterMode === "default";
     if (!shouldUseFallback) return;
@@ -87,37 +89,106 @@ export default class ElsMediaPlayer {
 
   buildStructure() {
     // prevent double wrapping
-    if (this.container.querySelector(".els-media-wrapper")) {
+    /*if (this.container.querySelector(".els-media-wrapper")) {
       this.wrapper = this.container.querySelector(".els-media-wrapper");
       return;
+    }*/
+    if (this.container.querySelector(".els-video-component")) {
+      this.viewVideo = this.container.querySelector(".els-video-component");
+      return;
     }
+    // create video view
+    const videoComponent = document.createElement("div");
+    videoComponent.className = "els-video-component";
 
     const wrapper = document.createElement("div");
     wrapper.className = "els-media-wrapper";
 
     // move media into wrapper
-    this.media.parentNode.insertBefore(wrapper, this.media);
+    this.media.parentNode.insertBefore(videoComponent, this.media);
+    videoComponent.appendChild(wrapper);
     wrapper.appendChild(this.media);
 
+    this.videoComponent = videoComponent;
     this.wrapper = wrapper;
 
-    const spinner = document.createElement("div")
-    spinner.className = "els-loading-spinner"
+    const spinner = document.createElement("div");
+    spinner.className = "els-loading-spinner";
     spinner.innerHTML = `
       <div class="els-spinner"></div>
-    `
+    `;
 
-    wrapper.appendChild(spinner)
+    wrapper.appendChild(spinner);
 
-    this.spinner = spinner
+    this.spinner = spinner;
 
-    const announcer = document.createElement("div")
-    announcer.className = "els-sr-announcer"
-    announcer.setAttribute("aria-live", "polite")
-    announcer.setAttribute("aria-atomic", "true")
+    const announcer = document.createElement("div");
+    announcer.className = "els-sr-announcer";
+    announcer.setAttribute("aria-live", "polite");
+    announcer.setAttribute("aria-atomic", "true");
 
-    this.container.appendChild(announcer)
-    this.announcer = announcer
+    this.container.appendChild(announcer);
+    this.announcer = announcer;
+
+    // create hidden view
+    const thumbComponent = document.createElement("div");
+    thumbComponent.className = "els-thumb-component els-hidden";
+
+    this.container.appendChild(thumbComponent);
+    this.thumbComponent = thumbComponent;
+
+    this.buildHiddenUI(); // 👈 create UI inside it
+  }
+
+  buildHiddenUI() {
+    const el = this.thumbComponent;
+
+    el.innerHTML = `
+      <div class="els-hidden-thumb"></div>
+      <div class="els-hidden-title"></div>
+      <div class="els-hidden-button">
+          <button class="els-show-video">Show Video</button>
+      </div>
+    `;
+
+    const title = this.media.getAttribute("data-title") || "Video Caption";
+
+    el.querySelector(".els-hidden-title").textContent = title;
+
+    el.querySelector(".els-show-video").addEventListener("click", () => {
+      this.toggleVideoView(false);
+    });
+
+    this.setHiddenThumbnail();
+  }
+
+  setHiddenThumbnail() {
+    const thumb = this.thumbComponent.querySelector(".els-hidden-thumb");
+    const poster = this.media.getAttribute("poster");
+
+    if (poster) {
+      thumb.style.backgroundImage = `url(${poster})`;
+    } else {
+      // fallback SVG
+      const svg = Icons.videoFallback;
+      thumb.style.backgroundImage =
+        "url('data:image/svg+xml;charset=utf-8," +
+        encodeURIComponent(svg) +
+        "')";
+    }
+  }
+
+  toggleVideoView(hide) {
+    if (this.type !== "video") return;
+  
+    if (hide) {
+      this.pause(); // keep position
+    }
+  
+    this.videoComponent.classList.toggle("els-hidden", hide);
+    this.thumbComponent.classList.toggle("els-hidden", !hide);
+  
+    this.announce(hide ? "Video hidden" : "Video shown");
   }
 
   attachEvents() {
@@ -138,48 +209,44 @@ export default class ElsMediaPlayer {
     });
 
     this.media.addEventListener("error", () => {
-      const error = this.media.error    
-      if (!error) return    
-      console.error("Media error:", error.code)    
-    })
+      const error = this.media.error;
+      if (!error) return;
+      console.error("Media error:", error.code);
+    });
   }
 
   attachLoadingEvents() {
-
     const showSpinner = () => {
       if (this.spinner) {
-        this.spinner.classList.add("active")
+        this.spinner.classList.add("active");
       }
-    }
-  
+    };
+
     const hideSpinner = () => {
       if (this.spinner) {
-        this.spinner.classList.remove("active")
+        this.spinner.classList.remove("active");
       }
-    }
-  
-    this.media.addEventListener("waiting", showSpinner)
-    this.media.addEventListener("stalled", showSpinner)
-    this.media.addEventListener("seeking", showSpinner)
-  
-    this.media.addEventListener("playing", hideSpinner)
-    this.media.addEventListener("canplay", hideSpinner)
-    this.media.addEventListener("seeked", hideSpinner)
-  
+    };
+
+    this.media.addEventListener("waiting", showSpinner);
+    this.media.addEventListener("stalled", showSpinner);
+    this.media.addEventListener("seeking", showSpinner);
+
+    this.media.addEventListener("playing", hideSpinner);
+    this.media.addEventListener("canplay", hideSpinner);
+    this.media.addEventListener("seeked", hideSpinner);
   }
 
   showError(message) {
+    let errorBox = this.wrapper.querySelector(".els-error");
 
-    let errorBox = this.wrapper.querySelector(".els-error")
-  
     if (!errorBox) {
-      errorBox = document.createElement("div")
-      errorBox.className = "els-error"
-      this.wrapper.appendChild(errorBox)
+      errorBox = document.createElement("div");
+      errorBox.className = "els-error";
+      this.wrapper.appendChild(errorBox);
     }
-  
-    errorBox.textContent = message
-  
+
+    errorBox.textContent = message;
   }
 
   play() {
@@ -257,49 +324,46 @@ export default class ElsMediaPlayer {
   }
 
   loadSource(url, type = "video/mp4") {
+    this.media.pause();
 
-    this.media.pause()
-  
-    const isHLS =
-      url.endsWith(".m3u8") ||
-      type === "application/x-mpegURL"
-  
+    const isHLS = url.endsWith(".m3u8") || type === "application/x-mpegURL";
+
     if (isHLS) {
       if (!this.streaming) {
-        this.streaming = new HlsAdapter(this.media)
+        this.streaming = new HlsAdapter(this.media);
       }
-      this.streaming.load(url)
+      this.streaming.load(url);
     } else {
       if (this.streaming) {
-        this.streaming.destroy()
-        this.streaming = null
+        this.streaming.destroy();
+        this.streaming = null;
       }
-      this.media.src = url
-      this.media.load()
+      this.media.src = url;
+      this.media.load();
     }
   }
 
   detectSource() {
     const source = this.media.querySelector("source");
-  
+
     if (!source) return null;
-  
+
     const src = source.getAttribute("src");
     const type = source.getAttribute("type");
-  
+
     // remove native source to prevent double loading
     source.remove();
-  
+
     return { src, type };
   }
 
   announce(message) {
-    if (!this.announcer) return
-  
-    this.announcer.textContent = ""
-  
+    if (!this.announcer) return;
+
+    this.announcer.textContent = "";
+
     setTimeout(() => {
-      this.announcer.textContent = message
-    }, 30)
+      this.announcer.textContent = message;
+    }, 30);
   }
 }

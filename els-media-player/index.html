@@ -56,7 +56,7 @@
 
   <h2>Remote Video</h2>
   <div class="els-player">
-    <video id="video_sample_trans">
+    <video id="video_sample_trans" poster="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/BigBuckBunny.jpg">
       <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
     </video>
   </div>
@@ -85,7 +85,7 @@
   <h2>Audio with  Embedded transcript</h2>
 
   <div class="els-player">
-    <audio id="audio2" controls>
+    <audio id="audio2" controls data-poster="fallback">
       <source src="/media/sample.mp3" type="audio/mpeg">
       <track default="default" kind="captions" src="/media/sample.vtt" srclang="en" label="English">
     </audio>
@@ -100,7 +100,7 @@
   <h2>Audio with Transcript using data-transcript attribute</h2>
 
   <div class="els-player">
-    <audio id="audio1" data-transcript="media/sample_trans.txt" controls data-poster="default">
+    <audio id="audio1" data-transcript="media/sample_trans.txt" controls data-poster="fallback">
       <source src="/media/sample.mp3" type="audio/mpeg">
     </audio>
   </div>

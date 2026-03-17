@@ -8,6 +8,9 @@
   display:inline-block;
   font-family: arial;
 }
+.els-player button{
+  font-size: 16px;
+}
 
 .els-media-wrapper {
   position: relative;
@@ -21,6 +24,24 @@
 
 .els-hidden {
   display: none !important;
+}
+.els-settings-main.hidden {
+  display: none;
+}
+
+.els-sr-announcer {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+
+  border: 0;
+  white-space: nowrap;
 }
 
 .els-controls {
@@ -281,12 +302,17 @@
 .els-settings-panel {
   display: none;
   position: absolute;
-  bottom: 70px;
+  bottom: 72px;
   right: -45px;
   background: rgba(0,0,0,0.8);
   color: white;
   border: 1px solid #444;
   border-radius: 20px;
+}
+
+.els-player.els-audio .els-settings-panel {
+  bottom: 72px;
+  right: 0px;
 }
 
 .els-settings-panel.active,
@@ -327,9 +353,7 @@
 .els-settings-main{
   padding: 5px;
 }
-.els-settings-main.hidden {
-  display: none;
-}
+
 
 .els-back-btn{
   background:none;
@@ -666,4 +690,65 @@ input.els-volume::-moz-range-track {
   border-left: none;
   border-right: none;
   border-top: none;
+}
+
+/* hide video */
+.els-video-hidden video {
+  display: none;
+}
+
+/* hidden bar container */
+.els-hidden-bar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-bottom: 2px solid #2a8f00;
+}
+
+/* show when hidden */
+/* container */
+.els-thumb-component {
+  display: flex;
+  align-items: stretch; /* allow children to control vertical alignment */
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 2px solid #000000;
+}
+
+/* column 1: thumbnail */
+.els-hidden-thumb {
+  width: 160px;
+  height: 100px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 4px 4px 0px 0px;
+  flex-shrink: 0;
+}
+
+/* column 2: title (center vertically) */
+.els-hidden-title {
+  flex: 1;
+  display: flex;
+  align-items: center; /* ✅ vertical center */
+  font-size: 1.2rem;
+}
+
+/* column 3: button wrapper */
+.els-hidden-button {
+  display: flex;
+  align-items: flex-end;   /* ✅ push button to bottom */
+  justify-content: flex-end;
+}
+
+/* button styling (optional) */
+.els-show-video {
+  background: none;
+  border: none;
+  color: #FFFFFF;
+  cursor: pointer;
+  font-weight: 500;
+  padding: 10px;
+  background: #000000;
+  margin-bottom: 5px;
 }

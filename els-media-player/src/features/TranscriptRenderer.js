@@ -62,8 +62,10 @@ export default class TranscriptRenderer {
     bodyWrap.appendChild(body);
     transcriptPanel.appendChild(header);
     transcriptPanel.appendChild(bodyWrap);
-  
-    this.player.container.appendChild(transcriptPanel);
+
+    const parent =
+      this.player.videoComponent || this.player.container;
+    parent.appendChild(transcriptPanel);
   
     this.transcriptPanel = transcriptPanel;
     this.transcriptBody = body;

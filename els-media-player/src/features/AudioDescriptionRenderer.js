@@ -84,8 +84,10 @@ export default class AudioDescriptionRenderer {
     
       descriptionPanel.appendChild(header)
       descriptionPanel.appendChild(body)
-    
-      this.player.container.appendChild(descriptionPanel)
+
+      const parent =
+        this.player.videoComponent || this.player.container
+      parent.appendChild(descriptionPanel)
     
       this.descriptionPanel = descriptionPanel
       this.descriptionBody = body

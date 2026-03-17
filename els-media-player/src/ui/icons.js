@@ -210,7 +210,7 @@ export const Icons = {
       <path d="M2 8.5L6.5 13L14 3.5" stroke="currentColor" stroke-width="2" fill="none"/>
     </svg>`,
   videoFallback: `<svg viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg">
-      <rect width="160" height="90" fill="#000"/>
+      <rect width="160" height="90" fill="#000000"/>
       <circle cx="80" cy="45" r="8" fill="#4d4d4d"/>
       <polygon points="78,41 78,49 84,45" fill="#fff"/>
     </svg>`,
