@@ -1,0 +1,254 @@
+import { Icons } from "../ui/icons"
+export default class TranscriptRenderer {
+  constructor(player) {
+    this.player = player;
+    this.media = player.media;
+    this.visible = false;
+    this.activeIndex = -1;
+  }
+
+  init() {
+    this.createContainer();
+
+    // highlight listener must always exist
+    this.media.addEventListener("timeupdate", () => {
+      this.highlightCurrent();
+    });
+    // priority order
+    const embedded = this.getEmbeddedTranscript();
+    if (embedded) {
+      this.renderProvidedTranscript(embedded);
+      return;
+    }
+
+    const transcriptFile = this.media.dataset.transcript;
+    if (transcriptFile) {
+      this.loadTranscriptFile(transcriptFile);
+      return;
+    }
+
+    this.generateTranscriptFromTracks();
+  }
+
+  createContainer() {
+    
+    const transcriptPanel = document.createElement("div");
+    transcriptPanel.className = "els-transcript-panel";
+    transcriptPanel.setAttribute("role", "region");
+    transcriptPanel.setAttribute("aria-label", "Transcript");
+  
+    // Header
+    const header = document.createElement("div");
+    header.className = "els-panel-header";
+  
+    const title = document.createElement("span");
+    title.className = "els-panel-title";
+    title.textContent = "Transcript";
+  
+    const closeBtn = document.createElement("button");
+    closeBtn.className = "els-panel-close els-tr-close";
+    closeBtn.setAttribute("aria-label", "Close transcript");
+    closeBtn.innerHTML = Icons.panel_close;
+  
+    header.appendChild(title);
+    header.appendChild(closeBtn);
+  
+    // Body (where transcript items go)
+    const bodyWrap = document.createElement("div");
+    bodyWrap.className = "els-trans-body-wrapper";
+    const body = document.createElement("div");
+    body.className = "els-panel-body";
+  
+    bodyWrap.appendChild(body);
+    transcriptPanel.appendChild(header);
+    transcriptPanel.appendChild(bodyWrap);
+  
+    this.player.container.appendChild(transcriptPanel);
+  
+    this.transcriptPanel = transcriptPanel;
+    this.transcriptBody = body;
+  
+    // Close button behavior — keep toggle button state in sync
+    closeBtn.addEventListener("click", () => {
+      this.visible = false;
+      transcriptPanel.classList.remove("active");
+      const trBtn = this.player.container.querySelector(".els-controls .els-tr");
+      if (trBtn) {
+        trBtn.setAttribute("aria-pressed", "false");
+        trBtn.classList.remove("active");
+      }
+    });
+  
+  }
+
+  getEmbeddedTranscript() {
+    const id = this.media.id + "-transcript";
+    const el = document.getElementById(id);
+    if (!el) return null;
+    return el.textContent.trim();
+  }
+
+  loadTranscriptFile(url) {
+    const xhr = new XMLHttpRequest();
+    xhr.open("GET", url);
+    xhr.onload = () => {
+      const text = xhr.responseText;
+      this.renderProvidedTranscript(text);
+    };
+    xhr.send();
+  }
+
+  parseTranscript(text) {
+    const lines = text.split("\n");
+    const entries = [];
+
+    lines.forEach((line) => {
+      line = line.trim();
+
+      if (!line) return;
+
+      // check if timestamp exists
+      const match = line.match(/^(\d{2}:\d{2})\s+(.*)/);
+
+      if (match) {
+        entries.push({
+          time: this.timeToSeconds(match[1]),
+          text: match[2],
+          seekable: true,
+        });
+      } else {
+        // plain text line
+        entries.push({
+          time: null,
+          text: line,
+          seekable: false,
+        });
+      }
+    });
+
+    return entries;
+  }
+
+  timeToSeconds(time) {
+    const parts = time.split(":");
+    const minutes = parseInt(parts[0]);
+    const seconds = parseInt(parts[1]);
+    return minutes * 60 + seconds;
+  }
+
+  renderProvidedTranscript(text) {
+    const entries = this.parseTranscript(text);
+    this.renderTranscript(entries);
+  }
+
+  generateTranscriptFromTracks() {
+    const entries = [];
+    const captions = this.player.captions?.track?.cues;
+    const descriptions = this.player.audioDescription?.track?.cues;
+    if (captions) {
+      for (const cue of captions) {
+        entries.push({
+          time: cue.startTime,
+          text: cue.text,
+          seekable: true,
+        });
+      }
+    }
+    if (descriptions) {
+      for (const cue of descriptions) {
+        entries.push({
+          time: cue.startTime,
+          text: cue.text,
+          seekable: true,
+        });
+      }
+    }
+    entries.sort((a, b) => a.time - b.time);
+    this.renderTranscript(entries);
+
+    if (!this.player.media.readyState) {
+      this.player.media.addEventListener("loadedmetadata", () => {
+        this.generateTranscriptFromTracks();
+      });
+
+      return;
+    }
+  }
+
+  renderTranscript(entries) {
+    this.items = []; // store transcript entries
+    this.transcriptBody.innerHTML = "";
+
+    entries.forEach((entry) => {
+      const item = document.createElement("span");
+      item.className = "els-transcript-item";
+      item.textContent = entry.text;
+
+      if (entry.seekable) {
+        item.classList.add("seekable");
+
+        item.addEventListener("click", () => {
+          this.media.currentTime = entry.time;
+        });
+      }
+
+      this.transcriptBody.appendChild(item);
+      this.items.push({
+        element: item,
+        time: entry.time,
+      });
+    });
+
+    this.hasTimestamps = entries.some((e) => e.time !== null);
+  }
+
+  toggle() {
+    this.visible = !this.visible;
+
+    if (this.visible) {
+      this.transcriptPanel.classList.add("active");
+    } else {
+      this.transcriptPanel.classList.remove("active");
+    }
+  }
+
+  isVisible() {
+    return this.visible;
+  }
+  highlightCurrent() {
+    if (!this.visible) return;
+    if (!this.items) return;
+    if (!this.hasTimestamps) return;
+
+    const currentTime = this.media.currentTime;
+
+    let newIndex = -1;
+
+    for (let i = 0; i < this.items.length; i++) {
+      const item = this.items[i];
+
+      if (item.time === null) continue;
+
+      if (currentTime >= item.time) {
+        newIndex = i;
+      }
+    }
+
+    if (newIndex === this.activeIndex) return;
+
+    this.activeIndex = newIndex;
+
+    this.items.forEach((item, index) => {
+      if (index === newIndex) {
+        item.element.classList.add("active");
+
+        item.element.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest"
+          })
+      } else {
+        item.element.classList.remove("active");
+      }
+    });
+  }
+}

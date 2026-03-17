@@ -1,0 +1,266 @@
+import HlsAdapter from "../streaming/HlsAdapter"
+export default class ElsMediaPlayer {
+  constructor(media) {
+    if (!media) {
+      throw new Error("ElsMediaPlayer requires a media element.");
+    }
+    this.streaming = null
+    this.media = media;
+    this.type = media.tagName.toLowerCase();
+    // Apply recommended attributes for remote streaming
+    if (this.type === "video") {
+      if (!this.media.preload) {
+        this.media.preload = "metadata";
+      }
+
+      if (!this.media.hasAttribute("crossorigin")) {
+        this.media.setAttribute("crossorigin", "anonymous");
+      }
+
+      if (!this.media.hasAttribute("playsinline")) {
+        this.media.setAttribute("playsinline", "");
+      }
+    }
+
+    // player container
+    //this.container = media.closest(".els-player");
+    this.container = media.closest(".els-player") || media.parentElement;
+
+    this.state = {
+      playing: false,
+      currentTime: 0,
+      duration: 0,
+      volume: media.volume,
+    };
+  }
+
+  init() {
+    this.buildStructure();
+    this.attachEvents();
+
+    const source = this.detectSource();
+    if (source) {
+      this.loadSource(source.src, source.type);
+    }
+
+    this.attachLoadingEvents();
+  }
+
+  buildStructure() {
+    // prevent double wrapping
+    if (this.container.querySelector(".els-media-wrapper")) {
+      this.wrapper = this.container.querySelector(".els-media-wrapper");
+      return;
+    }
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "els-media-wrapper";
+
+    // move media into wrapper
+    this.media.parentNode.insertBefore(wrapper, this.media);
+    wrapper.appendChild(this.media);
+
+    this.wrapper = wrapper;
+
+    const spinner = document.createElement("div")
+    spinner.className = "els-loading-spinner"
+    spinner.innerHTML = `
+      <div class="els-spinner"></div>
+    `
+
+    wrapper.appendChild(spinner)
+
+    this.spinner = spinner
+
+    const announcer = document.createElement("div")
+    announcer.className = "els-sr-announcer"
+    announcer.setAttribute("aria-live", "polite")
+    announcer.setAttribute("aria-atomic", "true")
+
+    this.container.appendChild(announcer)
+    this.announcer = announcer
+  }
+
+  attachEvents() {
+    this.media.addEventListener("play", () => {
+      this.state.playing = true;
+    });
+
+    this.media.addEventListener("pause", () => {
+      this.state.playing = false;
+    });
+
+    this.media.addEventListener("timeupdate", () => {
+      this.state.currentTime = this.media.currentTime;
+    });
+
+    this.media.addEventListener("loadedmetadata", () => {
+      this.state.duration = this.media.duration;
+    });
+
+    this.media.addEventListener("error", () => {
+      const error = this.media.error    
+      if (!error) return    
+      console.error("Media error:", error.code)    
+    })
+  }
+
+  attachLoadingEvents() {
+
+    const showSpinner = () => {
+      if (this.spinner) {
+        this.spinner.classList.add("active")
+      }
+    }
+  
+    const hideSpinner = () => {
+      if (this.spinner) {
+        this.spinner.classList.remove("active")
+      }
+    }
+  
+    this.media.addEventListener("waiting", showSpinner)
+    this.media.addEventListener("stalled", showSpinner)
+    this.media.addEventListener("seeking", showSpinner)
+  
+    this.media.addEventListener("playing", hideSpinner)
+    this.media.addEventListener("canplay", hideSpinner)
+    this.media.addEventListener("seeked", hideSpinner)
+  
+  }
+
+  showError(message) {
+
+    let errorBox = this.wrapper.querySelector(".els-error")
+  
+    if (!errorBox) {
+      errorBox = document.createElement("div")
+      errorBox.className = "els-error"
+      this.wrapper.appendChild(errorBox)
+    }
+  
+    errorBox.textContent = message
+  
+  }
+
+  play() {
+    this.media.play();
+  }
+  pause() {
+    this.media.pause();
+  }
+  togglePlay() {
+    if (this.media.paused) {
+      this.play();
+    } else {
+      this.pause();
+    }
+  }
+
+  reset() {
+    if (this.media.currentTime === 0) return;
+    this.media.pause();
+    this.media.currentTime = 0;
+  }
+
+  seek(time) {
+    this.media.currentTime = time;
+  }
+
+  setVolume(volume) {
+    this.media.volume = volume;
+    this.state.volume = volume;
+  }
+
+  skip(seconds) {
+    let newTime = this.media.currentTime + seconds;
+    if (newTime < 0) {
+      newTime = 0;
+    }
+    if (newTime > this.media.duration) {
+      newTime = this.media.duration;
+    }
+    this.media.currentTime = newTime;
+  }
+
+  toggleMute() {
+    this.media.muted = !this.media.muted;
+  }
+  toggleLoop() {
+    this.media.loop = !this.media.loop;
+  }
+  setPlaybackRate(rate) {
+    this.media.playbackRate = rate;
+  }
+
+  toggleFullscreen() {
+    if (this.type !== "video") return;
+
+    const el = this.container; //".Els-Player"
+
+    if (!document.fullscreenElement) {
+      if (el.requestFullscreen) {
+        el.requestFullscreen();
+      } else if (el.webkitRequestFullscreen) {
+        el.webkitRequestFullscreen();
+      }
+    } else {
+      if (document.exitFullscreen) {
+        document.exitFullscreen();
+      } else if (document.webkitExitFullscreen) {
+        document.webkitExitFullscreen();
+      }
+    }
+  }
+
+  isFullscreen() {
+    return document.fullscreenElement === this.container;
+  }
+
+  loadSource(url, type = "video/mp4") {
+
+    this.media.pause()
+  
+    const isHLS =
+      url.endsWith(".m3u8") ||
+      type === "application/x-mpegURL"
+  
+    if (isHLS) {
+      if (!this.streaming) {
+        this.streaming = new HlsAdapter(this.media)
+      }
+      this.streaming.load(url)
+    } else {
+      if (this.streaming) {
+        this.streaming.destroy()
+        this.streaming = null
+      }
+      this.media.src = url
+      this.media.load()
+    }
+  }
+
+  detectSource() {
+    const source = this.media.querySelector("source");
+  
+    if (!source) return null;
+  
+    const src = source.getAttribute("src");
+    const type = source.getAttribute("type");
+  
+    // remove native source to prevent double loading
+    source.remove();
+  
+    return { src, type };
+  }
+
+  announce(message) {
+    if (!this.announcer) return
+  
+    this.announcer.textContent = ""
+  
+    setTimeout(() => {
+      this.announcer.textContent = message
+    }, 30)
+  }
+}

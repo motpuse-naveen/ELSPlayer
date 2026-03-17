@@ -1,0 +1,169 @@
+import { Icons } from "../ui/icons"
+export default class AudioDescriptionRenderer {
+
+  constructor(player) {
+    this.player = player
+    this.media = player.media
+
+    this.speechEnabled = false
+    this.textEnabled = false
+
+    this.synth = window.speechSynthesis
+  }
+
+  init() {
+
+    const trackElement = this.media.querySelector('track[kind="descriptions"]')
+
+    if (!trackElement) return
+
+    this.trackElement = trackElement
+    this.track = trackElement.track
+
+    if (!this.track) return
+
+    // prevent browser default rendering
+    this.track.mode = "hidden"
+
+    this.createDescriptionContainer()
+    this.attachEvents()
+  }
+
+  getDdButton() {
+    return this.player?.container?.querySelector(".els-controls .els-dd")
+  }
+
+  syncDdButtonState(enabled) {
+    const ddBtn = this.getDdButton()
+    if (!ddBtn) return
+    ddBtn.setAttribute("aria-pressed", enabled ? "true" : "false")
+    ddBtn.classList.toggle("active", enabled)
+  }
+
+  closeTextPanel() {
+    this.textEnabled = false
+    if (this.descriptionBody) this.descriptionBody.textContent = ""
+    if (this.descriptionPanel) this.descriptionPanel.classList.remove("active")
+    this.syncDdButtonState(false)
+  }
+
+  openTextPanel() {
+    this.textEnabled = true
+    if (this.descriptionPanel) this.descriptionPanel.classList.add("active")
+    this.syncDdButtonState(true)
+  }
+
+  createDescriptionContainer() {
+
+      const descriptionPanel = document.createElement("div")
+      descriptionPanel.className = "els-description-panel"
+      descriptionPanel.setAttribute("role", "region")
+      descriptionPanel.setAttribute("aria-label", "Detailed description")
+    
+      // Header
+      const header = document.createElement("div")
+      header.className = "els-panel-header"
+    
+      const title = document.createElement("span")
+      title.className = "els-panel-title"
+      title.textContent = "Detail Description"
+    
+      const closeBtn = document.createElement("button")
+      closeBtn.className = "els-panel-close els-dd-close"
+      closeBtn.setAttribute("aria-label", "Close detailed description")
+      closeBtn.innerHTML = Icons.panel_close;
+    
+      header.appendChild(title)
+      header.appendChild(closeBtn)
+    
+      // Body (where description text goes)
+      const body = document.createElement("div")
+      body.className = "els-panel-body"
+      body.setAttribute("aria-live", "polite")
+      body.setAttribute("aria-atomic", "true")
+    
+      descriptionPanel.appendChild(header)
+      descriptionPanel.appendChild(body)
+    
+      this.player.container.appendChild(descriptionPanel)
+    
+      this.descriptionPanel = descriptionPanel
+      this.descriptionBody = body
+    
+      // Close button behavior — keep toggle button state in sync
+      closeBtn.addEventListener("click", () => {
+        this.closeTextPanel()
+      })
+    }
+  
+  attachEvents() {
+      this.track.addEventListener("cuechange", () => {
+        const cues = this.track.activeCues
+        if (cues.length === 0) {
+          if (this.textEnabled) {
+            this.descriptionBody.textContent = ""
+          }
+          return
+        }
+  
+        const text = cues[0].text
+  
+        // show description text
+        if (this.textEnabled) {
+          this.descriptionBody.textContent = text
+        }
+  
+        // speak description
+        if (this.speechEnabled) {
+          this.speak(text)
+        }
+  
+      })
+  
+  }
+
+  speak(text) {
+      if (!text) return
+      // cancel previous speech
+      this.synth.cancel()
+  
+      // pause video
+      if (!this.media.paused) {
+        this.media.pause()
+      }
+  
+      const utterance = new SpeechSynthesisUtterance(text)
+      utterance.onend = () => {
+        if (this.speechEnabled && this.media.paused) {
+          this.media.play()
+        }
+      }
+      this.synth.speak(utterance)
+    }
+  
+  // AD button
+  toggleSpeech() {
+      this.speechEnabled = !this.speechEnabled
+      if (!this.speechEnabled) {
+        this.synth.cancel()
+      }
+    }
+  
+  isSpeechEnabled() {
+      return this.speechEnabled
+    }
+  
+  // DD button
+  toggleText() {
+    if (this.textEnabled) {
+      this.closeTextPanel()
+    } else {
+      this.openTextPanel()
+    }
+  }
+
+  isTextEnabled() {
+      return this.textEnabled
+    }
+  
+}

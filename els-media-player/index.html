@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>els-media-player</title>
+  <!-- HTML -->
+  <link rel="stylesheet" href="/src/styles/ElsMediaPlayer.css">
+</head>
+
+<body>
+
+  <h2>First Video - XHR using data-transcript attribute on video for transcript</h2>
+
+  <div class="els-player">
+    <!-- XHR using data-transcript attribute on video-->
+    <video id="video_sample_trans" width="640" controls data-transcript="media/sample_trans.txt">
+      <source src="/media/9780443285646_0083.mp4" type="video/mp4">
+      <track default="default" kind="captions" src="/media/sample.vtt" srclang="en" label="English">
+    </video>
+  </div>
+
+  <h2>Second Video - Embedded transcript</h2>
+
+  <div class="els-player">
+    <video id="video2" width="640" controls preload="metadata">
+      <source src="/media/sample.mp4" type="video/mp4">
+      <track default="default" kind="captions" src="/media/sample1.vtt" srclang="en" label="English">
+      <track kind="descriptions" src="/media/sample_desc.vtt" srclang="en" label="Audio Description">
+    </video>
+  </div>
+  <!-- Embedded transcript - outside .els-player-->
+  <script type="text/plain" id="video2-transcript">
+    00:00 A grayscale ultrasound image appears.
+    00:05 The lesion becomes visible.
+    00:12 A fusiform lesion appears.
+  </script>
+
+  <h2>Third Video</h2>
+  <div class="els-player">
+    <video id="video3" width="640" controls>
+      <source src="/media/sample.mp4" type="video/mp4">
+      <track default="default" kind="captions" src="/media/sample.vtt" srclang="en" label="English">
+      <track kind="descriptions" src="/media/sample_desc.vtt" srclang="en" label="Audio Description">
+    </video>
+  </div>
+
+  <h2>Fourth Video</h2>
+  <div class="els-player">
+    <video id="video4" width="640" controls>
+      <source src="/media/sample.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <h2>Remote Video</h2>
+  <div class="els-player">
+    <video id="video_sample_trans">
+      <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+    </video>
+  </div>
+  
+  <h2>Streaming Video</h2>
+  <div class="els-player">
+    <video id="video_sample_trans">
+      <source src="https://static.us.elsevierhealth.com/knechtle_9_9780443113291/9780443113291_0005.m3u8"
+        type="application/x-mpegURL">
+      <track kind="captions" label="Closed Caption" srclang="en"
+        src="https://static.us.elsevierhealth.com/knechtle_9_9780443113291/9780443113291_0005.vtt" />
+      <track kind="descriptions" label="Audio Description" srclang="en"
+        src="https://static.us.elsevierhealth.com/knechtle_9_9780443113291/9780443113291_0005.vtt" />
+    </video>
+  </div>
+
+  <h2>Audio with captions - will work for CC and TR</h2>
+
+  <div class="els-player">
+    <audio id="audio1" controls>
+      <source src="/media/sample.mp3" type="audio/mpeg">
+      <track default="default" kind="captions" src="/media/sample.vtt" srclang="en" label="English">
+    </audio>
+  </div>
+
+  <h2>Audio with  Embedded transcript</h2>
+
+  <div class="els-player">
+    <audio id="audio2" controls>
+      <source src="/media/sample.mp3" type="audio/mpeg">
+      <track default="default" kind="captions" src="/media/sample.vtt" srclang="en" label="English">
+    </audio>
+  </div>
+  <!-- Embedded transcript - outside .els-player-->
+  <script type="text/plain" id="video2-transcript">
+    00:00 A grayscale ultrasound image appears.
+    00:05 The lesion becomes visible.
+    00:12 A fusiform lesion appears.
+  </script>
+
+  <h2>Audio with Transcript using data-transcript attribute</h2>
+
+  <div class="els-player">
+    <audio id="audio1" data-transcript="media/sample_trans.txt" controls>
+      <source src="/media/sample.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+  
+  <script src="/hlsjs/hls.min.js"></script>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,627 @@
+
+.els-player {
+  position: relative;      /* needed for captions overlay */
+  width: 740px;            /* fixed width for the player container */
+  max-width: 100%;         /* responsive on smaller screens */
+  page-break-inside: avoid;
+  break-inside: avoid;
+  display:inline-block;
+  font-family: arial;
+}
+
+.els-media-wrapper {
+  position: relative;
+}
+
+.els-player video {
+  width: 100%;     /* fill the container */
+  height: auto;    /* maintain aspect ratio */
+  display: block;  /* remove inline spacing */
+}
+
+.els-hidden {
+  display: none !important;
+}
+
+.els-controls {
+  width: 100%;
+  background: #000;
+  color: #fff;
+  font-family: sans-serif;
+  padding: 18px 20px;
+  box-sizing: border-box;
+}
+.els-controls .els-row{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.els-captions-panel {
+  position: absolute;
+  bottom: 0px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: white;
+  padding: 10px 10px;
+  pointer-events: none;
+  display: none;
+}
+
+.els-caption-text {
+  display: inline-block;
+  background: rgba(0,0,0,0.8);
+  color: white;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.els-caption-text:empty {
+  display: none;
+}
+
+.els-captions-panel.active {
+  display: block; /* show when CC is on */
+}
+.els-captions-panel:empty {
+  display: none;
+}
+
+
+.els-panel-body {
+  overflow: auto;
+}
+
+.els-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.els-panel-title{
+  font-size:18px;
+  font-weight:600;
+  color: #f5f5f5;
+}
+
+.els-panel-close{
+  background:transparent;
+  border:none;
+  color:white;
+  font-size:20px;
+  cursor:pointer;
+}
+
+.els-description-panel {
+  line-height: 1.5;
+  background: #000000;
+  border: 1px solid gray;
+  margin-bottom: 2px;
+  display: none;
+}
+.els-description-panel.active {
+  display: block; /* show when CC is on */
+}
+
+.els-description-panel .els-panel-header{
+  padding: 5px 10px;
+  border-bottom: 1px solid #444;
+}
+
+.els-transcript-panel {
+  background: #5d794f;
+  border: 1px solid gray;
+  display: none;
+}
+.els-transcript-panel.active {
+  display: block; 
+}
+
+.els-transcript-item {
+  padding: 4px 3px;
+  cursor: pointer;
+  line-height: 1.5;
+}
+
+.els-transcript-item:hover,
+.els-transcript-item.seekable:hover {
+  text-decoration: underline;
+}
+
+.els-transcript-item.active {
+  background: #FFFF00;
+  color: #000;
+}
+
+.els-transcript-panel .els-panel-header{
+  padding: 5px 10px;
+}
+.els-transcript-panel .els-trans-body-wrapper{
+  padding: 10px;
+  padding-top: 0px;
+}
+.els-transcript-panel .els-panel-body {
+  max-height: 80px;
+  background-color: #FFFFFF;
+  padding: 10px 10px;
+}
+
+.els-description-panel .els-panel-body {
+  color: #FFFFFF;
+  min-height: 25px;
+  padding: 10px;
+}
+
+.els-speed-options li {
+  list-style-type: none;
+}
+
+.els-loading-spinner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.3);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.els-loading-spinner.active {
+  opacity: 1;
+}
+
+.els-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #fff;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: els-spin 0.8s linear infinite;
+}
+
+@keyframes els-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.section-left,
+.section-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.section-left .group1{
+  display: flex;
+  gap: 10px;
+}
+
+.els-ctrl-container {
+  display: flex;
+  align-items: center;
+  
+}
+.els-ctrl-container.els-volume-container{
+  gap: 4px;
+}
+
+.els-progress-container {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.els-time {
+  white-space: nowrap;
+  /*color: #2a8f00;*/
+  /*font-weight: 600;*/
+}
+
+.els-volume {
+  width: 100px;
+}
+
+.els-settings-container {
+  position: relative;
+}
+
+.els-settings-panel {
+  display: none;
+  position: absolute;
+  bottom: 70px;
+  right: -45px;
+  background: rgba(0,0,0,0.8);
+  color: white;
+  border: 1px solid #444;
+  border-radius: 20px;
+}
+
+.els-settings-panel.active,
+.els-settings-container.open .els-settings-panel {
+  display: block;
+}
+
+.els-setting-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 230px; /* Adjust as needed */
+  color: white;
+  padding: 10px 10px;
+}
+
+.els-setting-item span:first-child{
+  flex:1;
+  white-space:nowrap;
+}
+
+.els-speed-panel{
+  display:none;
+}
+
+.els-speed-panel.active{
+  display:block;
+}
+
+.els-speed-panel-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  border-bottom: 1px solid #444;
+  padding: 10px 15px;
+}
+.els-settings-main{
+  padding: 5px;
+}
+.els-settings-main.hidden {
+  display: none;
+}
+
+.els-back-btn{
+  background:none;
+  border:none;
+  color:white;
+  cursor:pointer;
+  padding-left: 0;
+}
+
+.els-speed-options {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.els-speed-options li,
+.els-speed-option {
+  padding: 10px 15px 10px 40px;
+  cursor: pointer;
+  position: relative;
+}
+
+.els-speed-options li:hover,
+.els-speed-option:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+.els-speed-options .active,
+.els-speed-option.active {
+  color: #2a8f00;
+  font-weight: 600;
+  background: #333;
+}
+
+.els-speed-options .active::before,
+.els-speed-option.active::before {
+  content: '\2713';
+  margin-right: 8px;
+  font-weight: bold;
+  position: absolute;
+  left: 15px;
+  top: 10px;
+}
+
+.els-row + .els-row {
+  margin-top: 20px;
+}
+
+.els-progress-bar {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  height: 5px;
+  background-color: rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+}
+
+.els-progress-buffered {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0%;
+  background-color: rgba(255, 255, 255, 0.75);
+  z-index: 1;
+}
+
+.els-progress-played {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0%;
+  background-color: #2a8f00;
+  z-index: 2;
+}
+
+.els-progress {
+  position: absolute;
+  width: 100%;
+  height: 6px;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.els-progress-played::after {
+  content: '';
+  position: absolute;
+  right: -10px; /* Half of width to center */
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  background-color: #FFFFFF;
+  border-radius: 50%;
+  z-index: 3;
+}
+
+/* Hide the default range input appearance but keep it functional for seeking */
+input.els-progress {
+  position: absolute;
+  top: -5px; /* Increase hit area */
+  left: 0;
+  width: 100%;
+  height: 15px;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 4;
+  margin: 0;
+}
+
+/* Chrome, Safari, Edge */
+input.els-volume::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 20px;
+  width: 20px;
+  background-color: #FFFFFF;
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+  
+  /* THIS FIXES THE SHIFT */
+  margin-top: 1.5px; 
+}
+
+/* Firefox */
+input.els-volume::-moz-range-thumb {
+  height: 20px;
+  width: 20px;
+  background-color: #FFFFFF;
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+  
+  /* Firefox centers differently, usually needs no margin or 0 */
+  margin-top: 2px; 
+}
+
+/* Ensure the track itself isn't being squashed */
+input.els-volume {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px; /* Matches your Progress Bar height */
+  background: linear-gradient(to right, #2a8f00 var(--volume-percent, 100%), rgba(255, 255, 255, 0.3) var(--volume-percent, 100%));
+  border-radius: 5px;
+  outline: none;
+}
+
+input.els-volume::-moz-range-track {
+  height: 5px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 5px;
+}
+
+
+.els-btn-toggle {
+  position: relative;
+  width: 40px;
+  height: 20px;
+  background-color: rgba(255, 255, 255, 0.3); /* Default: 30% white */
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  outline: none;
+}
+
+/* The White Circle */
+.els-btn-toggle::after {
+  content: '';
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  width: 20px;
+  height: 20px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  transition: transform 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+}
+
+/* ON State (Add this class via JS) */
+.els-btn-toggle.active {
+  background-color: #2a8f00; /* Green Fill */
+}
+
+/* Move circle to the right when active */
+.els-btn-toggle.active::after {
+  transform: translateX(20px);
+}
+.els-btn-icon{
+  background:transparent;
+  border:0;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;  
+  padding: 0px;
+}
+
+.els-btn-icon.els-mute{
+  width: 26px;
+}
+
+.els-icon{
+  fill:#fff;
+  pointer-events:none;
+}
+
+.els-icon text{
+  fill:inherit;
+}
+
+.els-icon.arrow-left {
+  transform: scaleX(-1);
+}
+
+.els-controls button:hover .els-icon{
+  fill:#2a8f00;
+}
+.els-controls button.active .els-icon{
+  fill:#2a8f00;
+}
+
+.els-controls button:focus-visible{
+  outline:2px solid #2a8f00;
+  outline-offset:2px;
+}
+
+.cls-reset {
+  fill: none;
+  stroke: #fff;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2px;
+}
+
+.els-controls button:hover .cls-reset {
+  stroke:#2a8f00;
+}
+
+.els-speed-display{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: none;
+  color: #FFF;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.els-speed-menu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.els-speed-menu span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.els-speed-icon {
+  display: flex;
+  align-items: center;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.els-speed-value{
+  /*color: #2a8f00;*/
+}
+
+.els-speed-icon svg {
+  display: block;
+}
+
+/* Fullscreen: video left, transcript & description panels right (400px) */
+.els-player.els-fullscreen {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.els-player.els-fullscreen .els-fullscreen-layout {
+  display: flex;
+  flex-direction: row;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+.els-player.els-fullscreen .els-fullscreen-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.els-player.els-fullscreen .els-fullscreen-main .els-media-wrapper {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.els-player.els-fullscreen .els-fullscreen-main .els-media-wrapper video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.els-player.els-fullscreen .els-fullscreen-panels {
+  width: 400px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: #000;
+  border-left: 1px solid #444;
+  overflow: auto;
+}
+
+.els-player.els-fullscreen .els-fullscreen-panels .els-transcript-panel,
+.els-player.els-fullscreen .els-fullscreen-panels .els-description-panel {
+  flex: 0 0 auto;
+  margin-bottom: 0;
+  border-radius: 0;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+}

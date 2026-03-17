@@ -1,0 +1,2 @@
+HLS Quality Selector (Auto / 1080p / 720p / 480p)
+Auto-hide controls while video is playing
