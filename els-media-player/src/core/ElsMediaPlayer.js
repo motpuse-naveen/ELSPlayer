@@ -36,6 +36,7 @@ export default class ElsMediaPlayer {
 
   init() {
     this.buildStructure();
+    this.applyMediaTypeClass();
     this.attachEvents();
 
     const source = this.detectSource();
@@ -44,6 +45,18 @@ export default class ElsMediaPlayer {
     }
 
     this.attachLoadingEvents();
+  }
+
+  applyMediaTypeClass() {
+    if (!this.container || !this.container.classList) return;
+
+    this.container.classList.remove("els-video", "els-audio");
+
+    if (this.type === "video") {
+      this.container.classList.add("els-video");
+    } else if (this.type === "audio") {
+      this.container.classList.add("els-audio");
+    }
   }
 
   buildStructure() {

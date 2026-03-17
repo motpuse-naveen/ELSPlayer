@@ -39,10 +39,6 @@
 }
 
 .els-captions-panel {
-  position: absolute;
-  bottom: 0px;
-  left: 0;
-  right: 0;
   text-align: center;
   color: white;
   padding: 10px 10px;
@@ -70,7 +66,18 @@
 .els-captions-panel:empty {
   display: none;
 }
+.els-player.els-video .els-captions-panel{
+  position: absolute;
+  bottom: 0px;
+  left: 0;
+  right: 0;
+}
 
+.els-player.els-audio .els-media-wrapper{
+  background-color: #444;
+  border: 1px solid #333;
+  min-height: 100px;
+}
 
 .els-panel-body {
   overflow: auto;
