@@ -99,7 +99,7 @@ export default class ElsMediaPlayer {
     }
     // create video view
     const videoComponent = document.createElement("div");
-    videoComponent.className = "els-video-component";
+    videoComponent.className = "els-video-component els-fade-panel";
 
     const wrapper = document.createElement("div");
     wrapper.className = "els-media-wrapper";
@@ -132,7 +132,7 @@ export default class ElsMediaPlayer {
 
     // create hidden view
     const thumbComponent = document.createElement("div");
-    thumbComponent.className = "els-thumb-component els-hidden";
+    thumbComponent.className = "els-thumb-component els-fade-panel els-hidden";
 
     this.container.appendChild(thumbComponent);
     this.thumbComponent = thumbComponent;
@@ -182,15 +182,93 @@ export default class ElsMediaPlayer {
 
   toggleVideoView(hide) {
     if (this.type !== "video") return;
+
+    // Prevent overlapping transitions (double-clicks, rapid toggles)
+    if (this._videoViewTransitioning) return;
+    this._videoViewTransitioning = true;
   
     if (hide) {
       this.pause(); // keep position
     }
-  
-    this.videoComponent.classList.toggle("els-hidden", hide);
-    this.thumbComponent.classList.toggle("els-hidden", !hide);
-  
-    this.announce(hide ? "Video hidden" : "Video shown");
+
+    const videoEl = this.videoComponent;
+    const thumbEl = this.thumbComponent;
+    const fadeOutEl = hide ? videoEl : thumbEl;
+
+    const focusShowButton = () => {
+      const btn = thumbEl?.querySelector(".els-show-video");
+      if (btn) btn.focus();
+    };
+
+    const focusSettingsButton = () => {
+      const settingsBtn = this.container?.querySelector(
+        ".els-controls .els-settings"
+      );
+      if (settingsBtn) settingsBtn.focus();
+    };
+
+    const finish = () => {
+      if (hide) {
+        videoEl.classList.add("els-hidden");
+        thumbEl.classList.remove("els-hidden");
+        focusShowButton();
+      } else {
+        thumbEl.classList.add("els-hidden");
+        videoEl.classList.remove("els-hidden");
+        focusSettingsButton();
+      }
+
+      videoEl.classList.remove("els-fade-out");
+      thumbEl.classList.remove("els-fade-out");
+
+      this.announce(hide ? "Video hidden" : "Video shown");
+      this._videoViewTransitioning = false;
+    };
+
+    // Prepare: ensure both elements participate in transition
+    if (hide) {
+      thumbEl.classList.remove("els-hidden");
+      thumbEl.classList.add("els-fade-out"); // start hidden, then fade in
+      videoEl.classList.remove("els-hidden");
+
+      requestAnimationFrame(() => {
+        // fade video out, fade thumb in
+        videoEl.classList.add("els-fade-out");
+        thumbEl.classList.remove("els-fade-out");
+      });
+    } else {
+      videoEl.classList.remove("els-hidden");
+      videoEl.classList.add("els-fade-out"); // start hidden, then fade in
+      thumbEl.classList.remove("els-hidden");
+
+      requestAnimationFrame(() => {
+        // fade thumb out, fade video in
+        thumbEl.classList.add("els-fade-out");
+        videoEl.classList.remove("els-fade-out");
+      });
+    }
+
+    // If reduced motion or transition doesn't fire, complete via timeout.
+    const transitionMs = 220;
+    let done = false;
+    const completeOnce = () => {
+      if (done) return;
+      done = true;
+      clearTimeout(timeoutId);
+      finish();
+    };
+
+    const onFadeOutEnd = (e) => {
+      if (e.propertyName !== "opacity") return;
+      if (e.target !== fadeOutEl) return;
+      completeOnce();
+    };
+
+    const timeoutId = setTimeout(() => {
+      completeOnce();
+    }, transitionMs + 120);
+
+    fadeOutEl.addEventListener("transitionend", onFadeOutEnd, { once: true });
   }
 
   attachEvents() {

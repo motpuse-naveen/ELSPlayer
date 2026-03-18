@@ -25,6 +25,24 @@
 .els-hidden {
   display: none !important;
 }
+
+/* Fade transition panels (video <-> thumbnail) */
+.els-fade-panel {
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  will-change: opacity, transform;
+}
+
+.els-fade-out {
+  opacity: 0;
+  transform: scale(0.985);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .els-fade-panel {
+    transition: none;
+  }
+}
 .els-settings-main.hidden {
   display: none;
 }
