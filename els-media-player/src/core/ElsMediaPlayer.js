@@ -144,7 +144,9 @@ export default class ElsMediaPlayer {
     const el = this.thumbComponent;
 
     el.innerHTML = `
-      <div class="els-hidden-thumb"></div>
+      <div class="els-hidden-thumb">
+        <img class="els-hidden-thumb-img" alt="">
+      </div>
       <div class="els-hidden-title"></div>
       <div class="els-hidden-button">
           <button class="els-show-video">Show Video</button>
@@ -163,18 +165,18 @@ export default class ElsMediaPlayer {
   }
 
   setHiddenThumbnail() {
-    const thumb = this.thumbComponent.querySelector(".els-hidden-thumb");
+    const img = this.thumbComponent.querySelector(".els-hidden-thumb-img");
     const poster = this.media.getAttribute("poster");
 
     if (poster) {
-      thumb.style.backgroundImage = `url(${poster})`;
+      img.src = poster;
+      img.removeAttribute("aria-hidden");
     } else {
       // fallback SVG
       const svg = Icons.videoFallback;
-      thumb.style.backgroundImage =
-        "url('data:image/svg+xml;charset=utf-8," +
-        encodeURIComponent(svg) +
-        "')";
+      img.src =
+        "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      img.setAttribute("aria-hidden", "true");
     }
   }
 
