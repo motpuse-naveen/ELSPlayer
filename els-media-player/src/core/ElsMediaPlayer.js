@@ -37,7 +37,6 @@ export default class ElsMediaPlayer {
 
   init() {
     this.buildStructure();
-    this.setupResponsiveLayout();
     this.applyMediaTypeClass();
     this.applyAudioFallbackArtwork();
     this.attachEvents();
@@ -56,31 +55,18 @@ export default class ElsMediaPlayer {
     const ddOpen = !!this.audioDescription?.isTextEnabled?.();
     const open = transcriptOpen || ddOpen;
     this.container.classList.toggle("els-panels-open", open);
-  }
 
-  setupResponsiveLayout() {
-    if (!this.container || !window.ResizeObserver) return;
-
-    // Fixed panel width (400px) + minimum useful video width (~600px)
-    // Hysteresis avoids class flicker near threshold.
-    const enableAt = 1000;
-    const disableAt = 960;
-
-    const apply = (w) => {
-      if (typeof w !== "number") return;
-      const isSide = this.container.classList.contains("els-layout--side");
-      if (!isSide && w >= enableAt) this.container.classList.add("els-layout--side");
-      if (isSide && w <= disableAt) this.container.classList.remove("els-layout--side");
-    };
-
-    if (this._layoutRO) this._layoutRO.disconnect();
-    this._layoutRO = new ResizeObserver((entries) => {
-      const w = entries?.[0]?.contentRect?.width;
-      apply(w);
-    });
-
-    this._layoutRO.observe(this.container);
-    apply(this.container.getBoundingClientRect().width);
+    // For non-fullscreen, decide side vs stacked layout based on parent width
+    if (!this.isFullscreen()) {
+      const parent = this.container.parentElement || this.container;
+      const width = parent.getBoundingClientRect().width;
+      const enableAt = 1000;
+      if (open && width >= enableAt) {
+        this.container.classList.add("els-layout--side");
+      } else {
+        this.container.classList.remove("els-layout--side");
+      }
+    }
   }
 
   applyMediaTypeClass() {

@@ -1,12 +1,20 @@
 
 .els-player {
   position: relative;      /* needed for captions overlay */
-  width: 740px;            /* fixed width for the player container */
+  width: 740px;            /* default (EPUB / inline embed requirement) */
   max-width: 100%;         /* responsive on smaller screens */
   page-break-inside: avoid;
   break-inside: avoid;
   display:inline-block;
   font-family: arial;
+}
+
+/* When side-by-side panels are shown, allow the container to expand
+   beyond 740px (video + 400px panel). */
+.els-player.els-layout--side {
+  width: 100%;
+  max-width: 1140px; /* 740 + 400 */
+  display: block;
 }
 .els-player button{
   font-size: 16px;
@@ -783,10 +791,6 @@ input.els-progress:focus-visible{
   min-width: 0;
   display: flex;
   flex-direction: column;
-}
-
-.els-player.els-fullscreen .els-media-wrapper {
-  /* handled above (shared with side layout) */
 }
 
 .els-player.els-fullscreen .els-media-wrapper video {
