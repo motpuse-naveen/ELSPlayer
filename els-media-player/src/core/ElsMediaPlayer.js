@@ -37,6 +37,7 @@ export default class ElsMediaPlayer {
 
   init() {
     this.buildStructure();
+    this.setupResponsiveLayout();
     this.applyMediaTypeClass();
     this.applyAudioFallbackArtwork();
     this.attachEvents();
@@ -47,6 +48,39 @@ export default class ElsMediaPlayer {
     }
 
     this.attachLoadingEvents();
+  }
+
+  updatePanelsOpenState() {
+    if (!this.container?.classList) return;
+    const transcriptOpen = !!this.transcript?.isVisible?.();
+    const ddOpen = !!this.audioDescription?.isTextEnabled?.();
+    const open = transcriptOpen || ddOpen;
+    this.container.classList.toggle("els-panels-open", open);
+  }
+
+  setupResponsiveLayout() {
+    if (!this.container || !window.ResizeObserver) return;
+
+    // Fixed panel width (400px) + minimum useful video width (~600px)
+    // Hysteresis avoids class flicker near threshold.
+    const enableAt = 1000;
+    const disableAt = 960;
+
+    const apply = (w) => {
+      if (typeof w !== "number") return;
+      const isSide = this.container.classList.contains("els-layout--side");
+      if (!isSide && w >= enableAt) this.container.classList.add("els-layout--side");
+      if (isSide && w <= disableAt) this.container.classList.remove("els-layout--side");
+    };
+
+    if (this._layoutRO) this._layoutRO.disconnect();
+    this._layoutRO = new ResizeObserver((entries) => {
+      const w = entries?.[0]?.contentRect?.width;
+      apply(w);
+    });
+
+    this._layoutRO.observe(this.container);
+    apply(this.container.getBoundingClientRect().width);
   }
 
   applyMediaTypeClass() {
@@ -97,6 +131,28 @@ export default class ElsMediaPlayer {
       this.viewVideo = this.container.querySelector(".els-video-component");
       return;
     }
+
+    // Layout wrapper (main + panels)
+    const layout = document.createElement("div");
+    layout.className = "els-layout";
+
+    const layoutMain = document.createElement("div");
+    layoutMain.className = "els-layout-main";
+
+    const layoutPanels = document.createElement("div");
+    layoutPanels.className = "els-layout-panels";
+
+    layout.appendChild(layoutMain);
+    layout.appendChild(layoutPanels);
+
+    // Insert layout as early as possible near the media element
+    // so existing markup order remains intuitive.
+    this.media.parentNode.insertBefore(layout, this.media);
+
+    this.layout = layout;
+    this.layoutMain = layoutMain;
+    this.layoutPanels = layoutPanels;
+
     // create video view
     const videoComponent = document.createElement("div");
     videoComponent.className = "els-video-component els-fade-panel";
@@ -105,7 +161,7 @@ export default class ElsMediaPlayer {
     wrapper.className = "els-media-wrapper";
 
     // move media into wrapper
-    this.media.parentNode.insertBefore(videoComponent, this.media);
+    layoutMain.appendChild(videoComponent);
     videoComponent.appendChild(wrapper);
     wrapper.appendChild(this.media);
 
@@ -191,7 +247,9 @@ export default class ElsMediaPlayer {
       this.pause(); // keep position
     }
 
-    const videoEl = this.videoComponent;
+    // Hide/show the entire layout region (video + controls + panels) when available.
+    // "Hide Video" means hide everything related to the player UI.
+    const videoEl = this.layout || this.layoutMain || this.videoComponent;
     const thumbEl = this.thumbComponent;
     const fadeOutEl = hide ? videoEl : thumbEl;
 

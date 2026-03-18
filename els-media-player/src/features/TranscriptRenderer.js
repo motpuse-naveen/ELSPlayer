@@ -64,7 +64,7 @@ export default class TranscriptRenderer {
     transcriptPanel.appendChild(bodyWrap);
 
     const parent =
-      this.player.videoComponent || this.player.container;
+      this.player.layoutPanels || this.player.videoComponent || this.player.container;
     parent.appendChild(transcriptPanel);
   
     this.transcriptPanel = transcriptPanel;
@@ -74,6 +74,7 @@ export default class TranscriptRenderer {
     closeBtn.addEventListener("click", () => {
       this.visible = false;
       transcriptPanel.classList.remove("active");
+      this.player?.updatePanelsOpenState?.();
       const trBtn = this.player.container.querySelector(".els-controls .els-tr");
       if (trBtn) {
         trBtn.setAttribute("aria-pressed", "false");
@@ -225,6 +226,7 @@ export default class TranscriptRenderer {
     } else {
       this.transcriptPanel.classList.remove("active");
     }
+    this.player?.updatePanelsOpenState?.();
   }
 
   isVisible() {

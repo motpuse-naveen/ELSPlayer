@@ -45,12 +45,14 @@ export default class AudioDescriptionRenderer {
     if (this.descriptionBody) this.descriptionBody.textContent = ""
     if (this.descriptionPanel) this.descriptionPanel.classList.remove("active")
     this.syncDdButtonState(false)
+    this.player?.updatePanelsOpenState?.()
   }
 
   openTextPanel() {
     this.textEnabled = true
     if (this.descriptionPanel) this.descriptionPanel.classList.add("active")
     this.syncDdButtonState(true)
+    this.player?.updatePanelsOpenState?.()
   }
 
   createDescriptionContainer() {
@@ -86,7 +88,7 @@ export default class AudioDescriptionRenderer {
       descriptionPanel.appendChild(body)
 
       const parent =
-        this.player.videoComponent || this.player.container
+        this.player.layoutPanels || this.player.videoComponent || this.player.container
       parent.appendChild(descriptionPanel)
     
       this.descriptionPanel = descriptionPanel

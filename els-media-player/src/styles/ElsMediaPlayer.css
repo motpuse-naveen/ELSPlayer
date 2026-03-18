@@ -16,6 +16,95 @@
   position: relative;
 }
 
+.els-layout {
+  display: flex;
+  flex-direction: column; /* default: video + controls on top, panels below */
+  width: 100%;
+}
+
+.els-layout-main {
+  min-width: 0;
+}
+
+.els-layout-panels {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Side-by-side mode (container is wide enough) */
+.els-player.els-layout--side .els-layout {
+  flex-direction: row;
+  width: 100%;
+  min-height: 0;
+}
+
+.els-player.els-layout--side .els-layout-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.els-player.els-layout--side .els-layout-panels {
+  width: 400px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: #000;
+  border-left: 1px solid #444;
+  overflow: auto;
+  min-height: 0;
+}
+
+.els-player.els-layout--side:not(.els-panels-open) .els-layout-panels {
+  display: none;
+  width: 0;
+  border-left: none;
+}
+
+.els-player.els-fullscreen:not(.els-panels-open) .els-layout-panels {
+  display: none;
+  width: 0;
+  border-left: none;
+}
+
+.els-player.els-layout--side .els-video-component,
+.els-player.els-fullscreen .els-video-component {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.els-player.els-layout--side .els-media-wrapper,
+.els-player.els-fullscreen .els-media-wrapper {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.els-player.els-layout--side .els-media-wrapper video,
+.els-player.els-fullscreen .els-media-wrapper video {
+  max-height: 100%;
+}
+
+.els-player.els-layout--side .els-transcript-panel,
+.els-player.els-layout--side .els-description-panel {
+  margin-bottom: 0;
+  border-radius: 0;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+}
+
+/* Transcript body height: bottom layout uses 80px max; side layout should scroll naturally */
+.els-player.els-layout--side .els-transcript-panel .els-panel-body {
+  max-height: none;
+}
+
 .els-player video {
   width: 100%;     /* fill the container */
   height: auto;    /* maintain aspect ratio */
@@ -683,54 +772,33 @@ input.els-progress:focus-visible{
   flex-direction: column;
 }
 
-.els-player.els-fullscreen .els-fullscreen-layout {
-  display: flex;
+.els-player.els-fullscreen .els-layout {
   flex-direction: row;
   flex: 1;
   min-height: 0;
-  width: 100%;
 }
 
-.els-player.els-fullscreen .els-fullscreen-main {
+.els-player.els-fullscreen .els-layout-main {
   flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
 }
 
-.els-player.els-fullscreen .els-fullscreen-main .els-media-wrapper {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.els-player.els-fullscreen .els-media-wrapper {
+  /* handled above (shared with side layout) */
 }
 
-.els-player.els-fullscreen .els-fullscreen-main .els-media-wrapper video {
+.els-player.els-fullscreen .els-media-wrapper video {
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
 
-.els-player.els-fullscreen .els-fullscreen-panels {
-  width: 400px;
+.els-player.els-fullscreen .els-layout-panels {
+  width: 350px;
   flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  background: #000;
-  border-left: 1px solid #444;
   overflow: auto;
-}
-
-.els-player.els-fullscreen .els-fullscreen-panels .els-transcript-panel,
-.els-player.els-fullscreen .els-fullscreen-panels .els-description-panel {
-  flex: 0 0 auto;
-  margin-bottom: 0;
-  border-radius: 0;
-  border-left: none;
-  border-right: none;
-  border-top: none;
 }
 
 /* hide video */

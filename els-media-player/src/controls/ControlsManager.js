@@ -129,9 +129,16 @@ export default class ControlsManager {
         </div>
       `;
 
-    //this.player.container.appendChild(controls);
-    const wrapper = this.player.container.querySelector(".els-media-wrapper");
-    wrapper.after(controls);
+    // Prefer inserting controls into the main layout region (video left, panels right).
+    const main = this.player.layoutMain;
+    if (main) {
+      main.appendChild(controls);
+    } else {
+      // Fallback for older structure
+      const wrapper = this.player.container.querySelector(".els-media-wrapper");
+      if (wrapper) wrapper.after(controls);
+      else this.player.container.appendChild(controls);
+    }
     this.controls = controls;
     this.injectIcons();
 
