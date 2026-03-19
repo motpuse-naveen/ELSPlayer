@@ -73,6 +73,8 @@ export default class ElsMediaPlayer {
     const ddOpen = !!this.audioDescription?.isTextEnabled?.();
     const open = transcriptOpen || ddOpen;
     this.container.classList.toggle("els-panels-open", open);
+    this.container.classList.toggle("els-transcript-open", transcriptOpen);
+    this.container.classList.toggle("els-dd-open", ddOpen);
 
     // For non-fullscreen, decide side vs stacked layout based on parent width
     if (!this.isFullscreen()) {
@@ -359,6 +361,8 @@ export default class ElsMediaPlayer {
 
   attachLoadingEvents() {
     const showSpinner = () => {
+      if (this._suppressLoader) return;
+      if (this.media.paused) return;
       if (this.spinner) {
         this.spinner.classList.add("active");
       }
@@ -371,12 +375,20 @@ export default class ElsMediaPlayer {
     };
 
     this.media.addEventListener("waiting", showSpinner);
-    this.media.addEventListener("stalled", showSpinner);
-    this.media.addEventListener("seeking", showSpinner);
+    //this.media.addEventListener("stalled", showSpinner);
+    //this.media.addEventListener("seeking", showSpinner);
 
     this.media.addEventListener("playing", hideSpinner);
+    this.media.addEventListener("pause", hideSpinner);
     this.media.addEventListener("canplay", hideSpinner);
     this.media.addEventListener("seeked", hideSpinner);
+  }
+
+  setLoaderSuppressed(suppressed) {
+    this._suppressLoader = !!suppressed;
+    if (suppressed && this.spinner) {
+      this.spinner.classList.remove("active");
+    }
   }
 
   showError(message) {

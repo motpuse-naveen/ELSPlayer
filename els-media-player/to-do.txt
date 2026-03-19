@@ -1,2 +1,4 @@
 HLS Quality Selector (Auto / 1080p / 720p / 480p)
 Auto-hide controls while video is playing
+If the remote player location is not supported then player should load by using local files.
+Transcript and Detail description Panel height problems.

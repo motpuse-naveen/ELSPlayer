@@ -5,7 +5,9 @@
   max-width: 100%;         /* responsive on smaller screens */
   page-break-inside: avoid;
   break-inside: avoid;
-  display:inline-block;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
   font-family: arial;
 }
 
@@ -112,6 +114,47 @@
 /* Transcript body height: bottom layout uses 80px max; side layout should scroll naturally */
 .els-player.els-layout--side .els-transcript-panel .els-panel-body {
   max-height: none;
+}
+
+/* Side/fullscreen panel height behavior:
+   - Transcript only: transcript fills full panel height
+   - Transcript + Detail Description: split panel space equally
+   - Detail Description only: description fills full panel height */
+.els-player.els-layout--side.els-transcript-open:not(.els-dd-open) .els-layout-panels .els-transcript-panel.active,
+.els-player.els-fullscreen.els-transcript-open:not(.els-dd-open) .els-layout-panels .els-transcript-panel.active,
+.els-player.els-layout--side:not(.els-transcript-open).els-dd-open .els-layout-panels .els-description-panel.active,
+.els-player.els-fullscreen:not(.els-transcript-open).els-dd-open .els-layout-panels .els-description-panel.active {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.els-player.els-layout--side.els-transcript-open.els-dd-open .els-layout-panels .els-transcript-panel.active,
+.els-player.els-layout--side.els-transcript-open.els-dd-open .els-layout-panels .els-description-panel.active,
+.els-player.els-fullscreen.els-transcript-open.els-dd-open .els-layout-panels .els-transcript-panel.active,
+.els-player.els-fullscreen.els-transcript-open.els-dd-open .els-layout-panels .els-description-panel.active {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.els-player.els-layout--side .els-transcript-panel.active .els-trans-body-wrapper,
+.els-player.els-fullscreen .els-transcript-panel.active .els-trans-body-wrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.els-player.els-layout--side .els-transcript-panel.active .els-panel-body,
+.els-player.els-fullscreen .els-transcript-panel.active .els-panel-body,
+.els-player.els-layout--side .els-description-panel.active .els-panel-body,
+.els-player.els-fullscreen .els-description-panel.active .els-panel-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
 }
 
 .els-player video {

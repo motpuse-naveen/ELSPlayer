@@ -31,7 +31,7 @@ export default defineConfig(({ mode }) => {
       outDir: "dist",
       // Keep minified build artifacts when running debug build next.
       emptyOutDir: !isDebug,
-      copyPublicDir: false,
+      copyPublicDir: true,
     },
   };
 });

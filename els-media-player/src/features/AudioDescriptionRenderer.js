@@ -123,6 +123,8 @@ export default class AudioDescriptionRenderer {
   
         // speak description
         if (this.speechEnabled) {
+          // Suppress loader immediately to avoid pre-speech spinner flicker.
+          this.player?.setLoaderSuppressed?.(true)
           this.speak(text)
         }
   
@@ -134,6 +136,7 @@ export default class AudioDescriptionRenderer {
       if (!text) return
       // cancel previous speech
       this.synth.cancel()
+      this.player?.setLoaderSuppressed?.(true)
   
       // pause video
       if (!this.media.paused) {
@@ -142,9 +145,13 @@ export default class AudioDescriptionRenderer {
   
       const utterance = new SpeechSynthesisUtterance(text)
       utterance.onend = () => {
+        this.player?.setLoaderSuppressed?.(false)
         if (this.speechEnabled && this.media.paused) {
           this.media.play()
         }
+      }
+      utterance.onerror = () => {
+        this.player?.setLoaderSuppressed?.(false)
       }
       this.synth.speak(utterance)
     }
@@ -154,6 +161,7 @@ export default class AudioDescriptionRenderer {
       this.speechEnabled = !this.speechEnabled
       if (!this.speechEnabled) {
         this.synth.cancel()
+        this.player?.setLoaderSuppressed?.(false)
       }
     }
   
