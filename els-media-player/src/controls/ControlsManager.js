@@ -5,6 +5,20 @@ export default class ControlsManager {
     this.media = player.media;
   }
 
+  formatTimeForAria(seconds) {
+    const total = Math.max(0, Math.floor(Number(seconds) || 0));
+    const h = Math.floor(total / 3600);
+    const m = Math.floor((total % 3600) / 60);
+    const s = total % 60;
+    if (h > 0) {
+      return `${h} hour${h !== 1 ? "s" : ""} ${m} minute${m !== 1 ? "s" : ""} ${s} second${s !== 1 ? "s" : ""}`;
+    }
+    if (m > 0) {
+      return `${m} minute${m !== 1 ? "s" : ""} ${s} second${s !== 1 ? "s" : ""}`;
+    }
+    return `${s} second${s !== 1 ? "s" : ""}`;
+  }
+
   init() {
     // hide native controls
     this.media.controls = false;
@@ -141,6 +155,16 @@ export default class ControlsManager {
     }
     this.controls = controls;
     this.injectIcons();
+
+    const settingsBtn = controls.querySelector(".els-settings");
+    const settingsPanel = controls.querySelector(".els-settings-panel");
+    if (settingsBtn && settingsPanel) {
+      const panelId = `${this.media.id || "els-media"}-settings-panel`;
+      settingsPanel.id = panelId;
+      settingsBtn.setAttribute("aria-controls", panelId);
+      settingsBtn.setAttribute("aria-expanded", "false");
+      settingsPanel.setAttribute("aria-hidden", "true");
+    }
 
     if (!this.media.querySelector('track[kind="captions"]')) {
       const ccBtn = controls.querySelector(".els-cc");
@@ -285,17 +309,20 @@ export default class ControlsManager {
 
     // play/pause
     if (playBtn) {
+      playBtn.setAttribute("aria-label", this.media.paused ? "Play" : "Pause");
       playBtn.addEventListener("click", () => {
         this.player.togglePlay();
       });
       this.media.addEventListener("play", () => {
         //playBtn.textContent = "Pause";
         playBtn.innerHTML = Icons.pause;
+        playBtn.setAttribute("aria-label", "Pause");
       });
 
       this.media.addEventListener("pause", () => {
         //playBtn.textContent = "Play";
         playBtn.innerHTML = Icons.play;
+        playBtn.setAttribute("aria-label", "Play");
       });
       // seek
       progress.addEventListener("input", () => {
@@ -335,16 +362,19 @@ export default class ControlsManager {
     }
 
     if (muteBtn) {
+      muteBtn.setAttribute("aria-label", this.media.muted ? "Unmute" : "Mute");
       muteBtn.addEventListener("click", () => {
         this.player.toggleMute();
         if (this.media.muted) {
           //muteBtn.textContent = "Unmute";
           muteBtn.innerHTML = Icons.unmute;
           muteBtn.classList.add("unmute");
+          muteBtn.setAttribute("aria-label", "Unmute");
         } else {
           //muteBtn.textContent = "Mute";
           muteBtn.innerHTML = Icons.mute1;
           muteBtn.classList.remove("unmute");
+          muteBtn.setAttribute("aria-label", "Mute");
         }
       });
     }
@@ -371,6 +401,10 @@ export default class ControlsManager {
       progress.setAttribute("aria-valuemin", "0");
       progress.setAttribute("aria-valuemax", "100");
       progress.setAttribute("aria-valuenow", String(Math.round(percent)));
+      progress.setAttribute(
+        "aria-valuetext",
+        `${this.formatTimeForAria(this.media.currentTime)} of ${this.formatTimeForAria(this.media.duration)}`
+      );
       if (playedBar) {
         playedBar.style.width = percent + "%";
       }
@@ -404,6 +438,10 @@ export default class ControlsManager {
     this.media.addEventListener("loadedmetadata", () => {
       const total = this.formatTime(this.media.duration);
       timeDisplay.textContent = `0:00 / ${total}`;
+        progress.setAttribute(
+          "aria-valuetext",
+          `${this.formatTimeForAria(0)} of ${this.formatTimeForAria(this.media.duration)}`
+        );
       updateBuffered();
     });
 
@@ -422,6 +460,7 @@ export default class ControlsManager {
         const volumeEl = e.target;
         volumeEl.style.setProperty("--volume-percent", percent);
         volumeEl.setAttribute("aria-valuenow", value);
+        volumeEl.setAttribute("aria-valuetext", `${Math.round(value * 100)} percent`);
       });
     }
 
@@ -439,19 +478,33 @@ export default class ControlsManager {
     if (settingsBtn) {
       const mainMenu = this.controls.querySelector(".els-settings-main");
       const speedPanel = this.controls.querySelector(".els-speed-panel");
+      const ddToggle = this.controls.querySelector(".els-dd");
+      const loopToggle = this.controls.querySelector(".els-loop");
+      const speedMenu = this.controls.querySelector(".els-speed-display");
 
       const resetSettingsToMainMenu = () => {
         if (speedPanel) speedPanel.classList.remove("active");
         if (mainMenu) mainMenu.classList.remove("els-hidden");
       };
 
+      const focusFirstSettingsControl = () => {
+        const candidates = [ddToggle, loopToggle, speedMenu].filter(Boolean);
+        const firstVisible = candidates.find(
+          (el) => !el.classList.contains("els-hidden") && !el.closest(".els-hidden")
+        );
+        firstVisible?.focus();
+      };
+
       settingsBtn.addEventListener("click", () => {
         const active = settingsPanel.classList.toggle("active");
-        settingsBtn.setAttribute("aria-expanded", active);
+        settingsBtn.setAttribute("aria-expanded", String(active));
+        settingsPanel.setAttribute("aria-hidden", String(!active));
         if (active) {
           settingsBtn.classList.add("active");
+          focusFirstSettingsControl();
         } else {
           settingsBtn.classList.remove("active");
+          settingsBtn.focus();
         }
         if (!active) resetSettingsToMainMenu();
       });
@@ -467,7 +520,6 @@ export default class ControlsManager {
           ? "Normal"
           : this.media.playbackRate + "x";
 
-      const speedMenu = this.controls.querySelector(".els-speed-display");
       const speedBackBtn = this.controls.querySelector(".els-back-btn");
       const speedOptionsContainer =
         this.controls.querySelector(".els-speed-options");
@@ -552,6 +604,7 @@ export default class ControlsManager {
           settingsPanel.classList.remove("active");
           settingsBtn.classList.remove("active");
           settingsBtn.setAttribute("aria-expanded", "false");
+          settingsPanel.setAttribute("aria-hidden", "true");
           resetSettingsToMainMenu();
         }
       });
@@ -571,13 +624,17 @@ export default class ControlsManager {
           //fsBtn.textContent = "Exit FS";
           fsBtn.innerHTML = Icons.fullscreen_exit;
           fsBtn.classList.add("fullscreen");
+          fsBtn.setAttribute("aria-label", "Exit fullscreen");
           this.player.container.classList.add("els-fullscreen");
         } else {
           //fsBtn.textContent = "⛶";
           fsBtn.innerHTML = Icons.fullscreen;
           fsBtn.classList.remove("fullscreen");
+          fsBtn.setAttribute("aria-label", "Enter fullscreen");
           this.player.container.classList.remove("els-fullscreen");
         }
+        // Re-apply transcript/DD driven panel-layout logic after FS transitions.
+        this.player.updatePanelsOpenState?.();
       });
     }
 
@@ -586,7 +643,8 @@ export default class ControlsManager {
       hideBtn.setAttribute("aria-pressed", "false");
     
       hideBtn.addEventListener("click", () => {
-        const isHidden = !this.player.videoComponent.classList.contains("els-hidden");
+        const layout = this.player.layout || this.player.layoutMain || this.player.videoComponent;
+        const isHidden = !layout.classList.contains("els-hidden");
         loopBtn.classList.add("active");
         this.player.toggleVideoView(isHidden);    
         hideBtn.setAttribute("aria-pressed", isHidden);

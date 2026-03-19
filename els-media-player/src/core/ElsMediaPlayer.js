@@ -40,6 +40,7 @@ export default class ElsMediaPlayer {
     this.applyMediaTypeClass();
     this.applyAudioFallbackArtwork();
     this.attachEvents();
+    this.attachViewportEvents();
 
     const source = this.detectSource();
     if (source) {
@@ -47,6 +48,23 @@ export default class ElsMediaPlayer {
     }
 
     this.attachLoadingEvents();
+  }
+
+  attachViewportEvents() {
+    if (this._onViewportChange) return;
+
+    // Keep transcript/DD-driven layout behavior in sync on resize/rotation.
+    this._onViewportChange = () => {
+      if (this._viewportTicking) return;
+      this._viewportTicking = true;
+      requestAnimationFrame(() => {
+        this._viewportTicking = false;
+        this.updatePanelsOpenState();
+      });
+    };
+
+    window.addEventListener("resize", this._onViewportChange);
+    window.addEventListener("orientationchange", this._onViewportChange);
   }
 
   updatePanelsOpenState() {

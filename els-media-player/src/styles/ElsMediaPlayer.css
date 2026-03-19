@@ -32,6 +32,7 @@
 
 .els-layout-main {
   min-width: 0;
+  background-color: #000;
 }
 
 .els-layout-panels {
@@ -174,6 +175,8 @@
   width: 100%;
 }
 
+
+
 .els-captions-panel {
   text-align: center;
   color: white;
@@ -188,7 +191,6 @@
   color: white;
   padding: 4px 10px;
   border-radius: 4px;
-  font-size: 16px;
   line-height: 1.4;
 }
 
@@ -742,7 +744,6 @@ input.els-progress:focus-visible{
   background: transparent;
   border: none;
   color: #FFF;
-  font-size: 16px;
   cursor: pointer;
 }
 
@@ -869,4 +870,48 @@ input.els-progress:focus-visible{
   padding: 10px;
   background: #000000;
   margin-bottom: 5px;
+}
+
+@media (max-width: 680px) {
+  .section-left, .section-right {
+    gap: 12px !important;
+  }
+}
+
+@media (max-width: 590px) {
+
+  .els-player {
+    font-size: 14px;
+  }
+  .els-player button{
+    font-size: 14px;
+  }
+
+  .section-left .els-rewind{width: 46px;}
+  .section-left .els-forward{width: 46px;}
+  .section-left .els-play{width: 16px;}
+  .section-left .els-reset{width: 18px;}
+  .section-left .els-mute{width: 20px;}
+  .section-left .els-volume {width: 80px;}
+  .section-right button.els-btn-icon {width: 24px;}
+}
+
+@media (max-width: 520px) {
+  .els-controls .els-row {
+    flex-wrap: wrap;
+    row-gap: 12px;
+    justify-content: flex-start;
+  }
+
+  .section-left {
+    flex: 0 0 auto;
+    width: auto;
+    justify-content: flex-start;
+  }
+
+  .section-right {
+    flex: 0 0 100%;
+    width: 100%;
+    justify-content: flex-end;
+  }
 }
