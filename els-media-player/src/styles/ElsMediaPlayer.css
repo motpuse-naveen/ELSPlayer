@@ -11,12 +11,23 @@
   font-family: arial;
 }
 
+.els-player.bordered {
+  border: 1px solid #444;
+}
 /* When side-by-side panels are shown, allow the container to expand
    beyond 740px (video + 400px panel). */
 .els-player.els-layout--side {
   width: 100%;
   max-width: 1140px; /* 740 + 400 */
   display: block;
+}
+
+/* When video is hidden (thumbnail mode), keep default player width
+   even if side-layout class was previously active. */
+.els-player.els-video-hidden-state,
+.els-player.els-video-hidden-state.els-layout--side {
+  width: 740px;
+  max-width: 100%;
 }
 .els-player button{
   font-size: 16px;
@@ -913,6 +924,15 @@ input.els-progress:focus-visible{
   padding: 10px;
   background: #000000;
   margin-bottom: 5px;
+}
+
+.els-player.els-audio .els-transcript-panel,
+.els-player.els-audio .els-description-panel{
+  max-height: 200px;
+}
+.els-player.els-video .els-transcript-panel, 
+.els-player.els-video .els-description-panel{
+max-height: 500px;
 }
 
 @media (max-width: 680px) {

@@ -207,7 +207,7 @@ export default class ElsMediaPlayer {
 
     el.innerHTML = `
       <div class="els-hidden-thumb">
-        <img class="els-hidden-thumb-img" alt="">
+        <img class="els-hidden-thumb-img" alt=""/>
       </div>
       <div class="els-hidden-title"></div>
       <div class="els-hidden-button">
@@ -273,13 +273,16 @@ export default class ElsMediaPlayer {
 
     const finish = () => {
       if (hide) {
+        this.container?.classList.add("els-video-hidden-state");
         videoEl.classList.add("els-hidden");
         thumbEl.classList.remove("els-hidden");
         focusShowButton();
       } else {
+        this.container?.classList.remove("els-video-hidden-state");
         thumbEl.classList.add("els-hidden");
         videoEl.classList.remove("els-hidden");
         focusSettingsButton();
+        this.updatePanelsOpenState();
       }
 
       videoEl.classList.remove("els-fade-out");
@@ -404,13 +407,29 @@ export default class ElsMediaPlayer {
   }
 
   play() {
-    this.media.play();
+    const playPromise = this.media.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch((err) => {
+        if (err?.name === "NotSupportedError") {
+          this.showError("This media source is not supported.");
+          return;
+        }
+        // Swallow play promise rejections from browser policy/state races.
+        console.warn("Play interrupted:", err?.name || err);
+      });
+    }
   }
   pause() {
     this.media.pause();
   }
   togglePlay() {
     if (this.media.paused) {
+      // If AD speech is currently speaking, user-initiated play should
+      // interrupt speech first to avoid overlapping audio streams.
+      const ad = this.audioDescription;
+      if (ad?.isSpeechEnabled?.() && ad?.isSpeaking?.()) {
+        ad.interruptSpeechForPlayback?.();
+      }
       this.play();
     } else {
       this.pause();

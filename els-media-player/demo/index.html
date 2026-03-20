@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>els-media-player</title>
+  <!-- HTML -->
+  <link rel="stylesheet" href="els-media-player.min.css">
+  <style>
+    h2{
+        margin: auto 0;
+        width: 500px;
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+        padding-top: 30px;
+        padding-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+    <h1>Video and Audio Samples</h1>
+    <div>
+        <h2>Video 1 - local Video files. (local .mp4) and transcript using captions (.vtt)</h2>
+        <div class="els-player">
+            <video id="video1" controls="controls" preload="metadata" data-poster="default">
+              <source src="media/enVFL28_VLAGr07_T4L05_A0911207.mp4" type="video/mp4">
+              <track kind="captions" src="media/enVFL28_VLAGr07_T4L05_A0911207.vtt" srclang="en" label="English" default="default">
+              <track kind="descriptions" src="media/enVFL28_VLAGr07_T4L05_A0911207_ad.vtt" srclang="en" label="Audio Description">
+            </video>
+          </div>
+    </div>
+    <div>
+        <h2>Video 2 - local Video files. (local .mp4) and transcript using text (.txt)</h2>
+        <div class="els-player bordered">
+            <video id="video2" controls="controls" preload="metadata" data-transcript="media/ENVM28_VLA0K_FL_T10L04_A0911426.txt">
+              <source src="media/ENVM28_VLA0K_FL_T10L04_A0911426.mp4" type="video/mp4">
+              <track kind="captions" src="media/ENVM28_VLA0K_FL_T10L04_A0911426.vtt" srclang="en" label="English" default="default">
+              <track kind="descriptions" src="media/ENVM28_VLA0K_FL_T10L04_A0911426_ad.vtt" srclang="en" label="Audio Description">
+            </video>
+          </div>
+    </div>
+    <div>
+        <h2>Video 3 - Streaming Video. (.m3u8)</h2>
+        <div class="els-player">
+            <video id="video_sample_trans1" controls="controls" preload="metadata">
+              <source src="https://static.us.elsevierhealth.com/knechtle_9_9780443113291/9780443113291_0005.m3u8"
+                type="application/x-mpegURL">
+              <track kind="captions" label="Closed Caption" srclang="en"
+                src="https://static.us.elsevierhealth.com/knechtle_9_9780443113291/9780443113291_0005.vtt" />
+              <track kind="descriptions" label="Audio Description" srclang="en"
+                src="https://static.us.elsevierhealth.com/knechtle_9_9780443113291/9780443113291_0005.vtt" />
+            </video>
+          </div>
+    </div>
+    <div>
+        <h2>Video 3 - Remote Video.(remote .mp4)</h2>
+        <div class="els-player">
+            <video id="video_sample_trans2" controls="controls" poster="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/BigBuckBunny.jpg">
+              <source src="https://thepaciellogroup.github.io/AT-browser-tests/video/ElephantsDream.mp4" type="video/mp4">
+              <track kind="captions" label="Closed Caption" srclang="en"
+                src="https://thepaciellogroup.github.io/AT-browser-tests/video/subtitles-en.vtt" />
+            </video>
+        </div>
+    </div>
+    <div>
+        <h2>Audio 1 - local .mp4 and vtt</h2>
+        <div class="els-player">
+            <audio id="audio1" controls data-poster="fallback">
+              <source src="media/bbc-pm.mp4" type="audio/mp4">
+              <track default="default" kind="captions" src="media/bbc-pm.vtt" srclang="en" label="English">
+            </audio>
+          </div>
+    </div>
+    <div>
+        <h2>Audio 2 - local .mp3 and vtt</h2>
+        <div class="els-player">
+            <audio id="audio2" controls data-poster="fallback">
+              <source src="media/audio_example.mp3" type="audio/mpeg">
+              <track default="default" kind="captions" src="media/audio_example.vtt" srclang="en" label="English">
+            </audio>
+          </div>
+    </div>
+
+    <!--SCRIPTS-->
+    <script src="hlsjs/hls.min.js"></script>
+    <script src="els-media-player.min.js"></script>
+    <script>
+        ELSPlayer.initElsPlayers();
+    </script>
+</body>
+</html>

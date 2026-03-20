@@ -62,7 +62,7 @@ export default class ControlsManager {
             <div class="els-progress-bar" role="presentation">
               <div class="els-progress-buffered"></div>
               <div class="els-progress-played"></div>
-              <input class="els-progress" type="range" min="0" max="100" value="0" aria-label="Seek video position">
+              <input class="els-progress" type="range" min="0" max="100" value="0" aria-label="Seek video position"/>
             </div>
             <span class="els-time">0:00 / 0:00</span>
           </div>
@@ -84,7 +84,7 @@ export default class ControlsManager {
                 role="slider"
                 aria-valuemin="0"
                 aria-valuemax="1"
-                aria-valuenow="${this.media.volume}">
+                aria-valuenow="${this.media.volume}"/>
             </div>
           </div>
           <div class="section-right">

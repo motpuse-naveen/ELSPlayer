@@ -9,6 +9,8 @@ export default class AudioDescriptionRenderer {
     this.textEnabled = false
 
     this.synth = window.speechSynthesis
+    this._speechToken = 0
+    this._interruptRequested = false
   }
 
   init() {
@@ -134,6 +136,8 @@ export default class AudioDescriptionRenderer {
 
   speak(text) {
       if (!text) return
+      this._interruptRequested = false
+      const token = ++this._speechToken
       // cancel previous speech
       this.synth.cancel()
       this.player?.setLoaderSuppressed?.(true)
@@ -145,21 +149,36 @@ export default class AudioDescriptionRenderer {
   
       const utterance = new SpeechSynthesisUtterance(text)
       utterance.onend = () => {
+        if (token !== this._speechToken) return
         this.player?.setLoaderSuppressed?.(false)
-        if (this.speechEnabled && this.media.paused) {
+        if (this.speechEnabled && this.media.paused && !this._interruptRequested) {
           this.media.play()
         }
       }
       utterance.onerror = () => {
+        if (token !== this._speechToken) return
         this.player?.setLoaderSuppressed?.(false)
       }
       this.synth.speak(utterance)
     }
+
+  isSpeaking() {
+    return !!this.synth?.speaking
+  }
+
+  interruptSpeechForPlayback() {
+    this._interruptRequested = true
+    this._speechToken += 1
+    this.synth.cancel()
+    this.player?.setLoaderSuppressed?.(false)
+  }
   
   // AD button
   toggleSpeech() {
       this.speechEnabled = !this.speechEnabled
       if (!this.speechEnabled) {
+        this._interruptRequested = true
+        this._speechToken += 1
         this.synth.cancel()
         this.player?.setLoaderSuppressed?.(false)
       }

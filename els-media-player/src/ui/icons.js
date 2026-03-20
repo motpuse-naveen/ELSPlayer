@@ -1,10 +1,10 @@
 export const Icons = {
-  play: `<svg class="els-icon" width="18.04" height="24" viewBox="0 0 18.04 24">
+  play: `<svg class="els-icon" xmlns="http://www.w3.org/2000/svg" width="18.04" height="24" viewBox="0 0 18.04 24">
     <g id="Nor_Play">
         <path id="Nor_Play-2" data-name="Nor_Play"  d="M17.71,10.99c.48.62.4,1.74.05,2.3-.22.35-.59.71-1.11,1.09-3.78,2.72-7.83,5.63-12.16,8.73-.49.35-.82.56-.98.64C1.82,24.55,0,23.33,0,21.51.01,15.46.01,9.03,0,2.22,0,1.71.15,1.27.43.9,1.46-.43,2.72-.13,3.95.78c4.6,3.4,8.99,6.59,13.17,9.57.15.1.34.32.58.63"/>
     </g>
     </svg>`,
-  pause: `<svg class="els-icon" width="18" height="24" viewBox="0 0 24 24">
+  pause: `<svg class="els-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="24" viewBox="0 0 24 24">
         <g id="Nor_Pause">
             <g id="Nor_Pause-2" data-name="Nor_Pause">
                 <rect  x="0" y="0" width="6" height="24" rx="3" ry="3"/>
@@ -12,7 +12,7 @@ export const Icons = {
             </g>
         </g>
       </svg>`,
-  ad: `<svg class="els-icon" width="31.47" height="24" viewBox="0 0 31.47 24">
+  ad: `<svg class="els-icon" xmlns="http://www.w3.org/2000/svg" width="31.47" height="24" viewBox="0 0 31.47 24">
         <g id="Nor_AD">
         <g id="Nor_AD-2" data-name="Nor_AD">
             <polygon  points="9.86 6.38 9.86 6.38 9.86 6.38 9.86 6.38"/>
@@ -30,7 +30,7 @@ export const Icons = {
         </g>
         </g>
     </svg>`,
-  cc: `<svg class="els-icon" width="31.31" height="24" viewBox="0 0 31.31 24">
+  cc: `<svg class="els-icon" xmlns="http://www.w3.org/2000/svg" width="31.31" height="24" viewBox="0 0 31.31 24">
     <g id="Nor_CC">
         <g id="Nor_CC-2" data-name="Nor_CC">
         <path  d="M15.07,8.16h0c-.88-1.61-2.62-2.4-4.36-2.43h-.13c-.96,0-1.84.21-2.6.64-.76.43-1.4,1.07-1.9,1.9-.55.89-.87,1.89-.95,2.96-.02.29-.04.58-.04.88,0,1.82.45,3.83,1.82,5.17.96.94,2.11,1.45,3.36,1.45.61,0,1.23-.1,1.88-.32,1.15-.38,2.08-1.1,2.73-2.11.21-.33.39-.69.39-1.12,0-.2-.05-.42-.16-.62-.11-.2-.27-.36-.47-.5-.16-.11-.35-.16-.52-.16-.26,0-.47.1-.63.22-.16.12-.29.25-.38.4h0c-.38.58-.76,1.05-1.18,1.36-.42.31-.86.48-1.47.49-.12,0-.26,0-.4-.02-.48-.06-.95-.34-1.36-.77-.4-.42-.72-.98-.89-1.47h0c-.22-.66-.33-1.3-.33-1.94,0-.68.12-1.34.37-2.01h0c.51-1.35,1.56-2.15,2.69-2.15.48,0,1,.14,1.53.48.33.19.68.76,1.08,1.26.12.15.26.28.42.38.16.1.35.16.55.16.27,0,.52-.12.71-.27l.02-.02-.02.02c.32-.25.48-.64.47-.98,0-.32-.1-.6-.24-.85Z"/>
@@ -43,12 +43,12 @@ export const Icons = {
         </g>
     </g>
     </svg>`,
-  dragger: `<svg class="els-icon" width="32" height="32" viewBox="0 0 32 32">
+  dragger: `<svg class="els-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
     <g id="Nor_dragger">
         <path id="Nor_dragger-2" data-name="Nor_dragger"  d="M31.73,15.35l-5.12-5.12c-.58-.58-1.57-.17-1.57.65v4.31h-8.23V6.95h4.31c.82,0,1.23-.99.65-1.57L16.65.27c-.36-.36-.94-.36-1.3,0l-5.12,5.12c-.58.58-.17,1.57.65,1.57h4.31v8.23H6.95v-4.31c0-.82-.99-1.23-1.57-.65L.27,15.35c-.36.36-.36.94,0,1.3l5.12,5.12c.58.58,1.57.17,1.57-.65v-4.31h8.23v8.23h-4.31c-.82,0-1.23.99-.65,1.57l5.12,5.12c.36.36.94.36,1.3,0l5.12-5.12c.58-.58.17-1.57-.65-1.57h-4.31v-8.23h8.23v4.31c0,.82.99,1.23,1.57.65l5.12-5.12c.36-.36.36-.94,0-1.3Z"/>
     </g>
     </svg>`,
-  forward1: `<svg class="els-icon" width="20" height="18.59" viewBox="0 0 20 18.59">
+  forward1: `<svg class="els-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="18.59" viewBox="0 0 20 18.59">
     <g id="Nor_forward_icon">
         <g id="Nor_forward_icon-2" data-name="Nor_forward_icon">
         <path  d="M11.5.33l.02.02,8.15,8.15c.44.44.44,1.15,0,1.59l-8.17,8.17c-.44.44-1.15.44-1.59,0-.44-.44-.44-1.15,0-1.59l7.37-7.37L9.93,1.94l-.02-.02c-.44-.44-.44-1.15,0-1.59.44-.44,1.15-.44,1.59,0h0Z"/>
@@ -56,7 +56,7 @@ export const Icons = {
         </g>
     </g>
     </svg>`,
-  forward2: `<svg class="els-icon" width="54" height="19.35" viewBox="0 0 54 19.35">
+  forward2: `<svg class="els-icon" xmlns="http://www.w3.org/2000/svg" width="54" height="19.35" viewBox="0 0 54 19.35">
     <g id="Nor_forward">
         <g id="Nor_forward-2" data-name="Nor_forward">
         <text  transform="translate(0 15.55)"><tspan x="6" y="-1">10s</tspan></text>
@@ -65,7 +65,7 @@ export const Icons = {
         </g>
     </g>
     </svg>`,
-  rewind1: `<svg class="els-icon" width="20" height="18.59" viewBox="0 0 20 18.59">
+  rewind1: `<svg class="els-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="18.59" viewBox="0 0 20 18.59">
     <g id="Nor_rewind_icon">
         <g id="Nor_rewind_icon-2" data-name="Nor_rewind_icon">
         <path  d="M8.5.33l-.02.02L.33,8.5c-.44.44-.44,1.15,0,1.59l8.17,8.17c.44.44,1.15.44,1.59,0,.44-.44.44-1.15,0-1.59l-7.37-7.37L10.07,1.94l.02-.02c.44-.44.44-1.15,0-1.59-.44-.44-1.15-.44-1.59,0h0Z"/>
@@ -73,7 +73,7 @@ export const Icons = {
         </g>
     </g>
     </svg>`,
-  rewind2: `<svg class="els-icon" width="54" height="19.35" viewBox="0 0 54 19.35">
+  rewind2: `<svg class="els-icon" xmlns="http://www.w3.org/2000/svg" width="54" height="19.35" viewBox="0 0 54 19.35">
     <g id="Act_rewind">
         <g id="Act_rewind-2" data-name="Act_rewind">
         <text  transform="translate(22.07 15.55)"><tspan x="0" y="-1">-10s</tspan></text>
@@ -82,14 +82,14 @@ export const Icons = {
         </g>
     </g>
     </svg>`,
-  settings: `<svg class="els-icon" width="22.29" height="24" viewBox="0 0 22.29 24">
+  settings: `<svg class="els-icon" xmlns="http://www.w3.org/2000/svg" width="22.29" height="24" viewBox="0 0 22.29 24">
     <g id="Nor_setting">
         <g id="Nor_setting-2" data-name="Nor_setting">
         <path  d="M12.06,0h-1.84c-.47-.01-.93.15-1.31.44-.38.28-.65.68-.79,1.13l-.04.19c-.09.43-.25.84-.5,1.2-.24.36-.56.68-.92.92l-.15.1c-.41.23-.86.37-1.33.41-.46.04-.93-.01-1.37-.16-.45-.15-.93-.15-1.39-.01-.45.15-.84.44-1.1.83l-.11.16-.92,1.59c-.25.44-.35.95-.26,1.44.08.5.34.96.72,1.29l.12.12c.62.6,1,1.43,1,2.36v.17c-.03.44-.14.86-.34,1.25-.2.39-.46.74-.79,1.04-.38.33-.64.79-.72,1.28-.09.5.01,1.01.26,1.45l.92,1.59.11.16c.27.39.65.68,1.11.83.45.14.93.14,1.37-.01l.16-.05c.43-.12.86-.15,1.3-.1.44.05.86.19,1.24.41l.15.09c.36.24.68.56.92.92.25.36.41.77.5,1.2.1.5.36.94.75,1.27.39.32.88.5,1.39.5h1.84c.5,0,.99-.19,1.39-.5.39-.33.65-.76.75-1.27.1-.46.28-.89.56-1.28.26-.38.62-.7,1.03-.93l.15-.09c.39-.2.82-.32,1.25-.35.44-.02.87.03,1.29.17l.19.05c.46.11.94.08,1.37-.11s.8-.51,1.04-.92l.93-1.6c.25-.44.34-.95.26-1.45-.09-.49-.34-.95-.72-1.28-.33-.29-.6-.64-.8-1.04-.19-.39-.31-.82-.33-1.25v-.17c0-.47.1-.94.29-1.36.19-.43.47-.81.83-1.11.38-.33.63-.79.72-1.29.08-.49-.01-1-.26-1.44l-.93-1.6c-.24-.4-.6-.73-1.04-.92-.43-.19-.92-.22-1.37-.11l-.19.05c-.41.14-.85.2-1.29.17-.44-.03-.86-.15-1.24-.35l-.16-.09c-.4-.23-.75-.55-1.03-.93-.27-.38-.46-.82-.56-1.28-.1-.5-.36-.95-.75-1.27C13.06.18,12.57-.01,12.06,0ZM10.22,2.18h1.84c.15.76.46,1.48.92,2.12.45.63,1.04,1.17,1.71,1.56.68.38,1.42.62,2.19.7.77.08,1.56-.02,2.3-.27l.92,1.6c-.59.5-1.06,1.13-1.39,1.84-.32.71-.48,1.48-.48,2.27s.16,1.55.49,2.26c.32.71.79,1.33,1.37,1.84l-.92,1.6c-.74-.26-1.53-.35-2.3-.27-.77.08-1.53.32-2.19.71-.68.38-1.27.92-1.71,1.55-.46.63-.76,1.35-.92,2.13h-1.84c-.15-.77-.46-1.49-.92-2.13-.45-.63-1.04-1.17-1.7-1.56-.68-.38-1.43-.62-2.2-.7s-1.56.01-2.3.27l-.92-1.6c.59-.51,1.06-1.15,1.39-1.85.32-.71.48-1.47.49-2.25,0-.79-.17-1.56-.49-2.27-.33-.71-.8-1.34-1.39-1.84l.92-1.6c.74.26,1.53.35,2.3.27.77-.08,1.53-.32,2.2-.7.67-.39,1.25-.93,1.7-1.56.46-.63.76-1.35.92-2.12ZM11.15,7.64c-1.16,0-2.27.46-3.09,1.28s-1.28,1.92-1.28,3.09.46,2.26,1.28,3.08c.82.82,1.93,1.29,3.09,1.29s2.27-.47,3.09-1.29,1.28-1.92,1.28-3.08-.46-2.27-1.28-3.09-1.93-1.28-3.09-1.28ZM11.15,9.82h.22c.53.07,1.04.32,1.4.71.36.4.57.93.57,1.47v.22c-.05.41-.22.82-.49,1.15-.26.33-.62.58-1.01.71-.4.13-.84.14-1.24.03-.4-.11-.77-.34-1.06-.64-.28-.32-.47-.71-.53-1.12-.07-.41-.01-.84.16-1.23.16-.38.45-.71.81-.94.35-.23.76-.35,1.19-.35"/>
         </g>
     </g>
     </svg>`,
-  mute1: `<svg class="els-icon" width="24.62" height="24" viewBox="0 0 24.62 24">
+  mute1: `<svg class="els-icon" xmlns="http://www.w3.org/2000/svg" width="24.62" height="24" viewBox="0 0 24.62 24">
     <g id="Nor_mute_01">
         <g id="Nor_mute_01-2" data-name="Nor_mute_01">
         <path  d="M2.97,19.09h3.23c.26,0,.51.1.7.29l3.75,3.75c.59.59,1.36.88,2.09.87.77,0,1.5-.29,2.06-.81.56-.52.93-1.29.93-2.16V2.98c0-.87-.37-1.65-.93-2.17C14.24.29,13.5,0,12.74,0c-.73,0-1.5.28-2.09.87l-4.01,4.01c-.19.19-.44.29-.7.29h-2.96c-1.64,0-2.97,1.33-2.97,2.97v7.97c0,1.64,1.33,2.97,2.97,2.97"/>
@@ -98,7 +98,7 @@ export const Icons = {
         </g>
     </g>
     </svg>`,
-  mute2: `<svg class="els-icon" width="20.63" height="24" viewBox="0 0 20.63 24">
+  mute2: `<svg class="els-icon" xmlns="http://www.w3.org/2000/svg" width="20.63" height="24" viewBox="0 0 20.63 24">
     <g id="Nor_mute_02">
         <g id="Nor_mute_02-2" data-name="Nor_mute_02">
         <path  d="M2.97,19.09h3.23c.26,0,.51.1.7.29l3.75,3.75c.59.59,1.36.88,2.09.87.77,0,1.5-.29,2.06-.81.56-.52.93-1.29.93-2.16V2.98c0-.87-.37-1.65-.93-2.17C14.24.29,13.5,0,12.74,0c-.73,0-1.5.28-2.09.87l-4.01,4.01c-.19.19-.44.29-.7.29h-2.96c-1.64,0-2.97,1.33-2.97,2.97v7.97c0,1.64,1.33,2.97,2.97,2.97"/>
@@ -106,7 +106,7 @@ export const Icons = {
         </g>
     </g>
     </svg>`,
-  unmute: `<svg class="els-icon" width="25.83" height="24" viewBox="0 0 25.83 24">
+  unmute: `<svg class="els-icon" xmlns="http://www.w3.org/2000/svg" width="25.83" height="24" viewBox="0 0 25.83 24">
     <g id="Nor_unmute">
         <g id="Nor_unmute-2" data-name="Nor_unmute">
         <g>
@@ -127,7 +127,7 @@ export const Icons = {
         </g>
     </g>
     </svg>`,
-  stop_reset: `<svg width="21.88" height="26" viewBox="0 0 21.88 26">
+  stop_reset: `<svg class="els-icon" xmlns="http://www.w3.org/2000/svg" width="21.88" height="26" viewBox="0 0 21.88 26">
   <g id="Nor_stop_reset">
     <g id="Nor_stop_reset-2" data-name="Nor_stop_reset">
       <path class="cls-reset" d="M8.94,5.32c.65-.13,1.32-.2,2-.2,5.49,0,9.94,4.45,9.94,9.94s-4.45,9.94-9.94,9.94S1,20.55,1,15.06"/>
@@ -135,7 +135,7 @@ export const Icons = {
     </g>
   </g>
 </svg>`,
-  transcript: `<svg class="els-icon" width="31.47" height="24" viewBox="0 0 31.47 24">
+  transcript: `<svg class="els-icon" xmlns="http://www.w3.org/2000/svg" width="31.47" height="24" viewBox="0 0 31.47 24">
     <g id="Nor_transcript">
         <g id="Nor_transcript-2" data-name="Nor_transcript">
         <path  d="M24.75,6.17H6.71c-.58,0-1.05.47-1.05,1.05v.03c0,.58.47,1.05,1.05,1.05h18.04c.58,0,1.05-.47,1.05-1.05v-.03c0-.58-.47-1.05-1.05-1.05Z"/>
@@ -154,7 +154,7 @@ export const Icons = {
         </g>
     </g>
     </svg>`,
-  window_resize: `<svg class="els-icon" width="32.34" height="32.34" viewBox="0 0 32.34 32.34">
+  window_resize: `<svg class="els-icon" xmlns="http://www.w3.org/2000/svg" width="32.34" height="32.34" viewBox="0 0 32.34 32.34">
     <g id="Nor_window_resize">
         <g id="Nor_window_resize-2" data-name="Nor_window_resize">
         <g class="cls-4">
@@ -171,7 +171,7 @@ export const Icons = {
         </g>
     </g>
     </svg>`,
-  fullscreen: `<svg class="els-icon" width="23.9" height="23.9" viewBox="0 0 23.9 23.9">
+  fullscreen: `<svg class="els-icon" xmlns="http://www.w3.org/2000/svg" width="23.9" height="23.9" viewBox="0 0 23.9 23.9">
     <g id="Nor_fullscreen">
         <g id="Nor_fullscreen-2" data-name="Nor_fullscreen">
         <path  d="M1.13,9.67c.62,0,1.12-.5,1.12-1.12,0-.88,0-1.81,0-2.81h0s0-.04,0-.04c0-.36,0-.65.03-.87.02-.22.04-.38.06-.43h0c.14-.45.45-.9.84-1.25.39-.35.86-.6,1.3-.68.45-.09,1.04-.13,1.77-.13.5,0,1.14,0,1.92,0,.64,0,1.18-.52,1.18-1.17h0C9.34.53,8.82,0,8.17,0c-.31,0-.63,0-.95,0C6.82,0,6.4,0,6,0c-.62,0-1.21.01-1.74.1C2.67.37,1.4,1.23.59,2.6.12,3.38,0,4.18,0,5.04v.1s0,0,0,0c0,.7,0,2.31.01,3.42,0,.62.5,1.12,1.12,1.12h0Z"/>
@@ -181,7 +181,7 @@ export const Icons = {
         </g>
     </g>
     </svg>`,
-  fullscreen_exit: `<svg class="els-icon" width="21.9" height="21.9" viewBox="0 0 21.9 21.9">
+  fullscreen_exit: `<svg class="els-icon" xmlns="http://www.w3.org/2000/svg" width="21.9" height="21.9" viewBox="0 0 21.9 21.9">
     <g id="Nor_fullscreen_exit">
         <g id="Nor_fullscreen_exit-2" data-name="Nor_fullscreen_exit">
         <path  d="M8.2,0c-.62,0-1.12.5-1.12,1.12,0,.88,0,1.81,0,2.81h0s0,.04,0,.04c0,.36,0,.65-.03.87-.02.22-.04.38-.06.43h0c-.14.45-.45.9-.84,1.25-.39.35-.86.6-1.3.68-.45.09-1.04.13-1.77.13-.5,0-1.14,0-1.92,0-.64,0-1.18.52-1.18,1.17h0c0,.64.52,1.17,1.16,1.17.31,0,.63,0,.95,0,.4,0,.82,0,1.22,0,.62,0,1.21-.01,1.74-.1,1.59-.26,2.86-1.12,3.67-2.49.47-.78.59-1.58.59-2.44v-.1s0,0,0,0c0-.7,0-2.31-.01-3.42,0-.62-.5-1.12-1.12-1.12h0Z"/>
@@ -191,22 +191,22 @@ export const Icons = {
         </g>
     </g>
     </svg>`,
-  right_arrow:`<svg class="els-icon" width="9.5" height="17.5" viewBox="0 0 9.5 17.5">
+  right_arrow:`<svg class="els-icon" xmlns="http://www.w3.org/2000/svg" width="9.5" height="17.5" viewBox="0 0 9.5 17.5">
       <g id="Nor_arrow">
         <path class="cls-1" d="M1.28,17.28l8-8c.14-.14.22-.33.22-.53s-.08-.39-.22-.53L1.28.22c-.29-.29-.77-.29-1.06,0-.29.29-.29.77,0,1.06l7.47,7.47L.22,16.22c-.29.29-.29.77,0,1.06.29.29.77.29,1.06,0h0Z"/>
       </g>
     </svg>`,
-  left_arrow:`<svg class="els-icon arrow-left" width="9.5" height="17.5" viewBox="0 0 9.5 17.5">
+  left_arrow:`<svg class="els-icon arrow-left" xmlns="http://www.w3.org/2000/svg" width="9.5" height="17.5" viewBox="0 0 9.5 17.5">
     <g id="Nor_arrow">
       <path class="cls-1" d="M1.28,17.28l8-8c.14-.14.22-.33.22-.53s-.08-.39-.22-.53L1.28.22c-.29-.29-.77-.29-1.06,0-.29.29-.29.77,0,1.06l7.47,7.47L.22,16.22c-.29.29-.29.77,0,1.06.29.29.77.29,1.06,0h0Z"/>
     </g>
   </svg>`,
-  panel_close: `<svg class="els-icon" width="17.5" height="17.5" viewBox="0 0 17.5 17.5">
+  panel_close: `<svg class="els-icon" xmlns="http://www.w3.org/2000/svg" width="17.5" height="17.5" viewBox="0 0 17.5 17.5">
       <g id="Act_close">
         <path id="Act_close-2" data-name="Act_close" class="cls-1" d="M17.28,16.22h0s-7.47-7.47-7.47-7.47l7.47-7.47c.29-.29.29-.77,0-1.06-.29-.29-.77-.29-1.06,0l-7.47,7.47L1.28.22c-.29-.29-.77-.29-1.06,0-.29.29-.29.77,0,1.06l7.47,7.47L.22,16.22c-.29.29-.29.77,0,1.06.29.29.77.29,1.06,0h0s7.47-7.47,7.47-7.47l7.47,7.47c.29.29.77.29,1.06,0,.29-.29.29-.77,0-1.06Z"/>
       </g>
     </svg>`,
-  checkmark: `<svg class="els-icon els-check" width="16" height="16" viewBox="0 0 16 16">
+  checkmark: `<svg class="els-icon els-check" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
       <path d="M2 8.5L6.5 13L14 3.5" stroke="currentColor" stroke-width="2" fill="none"/>
     </svg>`,
   videoFallback: `<svg viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg">

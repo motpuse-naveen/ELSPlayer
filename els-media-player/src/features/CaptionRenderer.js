@@ -44,24 +44,30 @@ export default class CaptionRenderer {
   attachEvents() {
     this.track.addEventListener("cuechange", () => {
       if (!this.enabled) return
-      const cues = this.track.activeCues
-      if (cues.length > 0) {
-        this.captionText.textContent = cues[0].text
-      } else {
-        this.captionText.textContent = ""
-      }
+      this.renderActiveCue()
     })
+  }
+
+  renderActiveCue() {
+    if (!this.captionText) return
+    const cues = this.track?.activeCues
+    if (cues && cues.length > 0) {
+      this.captionText.textContent = cues[0].text
+    } else {
+      this.captionText.textContent = ""
+    }
   }
 
   enable() {
     this.enabled = true
     this.track.mode = "hidden"
     this.captionPanel.classList.add('active')
+    this.renderActiveCue()
   }
 
   disable() {
     this.enabled = false
-    this.captionPanel.textContent = ""
+    this.captionText.textContent = ""
     this.captionPanel.classList.remove('active')
   }
 
