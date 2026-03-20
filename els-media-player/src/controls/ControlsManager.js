@@ -187,10 +187,27 @@ export default class ControlsManager {
   }
 
   injectIcons() {
+    const normalizeSvgMarkup = (markup) => {
+      if (typeof markup !== "string") return markup;
+      // In XHTML/EPUB contexts, ensure xmlns exists before parsing innerHTML.
+      return markup.replace(/<svg\b(?![^>]*\bxmlns=)/i, '<svg xmlns="http://www.w3.org/2000/svg"');
+    };
+
+    const ensureSvgXmlns = (root) => {
+      if (!root) return;
+      const svgs = root.querySelectorAll("svg");
+      svgs.forEach((svg) => {
+        if (!svg.hasAttribute("xmlns")) {
+          svg.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+        }
+      });
+    };
+
     const setIcon = (selector, icon) => {
       const el = this.controls.querySelector(selector);
       if (el && Icons[icon]) {
-        el.innerHTML = Icons[icon];
+        el.innerHTML = normalizeSvgMarkup(Icons[icon]);
+        ensureSvgXmlns(el);
       }
     };
 
