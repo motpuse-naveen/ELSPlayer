@@ -459,7 +459,14 @@
 .els-time {
   white-space: nowrap;
   /*color: #2a8f00;*/
-  /*font-weight: 600;*/
+}
+
+/* Separator between elapsed and duration (e.g. "0:10"  "10:53") */
+.els-time-sep{
+  font-weight: 700;
+  opacity: 0.98;
+  padding: 0 4px;
+  color: #FCFCFC;
 }
 
 .els-volume {
@@ -602,6 +609,35 @@
   z-index: 2;
 }
 
+/* Timestamp tooltip while hovering / scrubbing seek bar */
+.els-seek-tooltip {
+  position: absolute;
+  left: 0%;
+  bottom: calc(100% + 12px);
+  transform: translateX(-50%);
+  padding: 6px 10px;
+  box-sizing: border-box;
+  background: rgba(20, 20, 20, 0.95);
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.35;
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  z-index: 5;
+  transition: opacity 0.12s ease, visibility 0.12s ease;
+}
+
+.els-seek-tooltip.els-seek-tooltip-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
 .els-progress {
   position: absolute;
   width: 100%;
@@ -729,6 +765,78 @@ input.els-volume::-moz-range-track {
 
 .els-btn-icon.els-mute{
   width: 26px;
+}
+
+/* Custom tooltips: data-tooltip, show on hover + keyboard focus */
+.els-btn-icon[data-tooltip],
+.els-back-btn[data-tooltip],
+.els-volume-tooltip-host[data-tooltip] {
+  position: relative;
+  overflow: visible;
+}
+
+.els-volume-tooltip-host[data-tooltip] {
+  display: flex;
+  align-items: center;
+}
+
+.els-btn-icon[data-tooltip]::after,
+.els-back-btn[data-tooltip]::after,
+.els-volume-tooltip-host[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%) translateY(4px);
+  padding: 6px 10px;
+  max-width: min(240px, 70vw);
+  box-sizing: border-box;
+  background: rgba(20, 20, 20, 0.95);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.35;
+  font-weight: 500;
+  text-align: center;
+  white-space: normal;
+  word-wrap: break-word;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  z-index: 300;
+  transition: opacity 0.15s ease, visibility 0.15s ease, transform 0.15s ease;
+  border: 1px solid #444;
+}
+
+.els-btn-icon[data-tooltip]:hover::after,
+.els-btn-icon[data-tooltip]:focus-visible::after,
+.els-back-btn[data-tooltip]:hover::after,
+.els-back-btn[data-tooltip]:focus-visible::after,
+.els-volume-tooltip-host[data-tooltip]:hover::after,
+.els-volume-tooltip-host[data-tooltip]:focus-within::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .els-btn-icon[data-tooltip]::after,
+  .els-back-btn[data-tooltip]::after,
+  .els-volume-tooltip-host[data-tooltip]::after,
+  .els-seek-tooltip {
+    transition: none;
+    transform: translateX(-50%);
+  }
+
+  .els-btn-icon[data-tooltip]:hover::after,
+  .els-btn-icon[data-tooltip]:focus-visible::after,
+  .els-back-btn[data-tooltip]:hover::after,
+  .els-back-btn[data-tooltip]:focus-visible::after,
+  .els-volume-tooltip-host[data-tooltip]:hover::after,
+  .els-volume-tooltip-host[data-tooltip]:focus-within::after {
+    transform: translateX(-50%);
+  }
 }
 
 .els-icon{
@@ -934,6 +1042,7 @@ input.els-progress:focus-visible{
 .els-player.els-video .els-description-panel{
 max-height: 500px;
 }
+
 
 @media (max-width: 680px) {
   .section-left, .section-right {

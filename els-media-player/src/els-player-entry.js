@@ -2,6 +2,13 @@ import "./styles/ElsMediaPlayer.css";
 import ElsVideoPlayer from "./players/ElsVideoPlayer.js";
 import ElsAudioPlayer from "./players/ElsAudioPlayer.js";
 
+export {
+  TRANSCRIPT_TRACK_BOTH,
+  TRANSCRIPT_TRACK_CAPTIONS,
+  TRANSCRIPT_TRACK_DESCRIPTIONS,
+  normalizeTranscriptTrackMode,
+} from "./config/transcriptTrackMode.js";
+
 export { ElsVideoPlayer, ElsAudioPlayer };
 
 export function initElsPlayers(root = document) {

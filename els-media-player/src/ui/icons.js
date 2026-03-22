@@ -1,5 +1,5 @@
 export const Icons = {
-  play: `<svg class="els-icon" xmlns="http://www.w3.org/2000/svg" width="18.04" height="24" viewBox="0 0 18.04 24">
+  play: `<svg class="els-icon" xmlns="http://www.w3.org/2000/svg" width="18.04" height="24" viewBox="-1.4 -0.2 20 24">
     <g id="Nor_Play">
         <path id="Nor_Play-2" data-name="Nor_Play"  d="M17.71,10.99c.48.62.4,1.74.05,2.3-.22.35-.59.71-1.11,1.09-3.78,2.72-7.83,5.63-12.16,8.73-.49.35-.82.56-.98.64C1.82,24.55,0,23.33,0,21.51.01,15.46.01,9.03,0,2.22,0,1.71.15,1.27.43.9,1.46-.43,2.72-.13,3.95.78c4.6,3.4,8.99,6.59,13.17,9.57.15.1.34.32.58.63"/>
     </g>
@@ -56,9 +56,9 @@ export const Icons = {
         </g>
     </g>
     </svg>`,
-  forward2: `<svg class="els-icon" xmlns="http://www.w3.org/2000/svg" width="54" height="19.35" viewBox="0 0 54 19.35">
+  forward2: `<svg class="els-icon" xmlns="http://www.w3.org/2000/svg" width="48" height="19.35" viewBox="0 0 48 19.35">
     <g id="Nor_forward">
-        <g id="Nor_forward-2" data-name="Nor_forward">
+        <g id="Nor_forward-2" data-name="Nor_forward" transform="translate(-6, 0)">
         <text  transform="translate(0 15.55)"><tspan x="6" y="-1">10s</tspan></text>
         <path  d="M45.44.72l.02.02,8.15,8.15c.44.44.44,1.15,0,1.59l-8.17,8.17c-.44.44-1.15.44-1.59,0-.44-.44-.44-1.15,0-1.59l7.37-7.37-7.35-7.35-.02-.02c-.44-.44-.44-1.15,0-1.59.44-.44,1.15-.44,1.59,0h0Z"/>
         <path  d="M35.86.72l.02.02,8.15,8.15c.44.44.44,1.15,0,1.59l-8.17,8.17c-.44.44-1.15.44-1.59,0-.44-.44-.44-1.15,0-1.59l7.37-7.37-7.35-7.35-.02-.02c-.44-.44-.44-1.15,0-1.59s1.15-.44,1.59,0h0Z"/>

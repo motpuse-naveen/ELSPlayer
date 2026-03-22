@@ -1,5 +1,7 @@
 import HlsAdapter from "../streaming/HlsAdapter";
 import { Icons } from "../ui/icons";
+import { normalizeTranscriptTrackMode } from "../config/transcriptTrackMode.js";
+
 export default class ElsMediaPlayer {
   constructor(media) {
     if (!media) {
@@ -33,6 +35,15 @@ export default class ElsMediaPlayer {
       duration: 0,
       volume: media.volume,
     };
+
+    /**
+     * Which cues populate the transcript when built from native text tracks:
+     * "captions" (default), "descriptions", or "both".
+     * Set via data-transcript-tracks on the media element or assign before init().
+     */
+    this.transcriptTrackMode = normalizeTranscriptTrackMode(
+      media.dataset?.transcriptTracks
+    );
   }
 
   init() {
@@ -463,7 +474,15 @@ export default class ElsMediaPlayer {
   }
 
   toggleMute() {
+    const wasMuted = this.media.muted;
     this.media.muted = !this.media.muted;
+    // If unmuting while volume is still 0, restore audible level (matches slider-at-zero UX).
+    if (!this.media.muted && wasMuted) {
+      const v = this.media.volume;
+      if (v === 0 || v < 0.0001) {
+        this.setVolume(0.2);
+      }
+    }
   }
   toggleLoop() {
     this.media.loop = !this.media.loop;

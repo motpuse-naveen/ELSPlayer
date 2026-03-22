@@ -727,9 +727,9 @@ var ELSPlayer = (function(exports) {
         <div class="els-row">
           <div class="section-left">
             <div class="group1">
-              <button class="els-rewind els-btn-icon" aria-label="Rewind 10 seconds"></button>
+              <button class="els-rewind els-btn-icon" aria-label="Rewind 10 Seconds"></button>
               <button class="els-play els-btn-icon" aria-label="Play"></button>
-              <button class="els-forward els-btn-icon" aria-label="Forward 10 seconds"></button>
+              <button class="els-forward els-btn-icon" aria-label="Forward 10 Seconds"></button>
             </div>
             <button class="els-reset els-btn-icon" aria-label="Reset"></button>
             <div class="els-volume-container els-ctrl-container">
@@ -787,7 +787,7 @@ var ELSPlayer = (function(exports) {
                 </div>
               </div>
             </div>
-            ${isVideo ? `<button class="els-fullscreen els-btn-icon" aria-label="Enter fullscreen"></button>` : ""}
+            ${isVideo ? `<button class="els-fullscreen els-btn-icon" aria-label="Enter Fullscreen"></button>` : ""}
           </div>
         </div>
       `;
@@ -1209,12 +1209,12 @@ var ELSPlayer = (function(exports) {
           if (document.fullscreenElement === this.player.container) {
             fsBtn.innerHTML = Icons.fullscreen_exit;
             fsBtn.classList.add("fullscreen");
-            fsBtn.setAttribute("aria-label", "Exit fullscreen");
+            fsBtn.setAttribute("aria-label", "Exit Fullscreen");
             this.player.container.classList.add("els-fullscreen");
           } else {
             fsBtn.innerHTML = Icons.fullscreen;
             fsBtn.classList.remove("fullscreen");
-            fsBtn.setAttribute("aria-label", "Enter fullscreen");
+            fsBtn.setAttribute("aria-label", "Enter Fullscreen");
             this.player.container.classList.remove("els-fullscreen");
           }
           this.player.updatePanelsOpenState?.();

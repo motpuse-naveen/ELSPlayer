@@ -1,4 +1,10 @@
-import { Icons } from "../ui/icons"
+import { Icons } from "../ui/icons";
+import {
+  normalizeTranscriptTrackMode,
+  TRANSCRIPT_TRACK_BOTH,
+  TRANSCRIPT_TRACK_CAPTIONS,
+  TRANSCRIPT_TRACK_DESCRIPTIONS,
+} from "../config/transcriptTrackMode.js";
 export default class TranscriptRenderer {
   constructor(player) {
     this.player = player;
@@ -147,9 +153,16 @@ export default class TranscriptRenderer {
 
   generateTranscriptFromTracks() {
     const entries = [];
+    const mode = normalizeTranscriptTrackMode(this.player.transcriptTrackMode);
     const captions = this.player.captions?.track?.cues;
     const descriptions = this.player.audioDescription?.track?.cues;
-    if (captions) {
+
+    const useCaptions =
+      mode === TRANSCRIPT_TRACK_CAPTIONS || mode === TRANSCRIPT_TRACK_BOTH;
+    const useDescriptions =
+      mode === TRANSCRIPT_TRACK_DESCRIPTIONS || mode === TRANSCRIPT_TRACK_BOTH;
+
+    if (useCaptions && captions) {
       for (const cue of captions) {
         entries.push({
           time: cue.startTime,
@@ -158,7 +171,7 @@ export default class TranscriptRenderer {
         });
       }
     }
-    if (descriptions) {
+    if (useDescriptions && descriptions) {
       for (const cue of descriptions) {
         entries.push({
           time: cue.startTime,

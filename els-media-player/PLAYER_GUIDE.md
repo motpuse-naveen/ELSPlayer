@@ -133,13 +133,57 @@ Used for accessibility naming and hidden view title text.
 <track kind="descriptions" src="media/sample_desc.vtt" srclang="en" label="Audio Description" />
 ```
 
+### 7) `data-transcript-tracks` — cue-based transcript content
+
+When the transcript is **generated from cues** (no embedded block and no `data-transcript` file), this controls **which** `<track>` cues are merged:
+
+| Value | Behavior |
+|--------|----------|
+| `captions` | **Default.** Caption cues only. |
+| `descriptions` | Description cues only. |
+| `both` | Captions and descriptions (previous default behavior). |
+
+**HTML:**
+
+```html
+<video
+  id="v1"
+  data-transcript-tracks="captions"
+  ...
+></video>
+```
+
+Aliases accepted by the normalizer include `cc`, `subtitles`, `ad`, `audio-description`, `all`, `captions-and-descriptions`.
+
+**JavaScript** (after `new ElsVideoPlayer(media)` / `new ElsAudioPlayer(media)`, **before** `init()`):
+
+```js
+const player = new ELSPlayer.ElsVideoPlayer(videoEl);
+player.transcriptTrackMode = ELSPlayer.TRANSCRIPT_TRACK_BOTH;
+// or: player.transcriptTrackMode = "descriptions";
+player.init();
+```
+
+**ES module** imports (from the library entry that re-exports these symbols):
+
+```js
+import {
+  ElsVideoPlayer,
+  TRANSCRIPT_TRACK_CAPTIONS,
+  TRANSCRIPT_TRACK_DESCRIPTIONS,
+  TRANSCRIPT_TRACK_BOTH,
+} from "./els-player-entry.js";
+```
+
+> Embedded transcript and `data-transcript` files are **not** affected by `transcriptTrackMode`; it only applies to auto-generated transcript from cues.
+
 ## Transcript Source Priority
 
 Transcript panel uses this priority order:
 
 1. Embedded transcript (`<script type="text/plain" id="<media-id>-transcript">`)
 2. `data-transcript` file
-3. Generated from available caption/description cues
+3. Generated from caption/description cues according to `data-transcript-tracks` / `transcriptTrackMode` (**default: captions only**)
 
 ## Keyboard Shortcuts
 

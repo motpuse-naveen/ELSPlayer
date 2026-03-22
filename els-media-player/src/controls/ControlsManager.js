@@ -1,4 +1,22 @@
 import { Icons } from "../ui/icons";
+
+function normalizeSvgMarkup(markup) {
+  if (typeof markup !== "string") return markup;
+  return markup.replace(
+    /<svg\b(?![^>]*\bxmlns=)/i,
+    '<svg xmlns="http://www.w3.org/2000/svg"'
+  );
+}
+
+function ensureSvgXmlns(root) {
+  if (!root) return;
+  root.querySelectorAll("svg").forEach((svg) => {
+    if (!svg.hasAttribute("xmlns")) {
+      svg.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+    }
+  });
+}
+
 export default class ControlsManager {
   constructor(player) {
     this.player = player;
@@ -56,60 +74,67 @@ export default class ControlsManager {
 
     const isVideo = this.player.type === "video";
 
+    const seekAriaLabel = isVideo ? "Seek video position" : "Seek audio position";
+
     controls.innerHTML = `
         <div class="els-row">
           <div class="els-progress-container els-ctrl-container">
             <div class="els-progress-bar" role="presentation">
               <div class="els-progress-buffered"></div>
               <div class="els-progress-played"></div>
-              <input class="els-progress" type="range" min="0" max="100" value="0" aria-label="Seek video position"/>
+              <div class="els-seek-tooltip" aria-hidden="true"></div>
+              <input class="els-progress" type="range" min="0" max="100" value="0" aria-label="${seekAriaLabel}"/>
             </div>
-            <span class="els-time">0:00 / 0:00</span>
+            <span class="els-time">
+              <span class="els-time-current">0:00</span><span class="els-time-sep" aria-hidden="true"> / </span><span class="els-time-total">0:00</span>
+            </span>
           </div>
         </div>
         <div class="els-row">
           <div class="section-left">
             <div class="group1">
-              <button class="els-rewind els-btn-icon" aria-label="Rewind 10 seconds"></button>
-              <button class="els-play els-btn-icon" aria-label="Play"></button>
-              <button class="els-forward els-btn-icon" aria-label="Forward 10 seconds"></button>
+              <button class="els-rewind els-btn-icon" aria-label="Rewind 10 Seconds" data-tooltip="Rewind 10 Seconds"></button>
+              <button class="els-play els-btn-icon" aria-label="Play" data-tooltip="Play"></button>
+              <button class="els-forward els-btn-icon" aria-label="Forward 10 Seconds" data-tooltip="Forward 10 Seconds"></button>
             </div>
-            <button class="els-reset els-btn-icon" aria-label="Reset"></button>
+            <button class="els-reset els-btn-icon" aria-label="Reset" data-tooltip="Reset"></button>
             <div class="els-volume-container els-ctrl-container">
-              <button class="els-mute els-btn-icon" aria-label="Mute"></button>
+              <button class="els-mute els-btn-icon" aria-label="Mute" data-tooltip="Mute"></button>
+              <div class="els-volume-tooltip-host" data-tooltip="Adjust Volume">
               <input class="els-volume" type="range" 
                 min="0" max="1" step="0.1"
                 value="${this.media.volume}"
-                aria-label="Volume"
+                aria-label="Adjust Volume"
                 role="slider"
                 aria-valuemin="0"
                 aria-valuemax="1"
                 aria-valuenow="${this.media.volume}"/>
+              </div>
             </div>
           </div>
           <div class="section-right">
-            <button class="els-cc els-btn-icon" aria-label="Toggle captions"></button>
-            <button class="els-ad els-btn-icon"></button>
-            <button class="els-tr els-btn-icon"></button>
+            <button class="els-cc els-btn-icon" aria-label="Show Captions" data-tooltip="Show Captions"></button>
+            <button class="els-ad els-btn-icon" aria-label="Play Audio Description" data-tooltip="Play Audio Description"></button>
+            <button class="els-tr els-btn-icon" aria-label="Show Transcript" data-tooltip="Show Transcript"></button>
             <div class="els-settings-container els-ctrl-container">
-              <button class="els-settings els-btn-icon" aria-label="Settings"></button>
+              <button class="els-settings els-btn-icon" aria-label="Settings" data-tooltip="Settings"></button>
               <div class="els-settings-panel" role="dialog" aria-modal="false" aria-label="Playback settings">
                 <div class="els-settings-main">
                   <div class="els-setting-item dd">
                     <span>Detail Description</span>
-                    <button class="els-dd els-btn-toggle" aria-pressed="false"></button>
+                    <button class="els-dd els-btn-toggle" aria-pressed="false" aria-label="Toggle Detail Description"></button>
                   </div>
                   ${
                     isVideo
                       ? `<div class="els-setting-item hv">
                           <span>Hide Video</span>
-                          <button class="els-hide-video els-btn-toggle" aria-pressed="false"></button>
+                          <button class="els-hide-video els-btn-toggle" aria-pressed="false" aria-label="Hide Video"></button>
                         </div>`
                       : ""
                   }
                   <div class="els-setting-item vl">
                     <span>${isVideo ? "Video Loop" : "Audio Loop"}</span>
-                    <button class="els-loop els-btn-toggle" aria-pressed="false"></button>
+                    <button class="els-loop els-btn-toggle" aria-pressed="false" aria-label="${isVideo ? "Toggle Video Loop" : "Toggle Audio Loop"}"></button>
                   </div>
                   <div class="els-setting-item ps els-speed-menu">
                     <span>Playback Speed</span>
@@ -118,7 +143,7 @@ export default class ControlsManager {
                 </div>
                 <div class="els-speed-panel">
                   <div class="els-speed-panel-header">
-                    <button class="els-back-btn" aria-label="Back to settings"></button>
+                    <button class="els-back-btn" aria-label="Back to settings" data-tooltip="Back to settings"></button>
                     <span>Playback Speed</span>
                   </div>
                   <ul class="els-speed-options">
@@ -136,7 +161,7 @@ export default class ControlsManager {
             </div>
             ${
               isVideo
-                ? `<button class="els-fullscreen els-btn-icon" aria-label="Enter fullscreen"></button>`
+                ? `<button class="els-fullscreen els-btn-icon" aria-label="Enter Fullscreen" data-tooltip="Enter Fullscreen"></button>`
                 : ""
             }
           </div>
@@ -187,22 +212,6 @@ export default class ControlsManager {
   }
 
   injectIcons() {
-    const normalizeSvgMarkup = (markup) => {
-      if (typeof markup !== "string") return markup;
-      // In XHTML/EPUB contexts, ensure xmlns exists before parsing innerHTML.
-      return markup.replace(/<svg\b(?![^>]*\bxmlns=)/i, '<svg xmlns="http://www.w3.org/2000/svg"');
-    };
-
-    const ensureSvgXmlns = (root) => {
-      if (!root) return;
-      const svgs = root.querySelectorAll("svg");
-      svgs.forEach((svg) => {
-        if (!svg.hasAttribute("xmlns")) {
-          svg.setAttribute("xmlns", "http://www.w3.org/2000/svg");
-        }
-      });
-    };
-
     const setIcon = (selector, icon) => {
       const el = this.controls.querySelector(selector);
       if (el && Icons[icon]) {
@@ -252,42 +261,49 @@ export default class ControlsManager {
     const muteBtn = this.controls.querySelector(".els-mute");
     const loopBtn = this.controls.querySelector(".els-loop");
     const timeDisplay = this.controls.querySelector(".els-time");
+    const timeCurrentEl = timeDisplay?.querySelector(".els-time-current");
+    const timeTotalEl = timeDisplay?.querySelector(".els-time-total");
 
     const settingsBtn = this.controls.querySelector(".els-settings");
     const settingsPanel = this.controls.querySelector(".els-settings-panel");
     const fsBtn = this.controls.querySelector(".els-fullscreen");
     const hideBtn = this.controls.querySelector(".els-hide-video");
+    const seekTooltip = this.controls.querySelector(".els-seek-tooltip");
+    const progressContainer = this.controls.querySelector(
+      ".els-progress-container"
+    );
 
     if (ccBtn && this.player.captions) {
-      ccBtn.setAttribute("aria-label", "Toggle closed captions");
-      ccBtn.setAttribute("aria-pressed", this.player.captions.isEnabled());
+      const syncCcButton = () => {
+        const on = this.player.captions.isEnabled();
+        const label = on ? "Hide Captions" : "Show Captions";
+        ccBtn.setAttribute("aria-pressed", String(on));
+        ccBtn.setAttribute("aria-label", label);
+        ccBtn.setAttribute("data-tooltip", label);
+        ccBtn.classList.toggle("active", on);
+      };
+      syncCcButton();
       ccBtn.addEventListener("click", () => {
         this.player.captions.toggle();
-        const isCcEnabled = this.player.captions.isEnabled();
-        if (isCcEnabled) {
-          ccBtn.classList.add("active"); // highlight CC button
-        } else {
-          ccBtn.classList.remove("active"); // remove highlight
-        }
-        ccBtn.setAttribute("aria-pressed", isCcEnabled);
+        syncCcButton();
       });
     }
 
     if (adBtn && this.player.audioDescription) {
-      adBtn.setAttribute("aria-label", "Toggle audio description speech");
-      adBtn.setAttribute(
-        "aria-pressed",
-        this.player.audioDescription.isSpeechEnabled()
-      );
+      const syncAdButton = () => {
+        const on = this.player.audioDescription.isSpeechEnabled();
+        const label = on
+          ? "Turn Off Audio Description"
+          : "Play Audio Description";
+        adBtn.setAttribute("aria-pressed", String(on));
+        adBtn.setAttribute("aria-label", label);
+        adBtn.setAttribute("data-tooltip", label);
+        adBtn.classList.toggle("active", on);
+      };
+      syncAdButton();
       adBtn.addEventListener("click", () => {
         this.player.audioDescription.toggleSpeech();
-        const isAdEnabled = this.player.audioDescription.isSpeechEnabled();
-        if (isAdEnabled) {
-          adBtn.classList.add("active");
-        } else {
-          adBtn.classList.remove("active");
-        }
-        adBtn.setAttribute("aria-pressed", isAdEnabled);
+        syncAdButton();
       });
     }
 
@@ -310,36 +326,45 @@ export default class ControlsManager {
     }
 
     if (trBtn && this.player.transcript) {
-      trBtn.setAttribute("aria-label", "Toggle transcript");
-      trBtn.setAttribute("aria-pressed", this.player.transcript.isVisible());
+      const syncTrButton = () => {
+        const on = this.player.transcript.isVisible();
+        const label = on ? "Hide Transcript" : "Show Transcript";
+        trBtn.setAttribute("aria-pressed", String(on));
+        trBtn.setAttribute("aria-label", label);
+        trBtn.setAttribute("data-tooltip", label);
+        trBtn.classList.toggle("active", on);
+      };
+      syncTrButton();
       trBtn.addEventListener("click", () => {
         this.player.transcript.toggle();
-        const isTrEnabled = this.player.transcript.isVisible();
-        if (isTrEnabled) {
-          trBtn.classList.add("active");
-        } else {
-          trBtn.classList.remove("active");
-        }
-        trBtn.setAttribute("aria-pressed", isTrEnabled);
+        syncTrButton();
       });
     }
 
     // play/pause
     if (playBtn) {
       playBtn.setAttribute("aria-label", this.media.paused ? "Play" : "Pause");
+      playBtn.setAttribute(
+        "data-tooltip",
+        this.media.paused ? "Play" : "Pause"
+      );
       playBtn.addEventListener("click", () => {
         this.player.togglePlay();
       });
       this.media.addEventListener("play", () => {
         //playBtn.textContent = "Pause";
-        playBtn.innerHTML = Icons.pause;
+        playBtn.innerHTML = normalizeSvgMarkup(Icons.pause);
+        ensureSvgXmlns(playBtn);
         playBtn.setAttribute("aria-label", "Pause");
+        playBtn.setAttribute("data-tooltip", "Pause");
       });
 
       this.media.addEventListener("pause", () => {
         //playBtn.textContent = "Play";
-        playBtn.innerHTML = Icons.play;
+        playBtn.innerHTML = normalizeSvgMarkup(Icons.play);
+        ensureSvgXmlns(playBtn);
         playBtn.setAttribute("aria-label", "Play");
+        playBtn.setAttribute("data-tooltip", "Play");
       });
       // seek
       progress.addEventListener("input", () => {
@@ -378,21 +403,47 @@ export default class ControlsManager {
       });
     }
 
+    const syncVolumeSliderFromMedia = () => {
+      if (!volume) return;
+      const v = this.media.volume;
+      const rounded = Math.round(v * 10) / 10;
+      const valueStr = String(rounded);
+      volume.value = valueStr;
+      volume.style.setProperty("--volume-percent", `${rounded * 100}%`);
+      volume.setAttribute("aria-valuenow", valueStr);
+      volume.setAttribute(
+        "aria-valuetext",
+        `${Math.round(rounded * 100)} percent`
+      );
+    };
+
+    const syncMuteButtonUI = () => {
+      if (!muteBtn) return;
+      if (this.media.muted) {
+        muteBtn.innerHTML = normalizeSvgMarkup(Icons.unmute);
+        ensureSvgXmlns(muteBtn);
+        muteBtn.classList.add("unmute");
+        muteBtn.setAttribute("aria-label", "Unmute");
+        muteBtn.setAttribute("data-tooltip", "Unmute");
+      } else {
+        muteBtn.innerHTML = normalizeSvgMarkup(Icons.mute1);
+        ensureSvgXmlns(muteBtn);
+        muteBtn.classList.remove("unmute");
+        muteBtn.setAttribute("aria-label", "Mute");
+        muteBtn.setAttribute("data-tooltip", "Mute");
+      }
+    };
+
+    this.media.addEventListener("volumechange", () => {
+      syncMuteButtonUI();
+      syncVolumeSliderFromMedia();
+    });
+
     if (muteBtn) {
-      muteBtn.setAttribute("aria-label", this.media.muted ? "Unmute" : "Mute");
+      syncMuteButtonUI();
+      syncVolumeSliderFromMedia();
       muteBtn.addEventListener("click", () => {
         this.player.toggleMute();
-        if (this.media.muted) {
-          //muteBtn.textContent = "Unmute";
-          muteBtn.innerHTML = Icons.unmute;
-          muteBtn.classList.add("unmute");
-          muteBtn.setAttribute("aria-label", "Unmute");
-        } else {
-          //muteBtn.textContent = "Mute";
-          muteBtn.innerHTML = Icons.mute1;
-          muteBtn.classList.remove("unmute");
-          muteBtn.setAttribute("aria-label", "Mute");
-        }
       });
     }
 
@@ -429,7 +480,8 @@ export default class ControlsManager {
       const current = this.formatTime(this.media.currentTime);
       const total = this.formatTime(this.media.duration);
 
-      timeDisplay.textContent = `${current} / ${total}`;
+      if (timeCurrentEl) timeCurrentEl.textContent = current;
+      if (timeTotalEl) timeTotalEl.textContent = total;
     });
 
     const updateBuffered = () => {
@@ -454,7 +506,8 @@ export default class ControlsManager {
     this.media.addEventListener("progress", updateBuffered);
     this.media.addEventListener("loadedmetadata", () => {
       const total = this.formatTime(this.media.duration);
-      timeDisplay.textContent = `0:00 / ${total}`;
+      if (timeCurrentEl) timeCurrentEl.textContent = "0:00";
+      if (timeTotalEl) timeTotalEl.textContent = total;
         progress.setAttribute(
           "aria-valuetext",
           `${this.formatTimeForAria(0)} of ${this.formatTimeForAria(this.media.duration)}`
@@ -481,14 +534,79 @@ export default class ControlsManager {
       });
     }
 
-    // focus indicator for progress bar when using keyboard
+    // Focus ring + hover / scrub timestamp tooltip on seek bar
     if (progress && progressBar) {
+      const hideSeekTooltip = () => {
+        seekTooltip?.classList.remove("els-seek-tooltip-visible");
+      };
+
+      const updateSeekTooltipFromSlider = () => {
+        if (!seekTooltip) return;
+        const dur = this.media.duration;
+        const pct = Number(progress.value) / 100;
+        const sec = dur && isFinite(dur) ? pct * dur : 0;
+        seekTooltip.textContent = this.formatTime(sec);
+        seekTooltip.style.left = `${pct * 100}%`;
+        seekTooltip.classList.add("els-seek-tooltip-visible");
+      };
+
       progress.addEventListener("focus", () => {
         progressBar.classList.add("els-focus-visible");
+        updateSeekTooltipFromSlider();
       });
       progress.addEventListener("blur", () => {
         progressBar.classList.remove("els-focus-visible");
+        hideSeekTooltip();
       });
+
+      if (seekTooltip) {
+        const updateSeekTooltipAtClientX = (clientX) => {
+          const rect = progressBar.getBoundingClientRect();
+          if (rect.width <= 0) return;
+          const ratio = (clientX - rect.left) / rect.width;
+          const clamped = Math.min(1, Math.max(0, ratio));
+          const dur = this.media.duration;
+          const sec = dur && isFinite(dur) ? clamped * dur : 0;
+          seekTooltip.textContent = this.formatTime(sec);
+          seekTooltip.style.left = `${clamped * 100}%`;
+          seekTooltip.classList.add("els-seek-tooltip-visible");
+        };
+
+        let seekScrubbing = false;
+
+        progress.addEventListener("mousemove", (e) => {
+          updateSeekTooltipAtClientX(e.clientX);
+        });
+
+        progress.addEventListener("mousedown", () => {
+          seekScrubbing = true;
+        });
+
+        document.addEventListener("mouseup", () => {
+          seekScrubbing = false;
+          if (document.activeElement !== progress && !progress.matches(":hover")) {
+            hideSeekTooltip();
+          }
+        });
+
+        document.addEventListener("mousemove", (e) => {
+          if (seekScrubbing) {
+            updateSeekTooltipAtClientX(e.clientX);
+          }
+        });
+
+        progressContainer?.addEventListener("mouseleave", () => {
+          if (!seekScrubbing) {
+            hideSeekTooltip();
+          }
+        });
+
+        progress.addEventListener("input", () => {
+          if (progress === document.activeElement) {
+            updateSeekTooltipFromSlider();
+          }
+        });
+      }
     }
 
     //Settings button
@@ -639,15 +757,19 @@ export default class ControlsManager {
       document.addEventListener("fullscreenchange", () => {
         if (document.fullscreenElement === this.player.container) {
           //fsBtn.textContent = "Exit FS";
-          fsBtn.innerHTML = Icons.fullscreen_exit;
+          fsBtn.innerHTML = normalizeSvgMarkup(Icons.fullscreen_exit);
+          ensureSvgXmlns(fsBtn);
           fsBtn.classList.add("fullscreen");
           fsBtn.setAttribute("aria-label", "Exit fullscreen");
+          fsBtn.setAttribute("data-tooltip", "Exit fullscreen");
           this.player.container.classList.add("els-fullscreen");
         } else {
           //fsBtn.textContent = "⛶";
-          fsBtn.innerHTML = Icons.fullscreen;
+          fsBtn.innerHTML = normalizeSvgMarkup(Icons.fullscreen);
+          ensureSvgXmlns(fsBtn);
           fsBtn.classList.remove("fullscreen");
-          fsBtn.setAttribute("aria-label", "Enter fullscreen");
+          fsBtn.setAttribute("aria-label", "Enter Fullscreen");
+          fsBtn.setAttribute("data-tooltip", "Enter Fullscreen");
           this.player.container.classList.remove("els-fullscreen");
         }
         // Re-apply transcript/DD driven panel-layout logic after FS transitions.
@@ -658,13 +780,20 @@ export default class ControlsManager {
     if (hideBtn) {
       hideBtn.setAttribute("aria-label", "Hide video");
       hideBtn.setAttribute("aria-pressed", "false");
-    
+
       hideBtn.addEventListener("click", () => {
-        const layout = this.player.layout || this.player.layoutMain || this.player.videoComponent;
+        const layout =
+          this.player.layout ||
+          this.player.layoutMain ||
+          this.player.videoComponent;
         const isHidden = !layout.classList.contains("els-hidden");
-        loopBtn.classList.add("active");
-        this.player.toggleVideoView(isHidden);    
-        hideBtn.setAttribute("aria-pressed", isHidden);
+        this.player.toggleVideoView(isHidden);
+        hideBtn.setAttribute("aria-pressed", String(isHidden));
+        if (isHidden) {
+          hideBtn.classList.add("active");
+        } else {
+          hideBtn.classList.remove("active");
+        }
       });
     }
   }
