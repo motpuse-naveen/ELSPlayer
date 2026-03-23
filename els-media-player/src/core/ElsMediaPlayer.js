@@ -79,6 +79,7 @@ export default class ElsMediaPlayer {
   }
 
   updatePanelsOpenState() {
+    //debugger;
     if (!this.container?.classList) return;
     const transcriptOpen = !!this.transcript?.isVisible?.();
     const ddOpen = !!this.audioDescription?.isTextEnabled?.();
@@ -87,17 +88,15 @@ export default class ElsMediaPlayer {
     this.container.classList.toggle("els-transcript-open", transcriptOpen);
     this.container.classList.toggle("els-dd-open", ddOpen);
 
-    // For non-fullscreen, decide side vs stacked layout based on parent width
-    if (!this.isFullscreen()) {
-      const parent = this.container.parentElement || this.container;
-      const width = parent.getBoundingClientRect().width;
-      const enableAt = 1000;
-      if (open && width >= enableAt) {
-        this.container.classList.add("els-layout--side");
-      } else {
-        this.container.classList.remove("els-layout--side");
-      }
-    }
+    // Decide side vs stacked layout.
+    // In fullscreen: use side layout whenever transcript/DD is open.
+    // Outside fullscreen: use side layout only when width threshold is met.
+    const inFullscreen = this.isFullscreen();
+    const parent = this.container.parentElement || this.container;
+    const width = parent.getBoundingClientRect().width;
+    const enableAt = 1000;
+    const shouldUseSide = open && (inFullscreen || width >= enableAt);
+    this.container.classList.toggle("els-layout--side", shouldUseSide);
 
     // Prevent side panels from stretching the player height.
     // In side/fullscreen layouts, cap panel column height to a stable
@@ -106,14 +105,17 @@ export default class ElsMediaPlayer {
     if (!panelsEl) return;
 
     const sideLike =
-      this.container.classList.contains("els-layout--side") || this.isFullscreen();
+      this.container.classList.contains("els-layout--side") || inFullscreen;
 
     if (open && sideLike) {
-      const mediaAreaEl =
-        this.type === "audio"
-          ? this.wrapper || this.media
-          : this.media || this.wrapper;
-      let mediaHeight = mediaAreaEl?.getBoundingClientRect?.().height || 0;
+      let mediaHeight = 0;
+      if(this.type === "video"){
+      const mediaAreaEl = this.media || this.wrapper;
+      mediaHeight = mediaAreaEl?.getBoundingClientRect?.().height || 0;
+      }
+      else{
+        mediaHeight = 102;
+      }
       const controlsHeight =
         this.container
           ?.querySelector(".els-controls")
@@ -145,7 +147,7 @@ export default class ElsMediaPlayer {
   applyAudioFallbackArtwork() {
     if (this.type !== "audio") return;
     if (!this.wrapper) return;
-    debugger
+
     const posterMode = (
       this.media.getAttribute("data-poster") || ""
     ).toLowerCase();

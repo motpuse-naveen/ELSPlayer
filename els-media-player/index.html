@@ -104,6 +104,25 @@
       <source src="/media/sample.mp3" type="audio/mpeg">
     </audio>
   </div>
+
+  <div>
+    <h2>Audio 1 - local .mp4 and vtt</h2>
+    <div class="els-player">
+        <audio id="audio1" controls="controls">
+          <source src="media/bbc-pm.mp4" type="audio/mp4">
+          <track default="default" kind="captions" src="media/bbc-pm.vtt" srclang="en" label="English">
+        </audio>
+      </div>
+</div>
+<div>
+    <h2>Audio 2 - local .mp3 and vtt</h2>
+    <div class="els-player">
+        <audio id="audio2" controls="controls">
+          <source src="media/audio_example.mp3" type="audio/mpeg">
+          <track default="default" kind="captions" src="media/audio_example.vtt" srclang="en" label="English">
+        </audio>
+      </div>
+</div>
   
   <script src="/hlsjs/hls.min.js"></script>
   <script type="module" src="/src/main.js"></script>
