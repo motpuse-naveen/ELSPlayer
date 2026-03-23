@@ -207,7 +207,7 @@ export default class TranscriptRenderer {
         item.setAttribute("role", "button");
         item.setAttribute("tabindex", "0");
 
-        const seekToTime = () => {
+        const seekToTime = () => {  
           if (typeof entry.time === "number") {
             this.media.currentTime = entry.time;
           }

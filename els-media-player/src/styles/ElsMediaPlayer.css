@@ -370,7 +370,6 @@
   line-height: 1.5;
 }
 
-.els-transcript-item:hover,
 .els-transcript-item.seekable:hover {
   text-decoration: underline;
 }
