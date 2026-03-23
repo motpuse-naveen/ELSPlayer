@@ -781,12 +781,40 @@ export default class ControlsManager {
       hideBtn.setAttribute("aria-label", "Hide video");
       hideBtn.setAttribute("aria-pressed", "false");
 
-      hideBtn.addEventListener("click", () => {
+      hideBtn.addEventListener("click", async () => {
         const layout =
           this.player.layout ||
           this.player.layoutMain ||
           this.player.videoComponent;
         const isHidden = !layout.classList.contains("els-hidden");
+
+        // Requirement: when hiding from fullscreen, exit fullscreen first.
+        if (isHidden && this.player.isFullscreen?.()) {
+          await new Promise((resolve) => {
+            let done = false;
+            const finish = () => {
+              if (done) return;
+              done = true;
+              clearTimeout(timeoutId);
+              resolve();
+            };
+            const onFsChange = () => {
+              if (!this.player.isFullscreen?.()) {
+                finish();
+              }
+            };
+            const timeoutId = setTimeout(finish, 500);
+            document.addEventListener("fullscreenchange", onFsChange, {
+              once: true,
+            });
+            if (document.exitFullscreen) {
+              document.exitFullscreen().catch(() => finish());
+            } else {
+              finish();
+            }
+          });
+        }
+
         this.player.toggleVideoView(isHidden);
         hideBtn.setAttribute("aria-pressed", String(isHidden));
         if (isHidden) {
