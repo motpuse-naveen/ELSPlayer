@@ -67,6 +67,10 @@
   flex-direction: column;
 }
 
+.els-video-component{
+  background-color: #333;
+}
+
 .els-player.els-layout--side .els-layout-panels {
   width: 400px;
   flex-shrink: 0;
@@ -231,8 +235,6 @@
   width: 100%;
 }
 
-
-
 .els-captions-panel {
   text-align: center;
   color: white;
@@ -344,8 +346,12 @@
   background: #666666;
   border: 1px solid gray;
   display: none;
-  
 }
+
+.els-description-panel .els-panel-body{
+  color: #FFFFFF;
+}
+
 .els-description-panel.active {
   display: block; /* show when CC is on */
 }
@@ -443,7 +449,7 @@
 
 .section-left .group1{
   display: flex;
-  gap: 10px;
+  gap: 12px;
 }
 
 .els-ctrl-container {
@@ -887,7 +893,7 @@ input.els-volume::-moz-range-track {
 .els-ad.els-btn-icon[data-tooltip]::after,
 .els-forward.els-btn-icon[data-tooltip]::after,
 .els-rewind.els-btn-icon[data-tooltip]::after{
-  width: 120px;
+  width: 140px;
 }
 
 @media (prefers-reduced-motion: reduce) {

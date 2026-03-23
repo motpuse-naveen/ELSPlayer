@@ -114,7 +114,7 @@ export default class ControlsManager {
           </div>
           <div class="section-right">
             <button class="els-cc els-btn-icon" aria-label="Turn on closed captions" data-tooltip="Turn on closed captions"></button>
-            <button class="els-ad els-btn-icon" aria-label="Turn on audio escription" data-tooltip="Turn on audio escription"></button>
+            <button class="els-ad els-btn-icon" aria-label="Turn on audio description" data-tooltip="Turn on audio description"></button>
             <button class="els-tr els-btn-icon" aria-label="Show transcript" data-tooltip="Show transcript"></button>
             <div class="els-settings-container els-ctrl-container">
               <button class="els-settings els-btn-icon" aria-label="Settings" data-tooltip="Settings"></button>
@@ -293,8 +293,8 @@ export default class ControlsManager {
       const syncAdButton = () => {
         const on = this.player.audioDescription.isSpeechEnabled();
         const label = on
-          ? "Turn ff audio description"
-          : "Turn on audio escription";
+          ? "Turn off audio description"
+          : "Turn on audio description";
         adBtn.setAttribute("aria-pressed", String(on));
         adBtn.setAttribute("aria-label", label);
         adBtn.setAttribute("data-tooltip", label);

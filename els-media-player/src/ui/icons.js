@@ -59,7 +59,7 @@ export const Icons = {
   forward2: `<svg class="els-icon" xmlns="http://www.w3.org/2000/svg" width="48" height="19.35" viewBox="0 0 48 19.35">
     <g id="Nor_forward">
         <g id="Nor_forward-2" data-name="Nor_forward" transform="translate(-6, 0)">
-        <text  transform="translate(0 15.55)"><tspan x="6" y="-1">10s</tspan></text>
+        <text  transform="translate(0 15.55)" font-size="14"><tspan x="5" y="-1">10s</tspan></text>
         <path  d="M45.44.72l.02.02,8.15,8.15c.44.44.44,1.15,0,1.59l-8.17,8.17c-.44.44-1.15.44-1.59,0-.44-.44-.44-1.15,0-1.59l7.37-7.37-7.35-7.35-.02-.02c-.44-.44-.44-1.15,0-1.59.44-.44,1.15-.44,1.59,0h0Z"/>
         <path  d="M35.86.72l.02.02,8.15,8.15c.44.44.44,1.15,0,1.59l-8.17,8.17c-.44.44-1.15.44-1.59,0-.44-.44-.44-1.15,0-1.59l7.37-7.37-7.35-7.35-.02-.02c-.44-.44-.44-1.15,0-1.59s1.15-.44,1.59,0h0Z"/>
         </g>
@@ -76,7 +76,7 @@ export const Icons = {
   rewind2: `<svg class="els-icon" xmlns="http://www.w3.org/2000/svg" width="54" height="19.35" viewBox="0 0 54 19.35">
     <g id="Act_rewind">
         <g id="Act_rewind-2" data-name="Act_rewind">
-        <text  transform="translate(22.07 15.55)"><tspan x="0" y="-1">-10s</tspan></text>
+        <text  transform="translate(22.07 15.55)" font-size="14"><tspan x="1" y="-1">-10s</tspan></text>
         <path  d="M8.5.72l-.02.02L.33,8.89c-.44.44-.44,1.15,0,1.59l8.17,8.17c.44.44,1.15.44,1.59,0,.44-.44.44-1.15,0-1.59l-7.37-7.37,7.35-7.35.02-.02c.44-.44.44-1.15,0-1.59-.44-.44-1.15-.44-1.59,0h0Z"/>
         <path  d="M18.08.72l-.02.02-8.15,8.15c-.44.44-.44,1.15,0,1.59l8.17,8.17c.44.44,1.15.44,1.59,0,.44-.44.44-1.15,0-1.59l-7.37-7.37,7.35-7.35.02-.02c.44-.44.44-1.15,0-1.59s-1.15-.44-1.59,0h0Z"/>
         </g>
