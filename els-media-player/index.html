@@ -25,7 +25,7 @@
   <h2>Second Video - Embedded transcript</h2>
 
   <div class="els-player">
-    <video id="video2" width="640" controls preload="metadata" data-poster="default">
+    <video id="video2" width="640" controls preload="metadata">
       <source src="/media/sample.mp4" type="video/mp4">
       <track default="default" kind="captions" src="/media/sample1.vtt" srclang="en" label="English">
       <track kind="descriptions" src="/media/sample_desc.vtt" srclang="en" label="Audio Description">
@@ -40,7 +40,7 @@
 
   <h2>Third Video</h2>
   <div class="els-player">
-    <video id="video3" width="640" controls data-poster="fallback">
+    <video id="video3" width="640" controls>
       <source src="/media/sample.mp4" type="video/mp4">
       <track default="default" kind="captions" src="/media/sample.vtt" srclang="en" label="English">
       <track kind="descriptions" src="/media/sample_desc.vtt" srclang="en" label="Audio Description">
@@ -76,7 +76,7 @@
   <h2>Audio with captions - will work for CC and TR</h2>
 
   <div class="els-player">
-    <audio id="audio1" controls data-poster="fallback">
+    <audio id="audio1" controls="controls">
       <source src="/media/sample.mp3" type="audio/mpeg">
       <track default="default" kind="captions" src="/media/sample.vtt" srclang="en" label="English">
     </audio>
@@ -85,7 +85,7 @@
   <h2>Audio with  Embedded transcript</h2>
 
   <div class="els-player">
-    <audio id="audio2" controls data-poster="fallback">
+    <audio id="audio2" controls="controls">
       <source src="/media/sample.mp3" type="audio/mpeg">
       <track default="default" kind="captions" src="/media/sample.vtt" srclang="en" label="English">
     </audio>
@@ -100,7 +100,7 @@
   <h2>Audio with Transcript using data-transcript attribute</h2>
 
   <div class="els-player">
-    <audio id="audio1" data-transcript="media/sample_trans.txt" controls data-poster="fallback">
+    <audio id="audio1" data-transcript="media/sample_trans.txt" controls="controls">
       <source src="/media/sample.mp3" type="audio/mpeg">
     </audio>
   </div>

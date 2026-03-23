@@ -152,7 +152,9 @@
 }
 
 .els-player.els-layout--side .els-transcript-panel.active .els-trans-body-wrapper,
-.els-player.els-fullscreen .els-transcript-panel.active .els-trans-body-wrapper {
+.els-player.els-fullscreen .els-transcript-panel.active .els-trans-body-wrapper ,
+.els-player.els-layout--side .els-description-panel.active .els-desc-body-wrapper,
+.els-player.els-fullscreen .els-description-panel.active .els-desc-body-wrapper {
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -334,11 +336,15 @@
 }
 
 .els-description-panel {
-  line-height: 1.5;
+  /*line-height: 1.5;
   background: #000000;
   border: 1px solid gray;
   margin-bottom: 2px;
+  display: none;*/
+  background: #666666;
+  border: 1px solid gray;
   display: none;
+  
 }
 .els-description-panel.active {
   display: block; /* show when CC is on */
@@ -346,7 +352,7 @@
 
 .els-description-panel .els-panel-header{
   padding: 5px 10px;
-  border-bottom: 1px solid #444;
+  /*border-bottom: 1px solid #444;*/
 }
 
 .els-transcript-panel {
@@ -377,7 +383,8 @@
 .els-transcript-panel .els-panel-header{
   padding: 5px 10px;
 }
-.els-transcript-panel .els-trans-body-wrapper{
+.els-transcript-panel .els-trans-body-wrapper,
+.els-description-panel .els-desc-body-wrapper{
   padding: 10px;
   padding-top: 0px;
 }
@@ -388,7 +395,7 @@
 }
 
 .els-description-panel .els-panel-body {
-  color: #FFFFFF;
+  background-color: #000000;
   min-height: 25px;
   padding: 10px;
 }
@@ -617,7 +624,8 @@
   transform: translateX(-50%);
   padding: 6px 10px;
   box-sizing: border-box;
-  background: rgba(20, 20, 20, 0.95);
+  background: rgba(0,0,0,0.8);
+  border: 1px solid #444;
   color: #fff;
   font-size: 12px;
   line-height: 1.35;
@@ -770,6 +778,8 @@ input.els-volume::-moz-range-track {
 /* Custom tooltips: data-tooltip, show on hover + keyboard focus */
 .els-btn-icon[data-tooltip],
 .els-back-btn[data-tooltip],
+.els-panel-close[data-tooltip],
+.els-speed-display[data-tooltip],
 .els-volume-tooltip-host[data-tooltip] {
   position: relative;
   overflow: visible;
@@ -782,6 +792,8 @@ input.els-volume::-moz-range-track {
 
 .els-btn-icon[data-tooltip]::after,
 .els-back-btn[data-tooltip]::after,
+.els-panel-close[data-tooltip]::after,
+.els-speed-display[data-tooltip]::after,
 .els-volume-tooltip-host[data-tooltip]::after {
   content: attr(data-tooltip);
   position: absolute;
@@ -813,6 +825,10 @@ input.els-volume::-moz-range-track {
 .els-btn-icon[data-tooltip]:focus-visible::after,
 .els-back-btn[data-tooltip]:hover::after,
 .els-back-btn[data-tooltip]:focus-visible::after,
+.els-panel-close[data-tooltip]:hover::after,
+.els-panel-close[data-tooltip]:focus-visible::after,
+.els-speed-display[data-tooltip]:hover::after,
+.els-speed-display[data-tooltip]:focus-visible::after,
 .els-volume-tooltip-host[data-tooltip]:hover::after,
 .els-volume-tooltip-host[data-tooltip]:focus-within::after {
   opacity: 1;
@@ -820,9 +836,66 @@ input.els-volume::-moz-range-track {
   transform: translateX(-50%) translateY(0);
 }
 
+/* Edge buttons: keep tooltips inside player bounds */
+.els-rewind[data-tooltip]::after {
+  left: 0;
+  transform: translateX(0) translateY(4px);
+}
+
+.els-rewind[data-tooltip]:hover::after,
+.els-rewind[data-tooltip]:focus-visible::after {
+  transform: translateX(0) translateY(0);
+}
+
+.els-back-btn[data-tooltip]::after {
+  left: auto;
+  right: calc(100% + 8px);
+  top: 0;
+  bottom: auto;
+  transform: translateX(0) translateY(0);
+}
+
+.els-back-btn[data-tooltip]:hover::after,
+.els-back-btn[data-tooltip]:focus-visible::after {
+  transform: translateX(0) translateY(0);
+}
+
+.els-panel-close[data-tooltip]::after {
+  left: auto;
+  right: calc(100% + 8px);
+  top: 0;
+  bottom: auto;
+  transform: translateX(0) translateY(0);
+}
+
+.els-panel-close[data-tooltip]:hover::after,
+.els-panel-close[data-tooltip]:focus-visible::after {
+  transform: translateX(0) translateY(0);
+}
+
+.els-fullscreen[data-tooltip]::after {
+  left: auto;
+  right: 0;
+  transform: translateX(0) translateY(4px);
+}
+
+.els-fullscreen[data-tooltip]:hover::after,
+.els-fullscreen[data-tooltip]:focus-visible::after {
+  transform: translateX(0) translateY(0);
+}
+
+.els-cc.els-btn-icon[data-tooltip]::after,
+.els-ad.els-btn-icon[data-tooltip]::after,
+.els-forward.els-btn-icon[data-tooltip]::after,
+.els-rewind.els-btn-icon[data-tooltip]::after{
+  width: 120px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .els-btn-icon[data-tooltip]::after,
   .els-back-btn[data-tooltip]::after,
+  .els-panel-close[data-tooltip]::after,
+  .els-speed-display[data-tooltip]::after,
   .els-volume-tooltip-host[data-tooltip]::after,
   .els-seek-tooltip {
     transition: none;
@@ -833,9 +906,28 @@ input.els-volume::-moz-range-track {
   .els-btn-icon[data-tooltip]:focus-visible::after,
   .els-back-btn[data-tooltip]:hover::after,
   .els-back-btn[data-tooltip]:focus-visible::after,
+  .els-panel-close[data-tooltip]:hover::after,
+  .els-panel-close[data-tooltip]:focus-visible::after,
+  .els-speed-display[data-tooltip]:hover::after,
+  .els-speed-display[data-tooltip]:focus-visible::after,
   .els-volume-tooltip-host[data-tooltip]:hover::after,
   .els-volume-tooltip-host[data-tooltip]:focus-within::after {
     transform: translateX(-50%);
+  }
+
+  .els-rewind[data-tooltip]::after,
+  .els-rewind[data-tooltip]:hover::after,
+  .els-rewind[data-tooltip]:focus-visible::after,
+  .els-back-btn[data-tooltip]::after,
+  .els-back-btn[data-tooltip]:hover::after,
+  .els-back-btn[data-tooltip]:focus-visible::after,
+  .els-panel-close[data-tooltip]::after,
+  .els-panel-close[data-tooltip]:hover::after,
+  .els-panel-close[data-tooltip]:focus-visible::after,
+  .els-fullscreen[data-tooltip]::after,
+  .els-fullscreen[data-tooltip]:hover::after,
+  .els-fullscreen[data-tooltip]:focus-visible::after {
+    transform: translateX(0);
   }
 }
 
@@ -860,30 +952,30 @@ input.els-volume::-moz-range-track {
 }
 
 .els-controls button:focus-visible{
-  outline:2px solid #2a8f00;
+  outline:2px solid #F07C00;
   outline-offset:2px;
 }
 
 input.els-volume:focus-visible,
 input.els-progress:focus-visible{
-  outline:2px solid #2a8f00;
+  outline:2px solid #F07C00;
   outline-offset:2px;
 }
 
 .els-progress-bar.els-focus-visible,
 .els-volume-container.els-focus-visible{
-  outline:2px solid #2a8f00;
+  outline:2px solid #F07C00;
   outline-offset:2px;
 }
 
 /* Focus styles for transcript and description interactive items */
 .els-transcript-item:focus-visible {
-  outline: 2px solid #2a8f00;
+  outline: 2px solid #F07C00;
   outline-offset: 2px;
 }
 
 .els-panel-close:focus-visible {
-  outline: 2px solid #2a8f00;
+  outline: 2px solid #F07C00;
   outline-offset: 2px;
 }
 
@@ -1034,13 +1126,11 @@ input.els-progress:focus-visible{
   margin-bottom: 5px;
 }
 
-.els-player.els-audio .els-transcript-panel,
-.els-player.els-audio .els-description-panel{
-  max-height: 200px;
-}
-.els-player.els-video .els-transcript-panel, 
-.els-player.els-video .els-description-panel{
-max-height: 500px;
+/* Keep transcript/description panel sizing consistent across media types
+   in non-side/non-fullscreen layouts. */
+.els-player:not(.els-layout--side):not(.els-fullscreen) .els-transcript-panel, 
+.els-player:not(.els-layout--side):not(.els-fullscreen) .els-description-panel{
+  max-height: 500px;
 }
 
 

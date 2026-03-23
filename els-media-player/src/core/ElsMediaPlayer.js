@@ -98,6 +98,36 @@ export default class ElsMediaPlayer {
         this.container.classList.remove("els-layout--side");
       }
     }
+
+    // Prevent side panels from stretching the player height.
+    // In side/fullscreen layouts, cap panel column height to a stable
+    // "player visible area" = media height + controls height.
+    const panelsEl = this.layoutPanels;
+    if (!panelsEl) return;
+
+    const sideLike =
+      this.container.classList.contains("els-layout--side") || this.isFullscreen();
+
+    if (open && sideLike) {
+      const mediaAreaEl =
+        this.type === "audio"
+          ? this.wrapper || this.media
+          : this.media || this.wrapper;
+      let mediaHeight = mediaAreaEl?.getBoundingClientRect?.().height || 0;
+      const controlsHeight =
+        this.container
+          ?.querySelector(".els-controls")
+          ?.getBoundingClientRect?.().height || 0;
+      if (mediaHeight <= 0) {
+        mediaHeight = this.layoutMain?.getBoundingClientRect?.().height || 0;
+      }
+      const cap = mediaHeight + controlsHeight;
+      if (cap > 0) {
+        panelsEl.style.maxHeight = `${Math.round(cap)}px`;
+      }
+    } else {
+      panelsEl.style.maxHeight = "";
+    }
   }
 
   applyMediaTypeClass() {
@@ -115,12 +145,12 @@ export default class ElsMediaPlayer {
   applyAudioFallbackArtwork() {
     if (this.type !== "audio") return;
     if (!this.wrapper) return;
-
+    debugger
     const posterMode = (
       this.media.getAttribute("data-poster") || ""
     ).toLowerCase();
     const shouldUseFallback =
-      posterMode === "fallback" || posterMode === "default";
+      posterMode === "fallback" || posterMode === "default" || posterMode === "";
     if (!shouldUseFallback) return;
 
     // Don't duplicate if init() is called more than once
@@ -294,6 +324,14 @@ export default class ElsMediaPlayer {
         videoEl.classList.remove("els-hidden");
         focusSettingsButton();
         this.updatePanelsOpenState();
+      }
+
+      // Keep settings "Hide Video" toggle state in sync regardless of which
+      // control triggered the transition (settings button vs hidden-view button).
+      const hideBtn = this.container?.querySelector(".els-controls .els-hide-video");
+      if (hideBtn) {
+        hideBtn.classList.toggle("active", hide);
+        hideBtn.setAttribute("aria-pressed", String(hide));
       }
 
       videoEl.classList.remove("els-fade-out");

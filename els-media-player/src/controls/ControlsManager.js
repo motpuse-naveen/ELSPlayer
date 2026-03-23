@@ -93,18 +93,18 @@ export default class ControlsManager {
         <div class="els-row">
           <div class="section-left">
             <div class="group1">
-              <button class="els-rewind els-btn-icon" aria-label="Rewind 10 Seconds" data-tooltip="Rewind 10 Seconds"></button>
+              <button class="els-rewind els-btn-icon" aria-label="Rewind 10 seconds" data-tooltip="Rewind 10 seconds"></button>
               <button class="els-play els-btn-icon" aria-label="Play" data-tooltip="Play"></button>
-              <button class="els-forward els-btn-icon" aria-label="Forward 10 Seconds" data-tooltip="Forward 10 Seconds"></button>
+              <button class="els-forward els-btn-icon" aria-label="Forward 10 seconds" data-tooltip="Forward 10 seconds"></button>
             </div>
             <button class="els-reset els-btn-icon" aria-label="Reset" data-tooltip="Reset"></button>
             <div class="els-volume-container els-ctrl-container">
               <button class="els-mute els-btn-icon" aria-label="Mute" data-tooltip="Mute"></button>
-              <div class="els-volume-tooltip-host" data-tooltip="Adjust Volume">
+              <div class="els-volume-tooltip-host" data-tooltip="Adjust volume">
               <input class="els-volume" type="range" 
                 min="0" max="1" step="0.1"
                 value="${this.media.volume}"
-                aria-label="Adjust Volume"
+                aria-label="Adjust volume"
                 role="slider"
                 aria-valuemin="0"
                 aria-valuemax="1"
@@ -113,32 +113,32 @@ export default class ControlsManager {
             </div>
           </div>
           <div class="section-right">
-            <button class="els-cc els-btn-icon" aria-label="Show Captions" data-tooltip="Show Captions"></button>
-            <button class="els-ad els-btn-icon" aria-label="Play Audio Description" data-tooltip="Play Audio Description"></button>
-            <button class="els-tr els-btn-icon" aria-label="Show Transcript" data-tooltip="Show Transcript"></button>
+            <button class="els-cc els-btn-icon" aria-label="Turn on closed captions" data-tooltip="Turn on closed captions"></button>
+            <button class="els-ad els-btn-icon" aria-label="Turn on audio escription" data-tooltip="Turn on audio escription"></button>
+            <button class="els-tr els-btn-icon" aria-label="Show transcript" data-tooltip="Show transcript"></button>
             <div class="els-settings-container els-ctrl-container">
               <button class="els-settings els-btn-icon" aria-label="Settings" data-tooltip="Settings"></button>
               <div class="els-settings-panel" role="dialog" aria-modal="false" aria-label="Playback settings">
                 <div class="els-settings-main">
                   <div class="els-setting-item dd">
                     <span>Detail Description</span>
-                    <button class="els-dd els-btn-toggle" aria-pressed="false" aria-label="Toggle Detail Description"></button>
+                    <button class="els-dd els-btn-toggle" aria-pressed="false" aria-label="Toggle detail description"></button>
                   </div>
                   ${
                     isVideo
                       ? `<div class="els-setting-item hv">
                           <span>Hide Video</span>
-                          <button class="els-hide-video els-btn-toggle" aria-pressed="false" aria-label="Hide Video"></button>
+                          <button class="els-hide-video els-btn-toggle" aria-pressed="false" aria-label="Hide video"></button>
                         </div>`
                       : ""
                   }
                   <div class="els-setting-item vl">
                     <span>${isVideo ? "Video Loop" : "Audio Loop"}</span>
-                    <button class="els-loop els-btn-toggle" aria-pressed="false" aria-label="${isVideo ? "Toggle Video Loop" : "Toggle Audio Loop"}"></button>
+                    <button class="els-loop els-btn-toggle" aria-pressed="false" aria-label="${isVideo ? "Toggle video loop" : "Toggle audio loop"}"></button>
                   </div>
                   <div class="els-setting-item ps els-speed-menu">
                     <span>Playback Speed</span>
-                    <button class="els-speed-display" aria-haspopup="true" aria-expanded="false"><span class="els-speed-value">Normal</span><span class="els-speed-icon"></span></button>
+                    <button class="els-speed-display" aria-haspopup="true" aria-expanded="false" aria-label="Playback Speed" data-tooltip="Playback speed"><span class="els-speed-value">Normal</span><span class="els-speed-icon"></span></button>
                   </div>
                 </div>
                 <div class="els-speed-panel">
@@ -161,7 +161,7 @@ export default class ControlsManager {
             </div>
             ${
               isVideo
-                ? `<button class="els-fullscreen els-btn-icon" aria-label="Enter Fullscreen" data-tooltip="Enter Fullscreen"></button>`
+                ? `<button class="els-fullscreen els-btn-icon" aria-label="Enter fullscreen" data-tooltip="Fullscreen"></button>`
                 : ""
             }
           </div>
@@ -276,7 +276,7 @@ export default class ControlsManager {
     if (ccBtn && this.player.captions) {
       const syncCcButton = () => {
         const on = this.player.captions.isEnabled();
-        const label = on ? "Hide Captions" : "Show Captions";
+        const label = on ? "Turn off closed captions" : "Turn on closed captions";
         ccBtn.setAttribute("aria-pressed", String(on));
         ccBtn.setAttribute("aria-label", label);
         ccBtn.setAttribute("data-tooltip", label);
@@ -293,8 +293,8 @@ export default class ControlsManager {
       const syncAdButton = () => {
         const on = this.player.audioDescription.isSpeechEnabled();
         const label = on
-          ? "Turn Off Audio Description"
-          : "Play Audio Description";
+          ? "Turn ff audio description"
+          : "Turn on audio escription";
         adBtn.setAttribute("aria-pressed", String(on));
         adBtn.setAttribute("aria-label", label);
         adBtn.setAttribute("data-tooltip", label);
@@ -328,7 +328,7 @@ export default class ControlsManager {
     if (trBtn && this.player.transcript) {
       const syncTrButton = () => {
         const on = this.player.transcript.isVisible();
-        const label = on ? "Hide Transcript" : "Show Transcript";
+        const label = on ? "Hide transcript" : "Show transcript";
         trBtn.setAttribute("aria-pressed", String(on));
         trBtn.setAttribute("aria-label", label);
         trBtn.setAttribute("data-tooltip", label);
@@ -768,8 +768,8 @@ export default class ControlsManager {
           fsBtn.innerHTML = normalizeSvgMarkup(Icons.fullscreen);
           ensureSvgXmlns(fsBtn);
           fsBtn.classList.remove("fullscreen");
-          fsBtn.setAttribute("aria-label", "Enter Fullscreen");
-          fsBtn.setAttribute("data-tooltip", "Enter Fullscreen");
+          fsBtn.setAttribute("aria-label", "Enter fullscreen");
+          fsBtn.setAttribute("data-tooltip", "Fullscreen");
           this.player.container.classList.remove("els-fullscreen");
         }
         // Re-apply transcript/DD driven panel-layout logic after FS transitions.

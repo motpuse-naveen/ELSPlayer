@@ -1,1 +1,3 @@
-Transcript is rendered using txt or caption VTT, Let's know if the transcript should also include data from Description vtt file when txt is not given.
+1] Transcript is rendered using .txt or caption VTT, Let's know if the transcript should also include data from Description vtt file when txt is not given.
+2] If the .txt file is used to render transcript, then Highlight will not work. and links also will not appers. 
+3] Poster image is important and should be provided for each video.

@@ -54,6 +54,7 @@ export default class TranscriptRenderer {
     const closeBtn = document.createElement("button");
     closeBtn.className = "els-panel-close els-tr-close";
     closeBtn.setAttribute("aria-label", "Close transcript");
+    closeBtn.setAttribute("data-tooltip", "Close");
     closeBtn.innerHTML = Icons.panel_close;
   
     header.appendChild(title);

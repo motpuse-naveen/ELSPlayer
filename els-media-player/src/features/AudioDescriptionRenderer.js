@@ -75,19 +75,24 @@ export default class AudioDescriptionRenderer {
       const closeBtn = document.createElement("button")
       closeBtn.className = "els-panel-close els-dd-close"
       closeBtn.setAttribute("aria-label", "Close detailed description")
+      closeBtn.setAttribute("data-tooltip", "Close")
       closeBtn.innerHTML = Icons.panel_close;
     
       header.appendChild(title)
       header.appendChild(closeBtn)
     
       // Body (where description text goes)
+       // Body (where transcript items go)
+      const bodyWrap = document.createElement("div");
+      bodyWrap.className = "els-desc-body-wrapper";
       const body = document.createElement("div")
       body.className = "els-panel-body"
       body.setAttribute("aria-live", "polite")
       body.setAttribute("aria-atomic", "true")
     
+      bodyWrap.appendChild(body);
       descriptionPanel.appendChild(header)
-      descriptionPanel.appendChild(body)
+      descriptionPanel.appendChild(bodyWrap)
 
       const parent =
         this.player.layoutPanels || this.player.videoComponent || this.player.container
