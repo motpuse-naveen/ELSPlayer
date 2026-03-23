@@ -498,6 +498,8 @@
   color: white;
   border: 1px solid #444;
   border-radius: 20px;
+  max-width: min(280px, calc(100vw - 24px));
+  box-sizing: border-box;
 }
 
 .els-player.els-audio .els-settings-panel {
@@ -517,11 +519,19 @@
   width: 230px; /* Adjust as needed */
   color: white;
   padding: 10px 10px;
+  gap: 12px;
+  box-sizing: border-box;
 }
 
 .els-setting-item span:first-child{
   flex:1;
   white-space:nowrap;
+}
+
+.els-setting-item > .els-btn-toggle,
+.els-setting-item > .els-speed-display {
+  margin-left: auto;
+  flex-shrink: 0;
 }
 
 .els-speed-panel{
