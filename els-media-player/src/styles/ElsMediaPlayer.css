@@ -994,6 +994,11 @@ input.els-progress:focus-visible{
   outline-offset: 2px;
 }
 
+.els-speed-options li:focus-visible, .els-speed-option:focus-visible
+{
+  outline: 2px solid #F07C00;
+  outline-offset: -2px;
+}
 .cls-reset {
   fill: none;
   stroke: #fff;

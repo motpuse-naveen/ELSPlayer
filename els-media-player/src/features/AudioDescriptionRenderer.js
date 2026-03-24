@@ -35,6 +35,10 @@ export default class AudioDescriptionRenderer {
     return this.player?.container?.querySelector(".els-controls .els-dd")
   }
 
+  getSettingsButton() {
+    return this.player?.container?.querySelector(".els-controls .els-settings")
+  }
+
   syncDdButtonState(enabled) {
     const ddBtn = this.getDdButton()
     if (!ddBtn) return
@@ -45,24 +49,34 @@ export default class AudioDescriptionRenderer {
   closeTextPanel() {
     this.textEnabled = false
     if (this.descriptionBody) this.descriptionBody.textContent = ""
-    if (this.descriptionPanel) this.descriptionPanel.classList.remove("active")
+    if (this.descriptionPanel) {
+      this.descriptionPanel.classList.remove("active")
+      this.descriptionPanel.setAttribute("aria-hidden", "true")
+    }
     this.syncDdButtonState(false)
     this.player?.updatePanelsOpenState?.()
+    const settingsBtn = this.getSettingsButton()
+    if (settingsBtn) settingsBtn.focus()
   }
 
   openTextPanel() {
     this.textEnabled = true
-    if (this.descriptionPanel) this.descriptionPanel.classList.add("active")
+    if (this.descriptionPanel) {
+      this.descriptionPanel.classList.add("active")
+      this.descriptionPanel.setAttribute("aria-hidden", "false")
+    }
     this.syncDdButtonState(true)
     this.player?.updatePanelsOpenState?.()
+    this.closeBtn?.focus()
   }
 
   createDescriptionContainer() {
 
       const descriptionPanel = document.createElement("div")
       descriptionPanel.className = "els-description-panel"
-      descriptionPanel.setAttribute("role", "region")
-      descriptionPanel.setAttribute("aria-label", "Detailed description")
+      descriptionPanel.setAttribute("role", "dialog")
+      descriptionPanel.setAttribute("aria-modal", "false")
+      descriptionPanel.setAttribute("aria-hidden", "true")
     
       // Header
       const header = document.createElement("div")
@@ -71,6 +85,9 @@ export default class AudioDescriptionRenderer {
       const title = document.createElement("span")
       title.className = "els-panel-title"
       title.textContent = "Detail Description"
+      const titleId = `${this.media.id || "els-media"}-detail-description-title`
+      title.id = titleId
+      descriptionPanel.setAttribute("aria-labelledby", titleId)
     
       const closeBtn = document.createElement("button")
       closeBtn.className = "els-panel-close els-dd-close"
@@ -100,14 +117,11 @@ export default class AudioDescriptionRenderer {
     
       this.descriptionPanel = descriptionPanel
       this.descriptionBody = body
+      this.closeBtn = closeBtn
 
       // Close button behavior — keep toggle button state in sync and restore focus
       closeBtn.addEventListener("click", () => {
         this.closeTextPanel()
-        const ddBtn = this.getDdButton()
-        if (ddBtn) {
-          ddBtn.focus()
-        }
       })
     }
   

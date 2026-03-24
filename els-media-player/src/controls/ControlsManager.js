@@ -14,6 +14,9 @@ function ensureSvgXmlns(root) {
     if (!svg.hasAttribute("xmlns")) {
       svg.setAttribute("xmlns", "http://www.w3.org/2000/svg");
     }
+    if (!svg.hasAttribute("aria-hidden")) {
+      svg.setAttribute("aria-hidden", "true");
+    }
   });
 }
 
@@ -83,7 +86,7 @@ export default class ControlsManager {
               <div class="els-progress-buffered"></div>
               <div class="els-progress-played"></div>
               <div class="els-seek-tooltip" aria-hidden="true"></div>
-              <input class="els-progress" type="range" min="0" max="100" value="0" aria-label="${seekAriaLabel}"/>
+              <input class="els-progress" type="range" min="0" max="100" value="0" role="slider" aria-label="${seekAriaLabel}"/>
             </div>
             <span class="els-time">
               <span class="els-time-current">0:00</span><span class="els-time-sep" aria-hidden="true"> / </span><span class="els-time-total">0:00</span>

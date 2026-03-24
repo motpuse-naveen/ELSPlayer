@@ -40,8 +40,9 @@ export default class TranscriptRenderer {
     
     const transcriptPanel = document.createElement("div");
     transcriptPanel.className = "els-transcript-panel";
-    transcriptPanel.setAttribute("role", "region");
-    transcriptPanel.setAttribute("aria-label", "Transcript");
+    transcriptPanel.setAttribute("role", "dialog");
+    transcriptPanel.setAttribute("aria-modal", "false");
+    transcriptPanel.setAttribute("aria-hidden", "true");
   
     // Header
     const header = document.createElement("div");
@@ -50,6 +51,9 @@ export default class TranscriptRenderer {
     const title = document.createElement("span");
     title.className = "els-panel-title";
     title.textContent = "Transcript";
+    const titleId = `${this.media.id || "els-media"}-transcript-title`;
+    title.id = titleId;
+    transcriptPanel.setAttribute("aria-labelledby", titleId);
   
     const closeBtn = document.createElement("button");
     closeBtn.className = "els-panel-close els-tr-close";
@@ -76,11 +80,13 @@ export default class TranscriptRenderer {
   
     this.transcriptPanel = transcriptPanel;
     this.transcriptBody = body;
-  
+    this.closeBtn = closeBtn;
+
     // Close button behavior — keep toggle button state in sync and restore focus
     closeBtn.addEventListener("click", () => {
       this.visible = false;
       transcriptPanel.classList.remove("active");
+      transcriptPanel.setAttribute("aria-hidden", "true");
       this.player?.updatePanelsOpenState?.();
       const trBtn = this.player.container.querySelector(".els-controls .els-tr");
       if (trBtn) {
@@ -237,8 +243,13 @@ export default class TranscriptRenderer {
 
     if (this.visible) {
       this.transcriptPanel.classList.add("active");
+      this.transcriptPanel.setAttribute("aria-hidden", "false");
+      this.closeBtn?.focus();
     } else {
       this.transcriptPanel.classList.remove("active");
+      this.transcriptPanel.setAttribute("aria-hidden", "true");
+      const trBtn = this.player?.container?.querySelector(".els-controls .els-tr");
+      if (trBtn) trBtn.focus();
     }
     this.player?.updatePanelsOpenState?.();
   }
