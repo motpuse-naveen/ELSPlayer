@@ -505,7 +505,7 @@
   max-width: 242px;
   inline-size: 242px;
   box-sizing: border-box;
-  overflow: hidden;
+  /*overflow: hidden;*/
 }
 
 .els-player.els-audio .els-settings-panel {
@@ -1025,7 +1025,7 @@ input.els-progress:focus-visible{
 .els-speed-display{
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
   background: transparent;
   border: none;
   color: #FFF;
