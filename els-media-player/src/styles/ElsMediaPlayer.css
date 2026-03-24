@@ -1178,6 +1178,28 @@ input.els-progress:focus-visible{
   .section-right button.els-btn-icon {width: 24px;}
 }
 
+/* Small tablet portrait: wrap controls, keep right group right-aligned */
+@media (max-width: 820px) {
+  .els-controls .els-row {
+    flex-wrap: wrap;
+    row-gap: 12px;
+    justify-content: flex-start;
+  }
+
+  .section-left {
+    flex: 0 0 auto;
+    width: auto;
+    justify-content: flex-start;
+  }
+
+  .section-right {
+    flex: 0 0 auto;
+    width: auto;
+    margin-left: auto;
+    justify-content: flex-end;
+  }
+}
+
 @media (max-width: 520px) {
   .els-controls .els-row {
     flex-wrap: wrap;
