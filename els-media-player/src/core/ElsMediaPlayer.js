@@ -483,6 +483,14 @@ export default class ElsMediaPlayer {
     this.media.pause();
   }
   togglePlay() {
+    // Guard against duplicate touch/click event sequences in some WebViews
+    // (can trigger immediate play->pause on a single tap).
+    const now = Date.now();
+    if (this._lastTogglePlayAt && now - this._lastTogglePlayAt < 220) {
+      return;
+    }
+    this._lastTogglePlayAt = now;
+
     if (this.media.paused) {
       // If AD speech is currently speaking, user-initiated play should
       // interrupt speech first to avoid overlapping audio streams.
