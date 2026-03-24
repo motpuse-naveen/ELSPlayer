@@ -87,6 +87,62 @@ export default class ElsMediaPlayer {
     window.addEventListener("orientationchange", this._onViewportChange);
   }
 
+  /**
+   * Use stacked transcript/DD outside fullscreen for Apple Books (narrow split column in EPUB).
+   * Detection order:
+   * 1) EPUB: navigator.epubReadingSystem.name (Apple implements this in Books; works when UA matches Safari).
+   * 2) Optional markup: data-els-host="books" for non-EPUB WebViews or tests.
+   * 3) UA: Books/iBooks tokens, then WebKit in-app heuristics (Version/ omitted, etc.).
+   */
+  isAppleBooks() {
+    const fromMarkup = (
+      this.container?.dataset?.elsHost ??
+      this.media?.dataset?.elsHost ??
+      ""
+    )
+      .toLowerCase()
+      .trim();
+    if (fromMarkup === "books" || fromMarkup === "apple-books") return true;
+
+    try {
+      const rs =
+        typeof navigator !== "undefined" ? navigator.epubReadingSystem : null;
+      const rsName =
+        rs && typeof rs.name === "string" ? rs.name.toLowerCase() : "";
+      if (
+        rsName &&
+        (/ibooks|apple\s*books|applebooks/i.test(rsName) ||
+          rsName === "com.apple.ibooks")
+      ) {
+        return true;
+      }
+    } catch {
+      /* ignore */
+    }
+
+    const ua = navigator.userAgent || "";
+    if (/Books/i.test(ua) || /iBooks/i.test(ua)) return true;
+
+    if (!/AppleWebKit/i.test(ua)) return false;
+    if (/CriOS|FxiOS|EdgiOS|OPT\/|OPR\//i.test(ua)) return false;
+
+    // iPhone / iPod / classic iPad UA, or iOS-style Mobile/… token, or iPadOS “desktop” Safari.
+    const touchMac =
+      typeof navigator !== "undefined" &&
+      /Macintosh/i.test(ua) &&
+      navigator.maxTouchPoints > 1;
+    const isAppleTouchUa =
+      /iPhone|iPod|iPad/i.test(ua) ||
+      /Mobile[\/\s]/i.test(ua) ||
+      touchMac;
+    if (!isAppleTouchUa) return false;
+
+    // Stock Mobile Safari almost always includes "Version/"; many in-app WKWebViews omit it.
+    if (!/Version\//i.test(ua)) return true;
+    // Older / alternate webviews: Version present but no Safari token.
+    return !/Safari/i.test(ua);
+  }
+
   updatePanelsOpenState() {
     //debugger;
     if (!this.container?.classList) return;
@@ -99,12 +155,25 @@ export default class ElsMediaPlayer {
 
     // Decide side vs stacked layout.
     // In fullscreen: use side layout whenever transcript/DD is open.
-    // Outside fullscreen: use side layout only when width threshold is met.
+    // Outside fullscreen: need enough horizontal room. Default .els-player is 740px
+    // until els-layout--side applies (then it can grow to max-width 1140px), so
+    // using only container width never reaches enableAt in Chrome — use parent /
+    // viewport for non-Books. In Apple Books, use container only so a wide
+    // ancestor does not force side layout in a narrow split column.
     const inFullscreen = this.isFullscreen();
-    const parent = this.container.parentElement || this.container;
-    const width = parent.getBoundingClientRect().width;
+    const inAppleBooks = this.isAppleBooks();
+    const containerWidth = this.container.getBoundingClientRect().width;
+    const parentEl = this.container.parentElement || this.container;
+    const parentWidth = parentEl.getBoundingClientRect().width;
+    const viewportW =
+      typeof window !== "undefined" ? window.innerWidth : parentWidth;
+    const availableWidth = Math.min(parentWidth, viewportW);
+    const widthForSide = inAppleBooks
+      ? containerWidth
+      : Math.max(containerWidth, availableWidth);
     const enableAt = 1000;
-    const shouldUseSide = open && (inFullscreen || width >= enableAt);
+    const shouldUseSide =
+      open && (inFullscreen || (!inAppleBooks && widthForSide >= enableAt));
     this.container.classList.toggle("els-layout--side", shouldUseSide);
 
     // Prevent side panels from stretching the player height.
