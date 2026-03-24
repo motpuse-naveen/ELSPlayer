@@ -92,6 +92,8 @@ export default class TranscriptRenderer {
       const trBtn = this.player.container.querySelector(".els-controls .els-tr");
       if (trBtn) {
         trBtn.setAttribute("aria-pressed", "false");
+        trBtn.setAttribute("aria-label", "Show transcript");
+        trBtn.setAttribute("data-tooltip", "Show transcript");
         trBtn.classList.remove("active");
         trBtn.focus();
       }
@@ -250,7 +252,11 @@ export default class TranscriptRenderer {
       this.transcriptPanel.classList.remove("active");
       this.transcriptPanel.setAttribute("aria-hidden", "true");
       const trBtn = this.player?.container?.querySelector(".els-controls .els-tr");
-      if (trBtn) trBtn.focus();
+      if (trBtn) {
+        trBtn.setAttribute("aria-label", "Show transcript");
+        trBtn.setAttribute("data-tooltip", "Show transcript");
+        trBtn.focus();
+      }
     }
     this.player?.updatePanelsOpenState?.();
   }
