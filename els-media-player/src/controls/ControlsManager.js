@@ -84,8 +84,8 @@ export default class ControlsManager {
     const isVideo = this.player.type === "video";
 
     const seekAriaLabel = isVideo
-      ? "Seek video position"
-      : "Seek audio position";
+      ? "Video seek control"
+      : "Audio seek control";
 
     controls.innerHTML = `
         <div class="els-row">
@@ -129,7 +129,7 @@ export default class ControlsManager {
             <button class="els-tr els-btn-icon" aria-label="Show transcript" data-tooltip="Show transcript"></button>
             <div class="els-settings-container els-ctrl-container">
               <button class="els-settings els-btn-icon" aria-label="Settings" data-tooltip="Settings"></button>
-              <div class="els-settings-panel" role="dialog" aria-modal="false" aria-label="Playback settings">
+              <div class="els-settings-panel" role="region" aria-label="Playback settings">
                 <div class="els-settings-main">
                   <div class="els-setting-item dd">
                     <span>Detail Description</span>
@@ -151,10 +151,10 @@ export default class ControlsManager {
                   </div>
                   <div class="els-setting-item ps els-speed-menu">
                     <span>Playback Speed</span>
-                    <button class="els-speed-display" aria-haspopup="true" aria-expanded="false" aria-label="Playback Speed" data-tooltip="Playback speed"><span class="els-speed-value">Normal</span><span class="els-speed-icon"></span></button>
+                    <button id="speed-trigger" class="els-speed-display" aria-haspopup="menu" aria-expanded="false" aria-controls="speed-menu" aria-label="Playback Speed" data-tooltip="Playback speed"><span class="els-speed-value">Normal</span><span class="els-speed-icon"></span></button>
                   </div>
                 </div>
-                <div class="els-speed-panel">
+                <div id="speed-menu" class="els-speed-panel" role="menu" aria-labelledby="speed-trigger">
                   <div class="els-speed-panel-header">
                     <button class="els-back-btn" aria-label="Back to settings" data-tooltip="Back to settings"></button>
                     <span>Playback Speed</span>
@@ -202,6 +202,19 @@ export default class ControlsManager {
       settingsBtn.setAttribute("aria-controls", panelId);
       settingsBtn.setAttribute("aria-expanded", "false");
       settingsPanel.setAttribute("aria-hidden", "true");
+    }
+
+    // Ensure speed menu trigger/panel ids are unique per player instance.
+    const speedTrigger = controls.querySelector("#speed-trigger");
+    const speedMenuPanel = controls.querySelector("#speed-menu");
+    if (speedTrigger && speedMenuPanel) {
+      const baseId = this.media.id || "els-media";
+      const speedTriggerId = `${baseId}-speed-trigger`;
+      const speedMenuId = `${baseId}-speed-menu`;
+      speedTrigger.id = speedTriggerId;
+      speedTrigger.setAttribute("aria-controls", speedMenuId);
+      speedMenuPanel.id = speedMenuId;
+      speedMenuPanel.setAttribute("aria-labelledby", speedTriggerId);
     }
 
     if (!this.media.querySelector('track[kind="captions"]')) {
@@ -372,6 +385,7 @@ export default class ControlsManager {
         ensureSvgXmlns(playBtn);
         playBtn.setAttribute("aria-label", "Pause");
         playBtn.setAttribute("data-tooltip", "Pause");
+        this.player.announce?.("Playing");
       });
 
       this.media.addEventListener("pause", () => {
@@ -380,6 +394,7 @@ export default class ControlsManager {
         ensureSvgXmlns(playBtn);
         playBtn.setAttribute("aria-label", "Play");
         playBtn.setAttribute("data-tooltip", "Play");
+        this.player.announce?.("Paused");
       });
       // seek
       const getSeekMaxTime = () => {
@@ -540,6 +555,7 @@ export default class ControlsManager {
       syncVolumeSliderFromMedia();
       muteBtn.addEventListener("click", () => {
         this.player.toggleMute();
+        this.player.announce?.(this.media.muted ? "Muted" : "Unmuted");
       });
     }
 
@@ -758,11 +774,24 @@ export default class ControlsManager {
         ".els-speed-options li.els-speed-option"
       );
       const speedLabel = this.controls.querySelector(".els-speed-value");
+      const updateSpeedDisplayAriaLabel = () => {
+        const rawValueText = speedLabel?.textContent?.trim() || "Normal";
+        const numeric = Number.parseFloat(rawValueText);
+        const valueText =
+          Number.isFinite(numeric) && !rawValueText.toLowerCase().endsWith("x")
+            ? `${rawValueText}x`
+            : rawValueText;
+        speedMenu.setAttribute(
+          "aria-label",
+          `Playback Speed, ${valueText} selected`
+        );
+      };
       // initialize label based on current playback rate
       speedLabel.textContent =
         this.media.playbackRate === 1
           ? "Normal"
           : this.media.playbackRate + "x";
+      updateSpeedDisplayAriaLabel();
 
       const speedBackBtn = this.controls.querySelector(".els-back-btn");
       const speedOptionsContainer =
@@ -783,6 +812,7 @@ export default class ControlsManager {
       speedBackBtn.addEventListener("click", () => {
         speedPanel.classList.remove("active");
         mainMenu.classList.remove("els-hidden");
+        speedMenu.focus();
       });
 
       const updateSpeedSelection = (newOption) => {
@@ -800,6 +830,7 @@ export default class ControlsManager {
         newOption.setAttribute("tabindex", "0");
 
         speedLabel.textContent = newOption.textContent;
+        updateSpeedDisplayAriaLabel();
       };
 
       speedOptions.forEach((option, index) => {
@@ -871,6 +902,7 @@ export default class ControlsManager {
           fsBtn.setAttribute("aria-label", "Exit fullscreen");
           fsBtn.setAttribute("data-tooltip", "Exit fullscreen");
           this.player.container.classList.add("els-fullscreen");
+          this.player.announce?.("Entered fullscreen");
         } else {
           //fsBtn.textContent = "⛶";
           fsBtn.innerHTML = normalizeSvgMarkup(Icons.fullscreen);
@@ -879,6 +911,7 @@ export default class ControlsManager {
           fsBtn.setAttribute("aria-label", "Enter fullscreen");
           fsBtn.setAttribute("data-tooltip", "Fullscreen");
           this.player.container.classList.remove("els-fullscreen");
+          this.player.announce?.("Exited fullscreen");
         }
         // Re-apply transcript/DD driven panel-layout logic after FS transitions.
         this.player.updatePanelsOpenState?.();

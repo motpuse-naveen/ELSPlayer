@@ -74,8 +74,8 @@ export default class AudioDescriptionRenderer {
 
       const descriptionPanel = document.createElement("div")
       descriptionPanel.className = "els-description-panel"
-      descriptionPanel.setAttribute("role", "dialog")
-      descriptionPanel.setAttribute("aria-modal", "false")
+      descriptionPanel.setAttribute("role", "region")
+      //descriptionPanel.setAttribute("aria-modal", "false")
       descriptionPanel.setAttribute("aria-hidden", "true")
     
       // Header
@@ -87,7 +87,8 @@ export default class AudioDescriptionRenderer {
       title.textContent = "Detail Description"
       const titleId = `${this.media.id || "els-media"}-detail-description-title`
       title.id = titleId
-      descriptionPanel.setAttribute("aria-labelledby", titleId)
+      //descriptionPanel.setAttribute("aria-labelledby", titleId)
+      descriptionPanel.setAttribute("aria-label", title.textContent)
     
       const closeBtn = document.createElement("button")
       closeBtn.className = "els-panel-close els-dd-close"

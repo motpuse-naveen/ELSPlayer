@@ -3,6 +3,8 @@ import { Icons } from "../ui/icons";
 import { normalizeTranscriptTrackMode } from "../config/transcriptTrackMode.js";
 
 export default class ElsMediaPlayer {
+  static _idCounter = 0;
+
   constructor(media) {
     if (!media) {
       throw new Error("ElsMediaPlayer requires a media element.");
@@ -10,6 +12,13 @@ export default class ElsMediaPlayer {
     this.streaming = null;
     this.media = media;
     this.type = media.tagName.toLowerCase();
+
+    // Ensure every media element has a stable id for ARIA/linking hooks.
+    // Needed for settings/transcript/dialog ids when source markup omits id.
+    if (!this.media.id) {
+      ElsMediaPlayer._idCounter += 1;
+      this.media.id = `els-media-${ElsMediaPlayer._idCounter}`;
+    }
     // Apply recommended attributes for remote streaming
     if (this.type === "video") {
       if (!this.media.preload) {

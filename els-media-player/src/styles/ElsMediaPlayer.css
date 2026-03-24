@@ -372,10 +372,11 @@
 
 .els-transcript-item {
   padding: 4px 3px;
-  cursor: pointer;
   line-height: 1.5;
 }
-
+.els-transcript-item.seekable{
+  cursor: pointer;
+}
 .els-transcript-item.seekable:hover {
   text-decoration: underline;
 }
@@ -579,6 +580,7 @@
 .els-speed-options li:hover,
 .els-speed-option:hover {
   background: rgba(255,255,255,0.1);
+  /*color: #FFFF00;*/
 }
 
 .els-speed-options .active,

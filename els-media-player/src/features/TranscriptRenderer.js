@@ -40,8 +40,8 @@ export default class TranscriptRenderer {
     
     const transcriptPanel = document.createElement("div");
     transcriptPanel.className = "els-transcript-panel";
-    transcriptPanel.setAttribute("role", "dialog");
-    transcriptPanel.setAttribute("aria-modal", "false");
+    transcriptPanel.setAttribute("role", "region");
+    //transcriptPanel.setAttribute("aria-modal", "false");
     transcriptPanel.setAttribute("aria-hidden", "true");
   
     // Header
@@ -53,7 +53,8 @@ export default class TranscriptRenderer {
     title.textContent = "Transcript";
     const titleId = `${this.media.id || "els-media"}-transcript-title`;
     title.id = titleId;
-    transcriptPanel.setAttribute("aria-labelledby", titleId);
+    //transcriptPanel.setAttribute("aria-labelledby", titleId);
+    transcriptPanel.setAttribute("aria-label", title.textContent);
   
     const closeBtn = document.createElement("button");
     closeBtn.className = "els-panel-close els-tr-close";
@@ -210,8 +211,8 @@ export default class TranscriptRenderer {
 
       if (entry.seekable) {
         item.classList.add("seekable");
-        item.setAttribute("role", "button");
-        item.setAttribute("tabindex", "0");
+        //item.setAttribute("role", "button");
+        //item.setAttribute("tabindex", "0");
 
         const seekToTime = () => {  
           if (typeof entry.time === "number") {
