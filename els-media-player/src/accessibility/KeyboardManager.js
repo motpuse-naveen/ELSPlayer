@@ -31,6 +31,7 @@ export default class KeyboardManager {
 
   handleKeyDown(event) {
     const { key, target } = event;
+    if (event.defaultPrevented) return;
 
     // Do not override typing in inputs or editable elements
     const tag = target.tagName.toLowerCase();
@@ -43,24 +44,6 @@ export default class KeyboardManager {
       case "Spacebar": // older browsers
       case "Enter":
         this.handlePlayPauseToggle(event);
-        break;
-      case "ArrowLeft":
-        event.preventDefault();
-        this.player.skip(-5);
-        this.player.announce?.("Rewind 5 seconds");
-        break;
-      case "ArrowRight":
-        event.preventDefault();
-        this.player.skip(5);
-        this.player.announce?.("Forward 5 seconds");
-        break;
-      case "ArrowUp":
-        event.preventDefault();
-        this.adjustVolume(0.1);
-        break;
-      case "ArrowDown":
-        event.preventDefault();
-        this.adjustVolume(-0.1);
         break;
       case "m":
       case "M":
