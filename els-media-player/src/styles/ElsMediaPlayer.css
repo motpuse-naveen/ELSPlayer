@@ -585,7 +585,7 @@
 .els-speed-option.active {
   color: #2a8f00;
   font-weight: 600;
-  background: #333;
+  background: #000;
 }
 
 .els-speed-options .active::before,
