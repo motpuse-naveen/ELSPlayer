@@ -503,12 +503,22 @@ export default class ElsMediaPlayer {
   }
 
   skip(seconds) {
-    let newTime = this.media.currentTime + seconds;
+    const current = Number(this.media.currentTime) || 0;
+    let newTime = current + seconds;
     if (newTime < 0) {
       newTime = 0;
     }
-    if (newTime > this.media.duration) {
-      newTime = this.media.duration;
+    const duration = this.media.duration;
+    let maxTime = duration && isFinite(duration) && duration > 0 ? duration : 0;
+    const ranges = this.media.seekable;
+    if ((!maxTime || !isFinite(maxTime)) && ranges && ranges.length > 0) {
+      const end = ranges.end(ranges.length - 1);
+      if (end && isFinite(end) && end > 0) {
+        maxTime = end;
+      }
+    }
+    if (maxTime && newTime > maxTime) {
+      newTime = maxTime;
     }
     this.media.currentTime = newTime;
   }

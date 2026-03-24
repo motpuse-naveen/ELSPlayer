@@ -32,10 +32,14 @@ export default class ControlsManager {
     const m = Math.floor((total % 3600) / 60);
     const s = total % 60;
     if (h > 0) {
-      return `${h} hour${h !== 1 ? "s" : ""} ${m} minute${m !== 1 ? "s" : ""} ${s} second${s !== 1 ? "s" : ""}`;
+      return `${h} hour${h !== 1 ? "s" : ""} ${m} minute${
+        m !== 1 ? "s" : ""
+      } ${s} second${s !== 1 ? "s" : ""}`;
     }
     if (m > 0) {
-      return `${m} minute${m !== 1 ? "s" : ""} ${s} second${s !== 1 ? "s" : ""}`;
+      return `${m} minute${m !== 1 ? "s" : ""} ${s} second${
+        s !== 1 ? "s" : ""
+      }`;
     }
     return `${s} second${s !== 1 ? "s" : ""}`;
   }
@@ -51,7 +55,9 @@ export default class ControlsManager {
   applyFallbackPoster() {
     if (this.player.type !== "video") return;
 
-    const posterMode = (this.media.getAttribute("data-poster") || "").toLowerCase();
+    const posterMode = (
+      this.media.getAttribute("data-poster") || ""
+    ).toLowerCase();
     const shouldUseFallback =
       posterMode === "fallback" || posterMode === "default";
 
@@ -77,7 +83,9 @@ export default class ControlsManager {
 
     const isVideo = this.player.type === "video";
 
-    const seekAriaLabel = isVideo ? "Seek video position" : "Seek audio position";
+    const seekAriaLabel = isVideo
+      ? "Seek video position"
+      : "Seek audio position";
 
     controls.innerHTML = `
         <div class="els-row">
@@ -137,7 +145,9 @@ export default class ControlsManager {
                   }
                   <div class="els-setting-item vl">
                     <span>${isVideo ? "Video Loop" : "Audio Loop"}</span>
-                    <button class="els-loop els-btn-toggle" aria-pressed="false" aria-label="${isVideo ? "Toggle video loop" : "Toggle audio loop"}"></button>
+                    <button class="els-loop els-btn-toggle" aria-pressed="false" aria-label="${
+                      isVideo ? "Toggle video loop" : "Toggle audio loop"
+                    }"></button>
                   </div>
                   <div class="els-setting-item ps els-speed-menu">
                     <span>Playback Speed</span>
@@ -279,7 +289,9 @@ export default class ControlsManager {
     if (ccBtn && this.player.captions) {
       const syncCcButton = () => {
         const on = this.player.captions.isEnabled();
-        const label = on ? "Turn off closed captions" : "Turn on closed captions";
+        const label = on
+          ? "Turn off closed captions"
+          : "Turn on closed captions";
         ccBtn.setAttribute("aria-pressed", String(on));
         ccBtn.setAttribute("aria-label", label);
         ccBtn.setAttribute("data-tooltip", label);
@@ -370,9 +382,90 @@ export default class ControlsManager {
         playBtn.setAttribute("data-tooltip", "Play");
       });
       // seek
-      progress.addEventListener("input", () => {
-        const time = (progress.value / 100) * this.media.duration;
+      const getSeekMaxTime = () => {
+        const duration = this.media.duration;
+        if (duration && isFinite(duration) && duration > 0) return duration;
+      
+        const ranges = this.media.seekable;
+        if (ranges && ranges.length > 0) {
+          const end = ranges.end(ranges.length - 1);
+          if (end && isFinite(end) && end > 0) return end;
+        }
+      
+        return 0;
+      };
+
+      const safeSeek = (time) => {
+        if (!isFinite(time)) return;
         this.player.seek(time);
+      };
+
+      const seekFromPercent = (percent) => {
+        const maxTime = getSeekMaxTime();
+
+        if (!maxTime || isNaN(maxTime) || maxTime <= 0) return;
+
+        const num = Number(percent);
+        if (isNaN(num)) return;
+
+        const clamped = Math.max(0, Math.min(100, num));
+        const time = (clamped / 100) * maxTime;
+
+        if (!isNaN(time) && isFinite(time)) {
+          safeSeek(time);
+        }
+      };
+
+      progress.addEventListener("input", () => {
+        seekFromPercent(progress.value);
+      });
+
+      progress.addEventListener("change", () => {
+        seekFromPercent(progress.value);
+      });
+
+      progress.addEventListener("keydown", (event) => {
+        const key = event.key;
+
+        if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(key)) return;
+
+        const maxTime = getSeekMaxTime();
+        if (!maxTime || isNaN(maxTime)) return;
+
+        const current = Number(this.media.currentTime) || 0;
+        let next = current;
+
+        if (key === "ArrowLeft") next -= 5;
+        if (key === "ArrowRight") next += 5;
+        if (key === "Home") next = 0;
+        if (key === "End") next = maxTime;
+
+        next = Math.max(0, Math.min(maxTime, next));
+
+        event.preventDefault();
+        safeSeek(next);
+
+        progress.value = String((next / maxTime) * 100);
+      });
+
+      // Explicit click/tap seek for WebViews with flaky range behavior.
+      const seekAtClientX = (clientX) => {
+        const rect = progressBar.getBoundingClientRect();
+        if (!rect.width) return;
+        const ratio = (clientX - rect.left) / rect.width;
+        const clamped = Math.max(0, Math.min(1, ratio));
+        const percent = clamped * 100;
+        progress.value = String(percent);
+        seekFromPercent(percent);
+      };
+
+      progressBar.addEventListener("mousedown", (event) => {
+        seekAtClientX(event.clientX);
+      });
+      progressBar.addEventListener("touchstart", (event) => {
+        const touch = event.touches?.[0];
+        if (!touch) return;
+        seekAtClientX(touch.clientX);
       });
 
       if (this.player.type === "video") {
@@ -474,8 +567,11 @@ export default class ControlsManager {
       progress.setAttribute("aria-valuenow", String(Math.round(percent)));
       progress.setAttribute(
         "aria-valuetext",
-        `${this.formatTimeForAria(this.media.currentTime)} of ${this.formatTimeForAria(this.media.duration)}`
+        `${this.formatTimeForAria(
+          this.media.currentTime
+        )} of ${this.formatTimeForAria(this.media.duration)}`
       );
+      progress.setAttribute("aria-orientation", "horizontal");
       if (playedBar) {
         playedBar.style.width = percent + "%";
       }
@@ -488,8 +584,7 @@ export default class ControlsManager {
     });
 
     const updateBuffered = () => {
-      if (!this.media.duration) return;
-
+      if (!this.media.duration || isNaN(this.media.duration)) return;
       if (this.media.buffered.length > 0) {
         const bufferedEnd = this.media.buffered.end(
           this.media.buffered.length - 1
@@ -511,10 +606,12 @@ export default class ControlsManager {
       const total = this.formatTime(this.media.duration);
       if (timeCurrentEl) timeCurrentEl.textContent = "0:00";
       if (timeTotalEl) timeTotalEl.textContent = total;
-        progress.setAttribute(
-          "aria-valuetext",
-          `${this.formatTimeForAria(0)} of ${this.formatTimeForAria(this.media.duration)}`
-        );
+      progress.setAttribute(
+        "aria-valuetext",
+        `${this.formatTimeForAria(0)} of ${this.formatTimeForAria(
+          this.media.duration
+        )}`
+      );
       updateBuffered();
     });
 
@@ -533,7 +630,10 @@ export default class ControlsManager {
         const volumeEl = e.target;
         volumeEl.style.setProperty("--volume-percent", percent);
         volumeEl.setAttribute("aria-valuenow", value);
-        volumeEl.setAttribute("aria-valuetext", `${Math.round(value * 100)} percent`);
+        volumeEl.setAttribute(
+          "aria-valuetext",
+          `${Math.round(value * 100)} percent`
+        );
       });
     }
 
@@ -549,7 +649,9 @@ export default class ControlsManager {
         const pct = Number(progress.value) / 100;
         const sec = dur && isFinite(dur) ? pct * dur : 0;
         seekTooltip.textContent = this.formatTime(sec);
-        seekTooltip.style.left = `${pct * 100}%`;
+        const percent = pct * 100;
+        seekTooltip.style.left = `${percent}%`;
+        seekTooltip.style.transform = "translateX(-50%)";
         seekTooltip.classList.add("els-seek-tooltip-visible");
       };
 
@@ -587,7 +689,10 @@ export default class ControlsManager {
 
         document.addEventListener("mouseup", () => {
           seekScrubbing = false;
-          if (document.activeElement !== progress && !progress.matches(":hover")) {
+          if (
+            document.activeElement !== progress &&
+            !progress.matches(":hover")
+          ) {
             hideSeekTooltip();
           }
         });
@@ -628,7 +733,8 @@ export default class ControlsManager {
       const focusFirstSettingsControl = () => {
         const candidates = [ddToggle, loopToggle, speedMenu].filter(Boolean);
         const firstVisible = candidates.find(
-          (el) => !el.classList.contains("els-hidden") && !el.closest(".els-hidden")
+          (el) =>
+            !el.classList.contains("els-hidden") && !el.closest(".els-hidden")
         );
         firstVisible?.focus();
       };
@@ -719,8 +825,7 @@ export default class ControlsManager {
           } else if (key === "ArrowUp") {
             event.preventDefault();
             const prev =
-              speedOptions[index - 1] ||
-              speedOptions[speedOptions.length - 1];
+              speedOptions[index - 1] || speedOptions[speedOptions.length - 1];
             prev.focus();
           } else if (key === "Enter" || key === " ") {
             event.preventDefault();
