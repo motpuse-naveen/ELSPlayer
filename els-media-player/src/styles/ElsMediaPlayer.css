@@ -987,11 +987,14 @@ input.els-volume::-moz-range-track {
   transform: scaleX(-1);
 }
 
-.els-controls button:hover .els-icon{
-  fill:#2a8f00;
-}
 .els-controls button.active .els-icon{
   fill:#2a8f00;
+}
+
+/* Keep CC/AD icon color strictly tied to active state on touch devices. */
+.els-controls .els-cc:not(.active) .els-icon,
+.els-controls .els-ad:not(.active) .els-icon {
+  fill: #fff;
 }
 
 .els-controls button:focus-visible{
@@ -1035,8 +1038,14 @@ input.els-progress:focus-visible{
   stroke-width: 2px;
 }
 
-.els-controls button:hover .cls-reset {
-  stroke:#2a8f00;
+@media (hover: hover) and (pointer: fine) {
+  .els-controls button:hover .els-icon{
+    fill:#2a8f00;
+  }
+
+  .els-controls button:hover .cls-reset {
+    stroke:#2a8f00;
+  }
 }
 
 .els-speed-display{
