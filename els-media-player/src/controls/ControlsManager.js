@@ -762,6 +762,7 @@ export default class ControlsManager {
       const mainMenu = this.controls.querySelector(".els-settings-main");
       const speedPanel = this.controls.querySelector(".els-speed-panel");
       const ddToggle = this.controls.querySelector(".els-dd");
+      const hideVideoToggle = this.controls.querySelector(".els-hide-video");
       const loopToggle = this.controls.querySelector(".els-loop");
       const speedMenu = this.controls.querySelector(".els-speed-display");
 
@@ -771,7 +772,12 @@ export default class ControlsManager {
       };
 
       const focusFirstSettingsControl = () => {
-        const candidates = [ddToggle, loopToggle, speedMenu].filter(Boolean);
+        const candidates = [
+          ddToggle,
+          hideVideoToggle,
+          loopToggle,
+          speedMenu,
+        ].filter(Boolean);
         const firstVisible = candidates.find(
           (el) =>
             !el.disabled &&
