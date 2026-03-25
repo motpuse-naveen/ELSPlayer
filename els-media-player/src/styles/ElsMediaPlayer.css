@@ -797,6 +797,23 @@ input.els-volume::-moz-range-track {
   padding: 0px;
 }
 
+.els-controls .els-btn-icon:disabled,
+.els-controls .els-btn-toggle:disabled {
+  /*opacity: 0.6;*/
+  cursor: not-allowed;
+}
+
+.els-btn-toggle:disabled{
+  outline: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.els-btn-icon:disabled svg.els-icon{
+  opacity: 0.5;
+}
+.els-setting-item.els-setting-unavailable {
+  opacity: 0.55;
+}
+
 .els-btn-icon.els-mute{
   width: 26px;
 }

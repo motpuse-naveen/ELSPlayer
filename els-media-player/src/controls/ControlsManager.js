@@ -20,6 +20,16 @@ function ensureSvgXmlns(root) {
   });
 }
 
+/** Keep control visible but non-interactive when the feature is missing. */
+function disableToolbarButton(btn, unavailableLabel) {
+  if (!btn) return;
+  btn.disabled = true;
+  btn.removeAttribute("aria-pressed");
+  btn.classList.remove("active");
+  btn.setAttribute("aria-label", unavailableLabel);
+  btn.setAttribute("data-tooltip", unavailableLabel);
+}
+
 export default class ControlsManager {
   constructor(player) {
     this.player = player;
@@ -217,23 +227,37 @@ export default class ControlsManager {
       speedMenuPanel.setAttribute("aria-labelledby", speedTriggerId);
     }
 
+    const ccBtn = controls.querySelector(".els-cc");
+    const adBtn = controls.querySelector(".els-ad");
+    const trBtn = controls.querySelector(".els-tr");
+
     if (!this.media.querySelector('track[kind="captions"]')) {
-      const ccBtn = controls.querySelector(".els-cc");
-      if (ccBtn) ccBtn.classList.add("els-hidden");
+      disableToolbarButton(ccBtn, "Closed captions not available");
     }
-    // hide AD if descriptions not available
+
     const descTrack = this.media.querySelector('track[kind="descriptions"]');
     if (!descTrack) {
-      const adBtn = controls.querySelector(".els-ad");
-      if (adBtn) adBtn.classList.add("els-hidden");
+      if (this.player.type === "audio") {
+        // Audio players: AD / Detail Description are not applicable, hide them.
+        if (adBtn) adBtn.classList.add("els-hidden");
 
-      const ddItem = controls.querySelector(".els-setting-item.dd");
-      if (ddItem) ddItem.classList.add("els-hidden");
+        const ddItem = controls.querySelector(".els-setting-item.dd");
+        const ddToggle = controls.querySelector(".els-dd");
+        if (ddItem) ddItem.classList.add("els-hidden");
+        if (ddToggle) ddToggle.classList.add("els-hidden");
+      } else {
+        // Video players: keep controls visible, but disable them when unavailable.
+        disableToolbarButton(adBtn, "Audio description not available");
+
+        const ddItem = controls.querySelector(".els-setting-item.dd");
+        const ddToggle = controls.querySelector(".els-dd");
+        if (ddItem) ddItem.classList.add("els-setting-unavailable");
+        disableToolbarButton(ddToggle, "Detail description not available");
+      }
     }
 
     if (!this.player.transcript) {
-      const trBtn = controls.querySelector(".els-tr");
-      if (trBtn) trBtn.classList.add("els-hidden");
+      disableToolbarButton(trBtn, "Transcript not available");
     }
   }
 
@@ -750,7 +774,9 @@ export default class ControlsManager {
         const candidates = [ddToggle, loopToggle, speedMenu].filter(Boolean);
         const firstVisible = candidates.find(
           (el) =>
-            !el.classList.contains("els-hidden") && !el.closest(".els-hidden")
+            !el.disabled &&
+            !el.classList.contains("els-hidden") &&
+            !el.closest(".els-hidden")
         );
         firstVisible?.focus();
       };
