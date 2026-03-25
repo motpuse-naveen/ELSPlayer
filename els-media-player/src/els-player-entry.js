@@ -12,7 +12,7 @@ export {
 export { ElsVideoPlayer, ElsAudioPlayer };
 
 export function initElsPlayers(root = document) {
-  const mediaElements = root.querySelectorAll("video, audio");
+  const mediaElements = root.querySelectorAll(".els-player video, .els-player audio");
 
   mediaElements.forEach((media) => {
     let player = null;

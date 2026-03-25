@@ -10,3 +10,4 @@ pointerdown/pointermove/pointerup unified handlers
 touch-action: none (only where needed) to avoid scroll interference
 
 --I can add a runtime fallback: detect non-seekable state in Bookshelf and show a small message / disable progress seeking gracefully (while keeping play/pause etc.).
+    disable buttons if non-seekable state is detected.

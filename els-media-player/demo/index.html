@@ -35,7 +35,7 @@
     <div>
         <h2>Video 2 - local Video files. (local .mp4) and transcript using text (.txt)</h2>
         <div class="els-player bordered">
-            <video id="video2" controls="controls" preload="metadata" data-transcript="media/ENVM28_VLA0K_FL_T10L04_A0911426.txt">
+            <video id="video2" controls="controls" preload="metadata" crossorigin="anonymous" data-transcript="media/ENVM28_VLA0K_FL_T10L04_A0911426.txt">
               <source src="media/ENVM28_VLA0K_FL_T10L04_A0911426.mp4" type="video/mp4">
               <track kind="captions" src="media/ENVM28_VLA0K_FL_T10L04_A0911426.vtt" srclang="en" label="English" default="default">
               <track kind="descriptions" src="media/ENVM28_VLA0K_FL_T10L04_A0911426_ad.vtt" srclang="en" label="Audio Description">
@@ -45,7 +45,7 @@
     <div>
         <h2>Video 3 - Streaming Video. (.m3u8)</h2>
         <div class="els-player">
-            <video id="video_sample_trans1" controls="controls" preload="metadata">
+            <video id="video_sample_trans1" controls="controls" crossorigin="anonymous" preload="metadata">
               <source src="https://static.us.elsevierhealth.com/knechtle_9_9780443113291/9780443113291_0005.m3u8"
                 type="application/x-mpegURL">
               <track kind="captions" label="Closed Caption" srclang="en"
@@ -58,13 +58,14 @@
     <div>
         <h2>Video 3 - Remote Video.(remote .mp4)</h2>
         <div class="els-player">
-            <video id="video_sample_trans2" controls="controls" poster="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/BigBuckBunny.jpg">
+            <video id="video_sample_trans2" controls="controls" crossorigin="anonymous" poster="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/BigBuckBunny.jpg">
               <source src="https://thepaciellogroup.github.io/AT-browser-tests/video/ElephantsDream.mp4" type="video/mp4">
               <track kind="captions" label="Closed Caption" srclang="en"
                 src="https://thepaciellogroup.github.io/AT-browser-tests/video/subtitles-en.vtt" />
             </video>
         </div>
     </div>
+    
     <div>
         <h2>Audio 1 - local .mp4 and vtt</h2>
         <div class="els-player">

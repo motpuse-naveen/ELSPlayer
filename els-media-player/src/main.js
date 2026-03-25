@@ -3,7 +3,7 @@ import ElsAudioPlayer from "./players/ElsAudioPlayer.js"
 
 document.addEventListener("DOMContentLoaded", () => {
 
-  const mediaElements = document.querySelectorAll("video, audio")
+  const mediaElements = document.querySelectorAll(".els-player video, .els-player audio")
 
   mediaElements.forEach((media) => {
 
@@ -11,9 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (media.tagName.toLowerCase() === "video") {
       player = new ElsVideoPlayer(media)
-    }
-
-    if (media.tagName.toLowerCase() === "audio") {
+    } else if (media.tagName.toLowerCase() === "audio") {
       player = new ElsAudioPlayer(media)
     }
 
