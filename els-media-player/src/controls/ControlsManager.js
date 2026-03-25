@@ -761,10 +761,21 @@ export default class ControlsManager {
     if (settingsBtn) {
       const mainMenu = this.controls.querySelector(".els-settings-main");
       const speedPanel = this.controls.querySelector(".els-speed-panel");
+      const settingsContainer = this.controls.querySelector(".els-settings-container");
       const ddToggle = this.controls.querySelector(".els-dd");
       const hideVideoToggle = this.controls.querySelector(".els-hide-video");
       const loopToggle = this.controls.querySelector(".els-loop");
       const speedMenu = this.controls.querySelector(".els-speed-display");
+
+      const closeSettingsPanel = ({ restoreFocus = false } = {}) => {
+        if (!settingsPanel?.classList.contains("active")) return;
+        settingsPanel.classList.remove("active");
+        settingsBtn.classList.remove("active");
+        settingsBtn.setAttribute("aria-expanded", "false");
+        settingsPanel.setAttribute("aria-hidden", "true");
+        resetSettingsToMainMenu();
+        if (restoreFocus) settingsBtn.focus();
+      };
 
       const resetSettingsToMainMenu = () => {
         if (speedPanel) speedPanel.classList.remove("active");
@@ -907,12 +918,22 @@ export default class ControlsManager {
 
       document.addEventListener("click", (e) => {
         if (!this.controls.contains(e.target)) {
-          settingsPanel.classList.remove("active");
-          settingsBtn.classList.remove("active");
-          settingsBtn.setAttribute("aria-expanded", "false");
-          settingsPanel.setAttribute("aria-hidden", "true");
-          resetSettingsToMainMenu();
+          closeSettingsPanel();
         }
+      });
+
+      // Close when interacting with any control outside settings.
+      this.controls.addEventListener("click", (e) => {
+        if (!settingsPanel.classList.contains("active")) return;
+        if (settingsContainer?.contains(e.target)) return;
+        closeSettingsPanel();
+      });
+
+      // Close when keyboard focus moves to another control outside settings.
+      this.controls.addEventListener("focusin", (e) => {
+        if (!settingsPanel.classList.contains("active")) return;
+        if (settingsContainer?.contains(e.target)) return;
+        closeSettingsPanel();
       });
 
       settingsPanel.addEventListener("click", (e) => {

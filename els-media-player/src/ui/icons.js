@@ -209,11 +209,21 @@ export const Icons = {
   checkmark: `<svg class="els-icon els-check" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
       <path d="M2 8.5L6.5 13L14 3.5" stroke="currentColor" stroke-width="2" fill="none"/>
     </svg>`,
-  videoFallback: `<svg viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg">
-      <rect width="160" height="90" fill="#000000"/>
-      <circle cx="80" cy="45" r="8" fill="#4d4d4d"/>
-      <polygon points="78,41 78,49 84,45" fill="#fff"/>
-    </svg>`,
+  videoFallback: `<svg viewBox="0 0 400 225" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="100%" height="100%" fill="#222"/>
+  <rect width="100%" height="100%" filter="url(#noise)" opacity="0.05"/>
+
+  <text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" fill="#ffffff" font-size="24"
+    font-family="Arial, sans-serif" opacity="0.7">
+    VIDEO
+  </text>
+</svg>`,
   audioFallback: `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
       <path d="M9 3v12a3 3 0 1 0 2 2.83V8l8-2v9a3 3 0 1 0 2 2.83V3l-12 3z" fill="rgba(0,0,0,0.8)"/>
     </svg>`,
