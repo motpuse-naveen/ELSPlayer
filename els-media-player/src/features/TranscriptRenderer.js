@@ -11,6 +11,7 @@ export default class TranscriptRenderer {
     this.media = player.media;
     this.visible = false;
     this.activeIndex = -1;
+    this._trackRefreshBound = false;
   }
 
   init() {
@@ -193,6 +194,13 @@ export default class TranscriptRenderer {
     entries.sort((a, b) => a.time - b.time);
     this.renderTranscript(entries);
 
+    // In some WebViews/readers (including hosted EPUB platforms), VTT cues
+    // become available asynchronously after init/metadata. Rebuild transcript
+    // when tracks finish loading so panel is not left empty.
+    if (!entries.length) {
+      this.bindTrackRefreshEvents();
+    }
+
     if (!this.player.media.readyState) {
       this.player.media.addEventListener("loadedmetadata", () => {
         this.generateTranscriptFromTracks();
@@ -200,6 +208,25 @@ export default class TranscriptRenderer {
 
       return;
     }
+  }
+
+  bindTrackRefreshEvents() {
+    if (this._trackRefreshBound) return;
+    this._trackRefreshBound = true;
+
+    const captionTrackEl = this.player.captions?.trackElement;
+    const descriptionTrackEl = this.player.audioDescription?.trackElement;
+    const captionTrack = this.player.captions?.track;
+    const descriptionTrack = this.player.audioDescription?.track;
+
+    const refresh = () => {
+      this.generateTranscriptFromTracks();
+    };
+
+    captionTrackEl?.addEventListener("load", refresh);
+    descriptionTrackEl?.addEventListener("load", refresh);
+    captionTrack?.addEventListener?.("cuechange", refresh);
+    descriptionTrack?.addEventListener?.("cuechange", refresh);
   }
 
   renderTranscript(entries) {
@@ -241,7 +268,27 @@ export default class TranscriptRenderer {
     this.hasTimestamps = entries.some((e) => e.time !== null);
   }
 
+  refreshTranscriptOnDemand() {
+    // If transcript is already populated, do not recompute.
+    if (this.items?.length) return;
+
+    const embedded = this.getEmbeddedTranscript();
+    if (embedded) {
+      this.renderProvidedTranscript(embedded);
+      return;
+    }
+
+    const transcriptFile = this.media.dataset.transcript;
+    if (transcriptFile) {
+      this.loadTranscriptFile(transcriptFile);
+      return;
+    }
+
+    this.generateTranscriptFromTracks();
+  }
+
   toggle() {
+    this.refreshTranscriptOnDemand();
     this.visible = !this.visible;
 
     if (this.visible) {

@@ -245,7 +245,7 @@
 
 .els-caption-text {
   display: inline-block;
-  background: rgba(0,0,0,0.8);
+  background: rgba(0, 0, 0, .64);
   color: white;
   padding: 4px 10px;
   border-radius: 4px;
