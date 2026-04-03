@@ -65,9 +65,23 @@ export default class AudioDescriptionRenderer {
       this.descriptionPanel.classList.add("active")
       this.descriptionPanel.setAttribute("aria-hidden", "false")
     }
+    // cuechange only fires when the active cue changes; if DD opens mid-cue
+    // (e.g. while AD is speaking), show the current cue text immediately.
+    this.syncDescriptionBodyFromActiveCue()
     this.syncDdButtonState(true)
     this.player?.updatePanelsOpenState?.()
     this.closeBtn?.focus()
+  }
+
+  /** Populate the detail-description panel from the current descriptions track cue (if any). */
+  syncDescriptionBodyFromActiveCue() {
+    if (!this.textEnabled || !this.descriptionBody || !this.track) return
+    const cues = this.track.activeCues
+    if (!cues || cues.length === 0) {
+      this.descriptionBody.textContent = ""
+      return
+    }
+    this.descriptionBody.textContent = cues[0].text
   }
 
   createDescriptionContainer() {
