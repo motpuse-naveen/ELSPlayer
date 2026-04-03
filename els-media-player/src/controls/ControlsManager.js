@@ -153,6 +153,16 @@ export default class ControlsManager {
                         </div>`
                       : ""
                   }
+                  ${
+                    isVideo &&
+                    this.player.captions &&
+                    this.media.hasAttribute("data-dockcaptions")
+                      ? `<div class="els-setting-item cd">
+                          <span>Captions below video</span>
+                          <button type="button" class="els-caption-dock els-btn-toggle" aria-pressed="false" aria-label="Show captions below video"></button>
+                        </div>`
+                      : ""
+                  }
                   <div class="els-setting-item vl">
                     <span>${isVideo ? "Video Loop" : "Audio Loop"}</span>
                     <button class="els-loop els-btn-toggle" aria-pressed="false" aria-label="${
@@ -281,6 +291,7 @@ export default class ControlsManager {
     setIcon(".els-settings", "settings");
     setIcon(".els-dd", "dd");
     setIcon(".els-hide-video", "hideVideo");
+    setIcon(".els-caption-dock", "dd");
     setIcon(".els-loop", "loop");
     setIcon(".els-fullscreen", "fullscreen");
     setIcon(".els-speed-icon", "right_arrow");
@@ -374,6 +385,29 @@ export default class ControlsManager {
           ddBtn.classList.remove("active");
         }
         ddBtn.setAttribute("aria-pressed", isDdEnabled);
+      });
+    }
+
+    const captionDockBtn = this.controls.querySelector(".els-caption-dock");
+    if (
+      captionDockBtn &&
+      this.player.captions &&
+      this.player.type === "video" &&
+      this.media.hasAttribute("data-dockcaptions")
+    ) {
+      const syncCaptionDockToggle = () => {
+        const docked = this.player.captions.isDocked();
+        captionDockBtn.setAttribute("aria-pressed", String(docked));
+        captionDockBtn.classList.toggle("active", docked);
+        captionDockBtn.setAttribute(
+          "aria-label",
+          docked ? "Show captions over video" : "Show captions below video"
+        );
+      };
+      syncCaptionDockToggle();
+      captionDockBtn.addEventListener("click", () => {
+        this.player.captions.setDocked(!this.player.captions.isDocked());
+        syncCaptionDockToggle();
       });
     }
 
@@ -508,13 +542,16 @@ export default class ControlsManager {
       });
 
       if (this.player.type === "video") {
-        this.player.wrapper.addEventListener("click", () => {
+        this.player.wrapper.addEventListener("click", (e) => {
+          // Caption drag fires a synthetic click that bubbles; don't toggle play.
+          if (e.target.closest(".els-captions-panel")) return;
           this.player.togglePlay();
         });
 
         this.player.wrapper.addEventListener("dblclick", (e) => {
           // ignore clicks on controls
           if (e.target.closest(".els-controls")) return;
+          if (e.target.closest(".els-captions-panel")) return;
           this.player.toggleFullscreen();
         });
       }
@@ -764,6 +801,7 @@ export default class ControlsManager {
       const settingsContainer = this.controls.querySelector(".els-settings-container");
       const ddToggle = this.controls.querySelector(".els-dd");
       const hideVideoToggle = this.controls.querySelector(".els-hide-video");
+      const captionDockToggle = this.controls.querySelector(".els-caption-dock");
       const loopToggle = this.controls.querySelector(".els-loop");
       const speedMenu = this.controls.querySelector(".els-speed-display");
 
@@ -786,6 +824,7 @@ export default class ControlsManager {
         const candidates = [
           ddToggle,
           hideVideoToggle,
+          captionDockToggle,
           loopToggle,
           speedMenu,
         ].filter(Boolean);

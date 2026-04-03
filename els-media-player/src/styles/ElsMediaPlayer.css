@@ -269,6 +269,46 @@
   right: 0;
 }
 
+/* Video: allow drag reposition when CC is on (panel is the hit target). */
+.els-player.els-video .els-captions-panel.active {
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.els-player.els-video .els-captions-panel.els-captions-dragging {
+  cursor: grabbing;
+}
+
+/* Captions below video (in flow under the frame) */
+.els-player.els-video.els-captions-docked .els-media-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.els-player.els-video.els-captions-docked .els-media-wrapper > video {
+  flex-shrink: 0;
+  width: 100%;
+}
+
+.els-player.els-video.els-captions-docked .els-captions-panel {
+  position: relative;
+  bottom: auto;
+  left: auto;
+  right: auto;
+  width: 100%;
+}
+
+.els-player.els-video.els-captions-docked .els-captions-panel.active {
+  cursor: default;
+  touch-action: auto;
+  user-select: auto;
+  min-height: 30px;
+  overflow: auto;
+  padding: 10px 0px;
+}
+
 .els-player.els-audio .els-media-wrapper{
   background-color: #333;
   border: 1px solid #000;

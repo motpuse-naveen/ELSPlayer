@@ -5,7 +5,8 @@ export default class CaptionRenderer {
     this.player = player
     this.media = player.media
     this.enabled = false
-
+    /** Video only: captions in normal flow below the frame instead of overlay. */
+    this.docked = false
   }
 
   init() {
@@ -23,7 +24,9 @@ export default class CaptionRenderer {
     this.createCaptionContainer()
 
     this.attachEvents()
-
+    if (this.player.type === "video") {
+      this.attachCaptionVerticalDragVideo()
+    }
   }
 
   createCaptionContainer() {
@@ -48,6 +51,82 @@ export default class CaptionRenderer {
     })
   }
 
+  /** Video overlay captions: drag vertically inside the media wrapper (absolute bottom offset). */
+  attachCaptionVerticalDragVideo() {
+    const panel = this.captionPanel
+    const wrapper = this.player.wrapper
+    if (!panel || !wrapper) return
+
+    let dragging = false
+    let startClientY = 0
+    let startBottomPx = 0
+    let activePointerId = null
+    let wasPlayingBeforeDrag = false
+
+    const readBottomPx = () => {
+      const raw = getComputedStyle(panel).bottom
+      if (!raw || raw === "auto") return 0
+      const n = parseFloat(raw)
+      return Number.isFinite(n) ? n : 0
+    }
+
+    const setBottomPx = (px) => {
+      const h = wrapper.clientHeight
+      const ph = panel.offsetHeight || 32
+      const maxBottom = Math.max(0, h - ph - 4)
+      const clamped = Math.max(0, Math.min(maxBottom, px))
+      panel.style.bottom = `${Math.round(clamped)}px`
+    }
+
+    const onPointerDown = (e) => {
+      if (!this.enabled || this.docked) return
+      if (e.button !== 0) return
+      wasPlayingBeforeDrag = !this.media.paused
+      if (wasPlayingBeforeDrag) {
+        this.media.pause()
+      }
+      dragging = true
+      activePointerId = e.pointerId
+      startClientY = e.clientY
+      startBottomPx = readBottomPx()
+      panel.classList.add("els-captions-dragging")
+      try {
+        panel.setPointerCapture(e.pointerId)
+      } catch {
+        /* ignore */
+      }
+    }
+
+    const onPointerMove = (e) => {
+      if (!dragging || e.pointerId !== activePointerId) return
+      e.preventDefault()
+      const dy = startClientY - e.clientY
+      setBottomPx(startBottomPx + dy)
+    }
+
+    const endDrag = (e) => {
+      if (!dragging || e.pointerId !== activePointerId) return
+      dragging = false
+      activePointerId = null
+      panel.classList.remove("els-captions-dragging")
+      try {
+        panel.releasePointerCapture(e.pointerId)
+      } catch {
+        /* ignore */
+      }
+      const shouldResume = wasPlayingBeforeDrag
+      wasPlayingBeforeDrag = false
+      if (shouldResume) {
+        this.media.play().catch(() => {})
+      }
+    }
+
+    panel.addEventListener("pointerdown", onPointerDown)
+    panel.addEventListener("pointermove", onPointerMove, { passive: false })
+    panel.addEventListener("pointerup", endDrag)
+    panel.addEventListener("pointercancel", endDrag)
+  }
+
   renderActiveCue() {
     if (!this.captionText) return
     const cues = this.track?.activeCues
@@ -69,6 +148,10 @@ export default class CaptionRenderer {
     this.enabled = false
     this.captionText.textContent = ""
     this.captionPanel.classList.remove('active')
+    if (this.player.type === "video" && this.captionPanel) {
+      this.captionPanel.classList.remove("els-captions-dragging")
+      this.captionPanel.style.bottom = ""
+    }
   }
 
   toggle() {
@@ -80,5 +163,23 @@ export default class CaptionRenderer {
   }
   isEnabled() {
     return this.enabled
+  }
+
+  isDocked() {
+    return this.docked
+  }
+
+  setDocked(value) {
+    const next = !!value
+    if (next === this.docked) return
+    this.docked = next
+    const container = this.player.container
+    if (container && this.player.type === "video") {
+      container.classList.toggle("els-captions-docked", next)
+    }
+    if (next && this.captionPanel) {
+      this.captionPanel.style.bottom = ""
+      this.captionPanel.classList.remove("els-captions-dragging")
+    }
   }
 }
