@@ -22,7 +22,6 @@ export default class CaptionRenderer {
     this.track.mode = "hidden"
 
     this.createCaptionContainer()
-
     this.attachEvents()
     if (this.player.type === "video") {
       this.attachCaptionVerticalDragVideo()

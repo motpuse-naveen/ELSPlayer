@@ -277,6 +277,11 @@
   user-select: none;
 }
 
+/* Ensure drag starts even when pointer is directly over caption text. */
+.els-player.els-video .els-captions-panel.active .els-caption-text {
+  pointer-events: none;
+}
+
 .els-player.els-video .els-captions-panel.els-captions-dragging {
   cursor: grabbing;
 }
@@ -307,6 +312,7 @@
   min-height: 30px;
   overflow: auto;
   padding: 10px 0px;
+  background: rgba(0, 0, 0);
 }
 
 .els-player.els-audio .els-media-wrapper{

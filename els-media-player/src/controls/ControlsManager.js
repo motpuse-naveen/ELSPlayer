@@ -155,8 +155,7 @@ export default class ControlsManager {
                   }
                   ${
                     isVideo &&
-                    this.player.captions &&
-                    this.media.hasAttribute("data-dockcaptions")
+                    this.player.captions
                       ? `<div class="els-setting-item cd">
                           <span>Captions below video</span>
                           <button type="button" class="els-caption-dock els-btn-toggle" aria-pressed="false" aria-label="Show captions below video"></button>
@@ -392,8 +391,7 @@ export default class ControlsManager {
     if (
       captionDockBtn &&
       this.player.captions &&
-      this.player.type === "video" &&
-      this.media.hasAttribute("data-dockcaptions")
+      this.player.type === "video"
     ) {
       const syncCaptionDockToggle = () => {
         const docked = this.player.captions.isDocked();
