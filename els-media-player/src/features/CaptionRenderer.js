@@ -24,6 +24,7 @@ export default class CaptionRenderer {
     this.createCaptionContainer()
     this.attachEvents()
     if (this.player.type === "video") {
+      this.setDocked(this.media.dataset.dockcaptions === "true")
       this.attachCaptionVerticalDragVideo()
     }
   }
