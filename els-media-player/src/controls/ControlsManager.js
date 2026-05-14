@@ -114,13 +114,13 @@ export default class ControlsManager {
         <div class="els-row">
           <div class="section-left">
             <div class="group1">
-              <button class="els-rewind els-btn-icon" aria-label="Rewind 10 seconds" data-tooltip="Rewind 10 seconds"></button>
-              <button class="els-play els-btn-icon" aria-label="Play" data-tooltip="Play"></button>
-              <button class="els-forward els-btn-icon" aria-label="Forward 10 seconds" data-tooltip="Forward 10 seconds"></button>
+              <button class="els-rewind els-btn-icon" aria-label="Rewind 10 seconds" aria-keyshortcuts="Alt+Shift+ArrowLeft" data-tooltip="Rewind 10 seconds"></button>
+              <button class="els-play els-btn-icon" aria-label="Play" aria-keyshortcuts="Alt+Shift+P" data-tooltip="Play"></button>
+              <button class="els-forward els-btn-icon" aria-label="Forward 10 seconds" aria-keyshortcuts="Alt+Shift+ArrowRight" data-tooltip="Forward 10 seconds"></button>
             </div>
-            <button class="els-reset els-btn-icon" aria-label="Reset" data-tooltip="Reset"></button>
+            <button class="els-reset els-btn-icon" aria-label="Reset" aria-keyshortcuts="Alt+Shift+R" data-tooltip="Reset"></button>
             <div class="els-volume-container els-ctrl-container">
-              <button class="els-mute els-btn-icon" aria-label="Mute" data-tooltip="Mute"></button>
+              <button class="els-mute els-btn-icon" aria-label="Mute" aria-keyshortcuts="Alt+Shift+M" data-tooltip="Mute"></button>
               <div class="els-volume-tooltip-host" data-tooltip="Adjust volume">
               <input class="els-volume" type="range" 
                 min="0" max="1" step="0.1"
@@ -134,22 +134,22 @@ export default class ControlsManager {
             </div>
           </div>
           <div class="section-right">
-            <button class="els-cc els-btn-icon" aria-label="Turn on closed captions" data-tooltip="Turn on closed captions"></button>
-            <button class="els-ad els-btn-icon" aria-label="Turn on audio description" data-tooltip="Turn on audio description"></button>
-            <button class="els-tr els-btn-icon" aria-label="Show transcript" data-tooltip="Show transcript"></button>
+            <button class="els-cc els-btn-icon" aria-label="Turn on closed captions" aria-keyshortcuts="Alt+Shift+C" data-tooltip="Turn on closed captions"></button>
+            <button class="els-ad els-btn-icon" aria-label="Turn on audio description" aria-keyshortcuts="Alt+Shift+A" data-tooltip="Turn on audio description"></button>
+            <button class="els-tr els-btn-icon" aria-label="Show transcript" aria-keyshortcuts="Alt+Shift+T" data-tooltip="Show transcript"></button>
             <div class="els-settings-container els-ctrl-container">
               <button class="els-settings els-btn-icon" aria-label="Settings" data-tooltip="Settings"></button>
               <div class="els-settings-panel" role="region" aria-label="Playback settings">
                 <div class="els-settings-main">
                   <div class="els-setting-item dd">
                     <span>Detail Description</span>
-                    <button class="els-dd els-btn-toggle" aria-pressed="false" aria-label="Toggle detail description"></button>
+                    <button class="els-dd els-btn-toggle" aria-pressed="false" aria-label="Toggle detail description" aria-keyshortcuts="Alt+Shift+D"></button>
                   </div>
                   ${
                     isVideo
                       ? `<div class="els-setting-item hv">
                           <span>Hide Video</span>
-                          <button class="els-hide-video els-btn-toggle" aria-pressed="false" aria-label="Hide video"></button>
+                          <button class="els-hide-video els-btn-toggle" aria-pressed="false" aria-label="Hide video" aria-keyshortcuts="Alt+Shift+V"></button>
                         </div>`
                       : ""
                   }
@@ -164,13 +164,17 @@ export default class ControlsManager {
                   }
                   <div class="els-setting-item vl">
                     <span>${isVideo ? "Video Loop" : "Audio Loop"}</span>
-                    <button class="els-loop els-btn-toggle" aria-pressed="false" aria-label="${
+                    <button class="els-loop els-btn-toggle" aria-pressed="false" aria-keyshortcuts="Alt+Shift+L" aria-label="${
                       isVideo ? "Toggle video loop" : "Toggle audio loop"
                     }"></button>
                   </div>
                   <div class="els-setting-item ps els-speed-menu">
                     <span>Playback Speed</span>
                     <button id="speed-trigger" class="els-speed-display" aria-haspopup="menu" aria-expanded="false" aria-controls="speed-menu" aria-label="Playback Speed" data-tooltip="Playback speed"><span class="els-speed-value">Normal</span><span class="els-speed-icon"></span></button>
+                  </div>
+                  <div class="els-setting-item els-shortcuts-menu">
+                    <span>Keyboard Shortcuts</span>
+                    <button class="els-shortcuts-display" aria-haspopup="dialog" aria-expanded="false" aria-label="Show keyboard shortcuts" data-tooltip="Keyboard shortcuts">View</button>
                   </div>
                 </div>
                 <div id="speed-menu" class="els-speed-panel" role="menu" aria-labelledby="speed-trigger">
@@ -189,11 +193,36 @@ export default class ControlsManager {
                     <li class="els-speed-option" data-speed="2" role="menuitemradio" aria-checked="false" tabindex="-1">2.00</li>
                   </ul>
                 </div>
+                <div class="els-shortcuts-panel" role="dialog" aria-modal="false" aria-label="Keyboard shortcuts" aria-hidden="true">
+                  <div class="els-speed-panel-header">
+                    <button class="els-shortcuts-back-btn" aria-label="Back to settings" data-tooltip="Back to settings"></button>
+                    <span>Keyboard Shortcuts</span>
+                  </div>
+                  <div class="els-shortcuts-content">
+                    <p class="els-shortcuts-note">Mac: Option + Shift + key. Windows/Linux: Alt + Shift + key.</p>
+                    <dl class="els-shortcuts-list">
+                      <div><dt>Space / Enter</dt><dd>Play or pause when focus is on the player region.</dd></div>
+                      <div><dt>Option/Alt + Shift + P</dt><dd>Play or pause.</dd></div>
+                      <div><dt>Option/Alt + Shift + Left Arrow</dt><dd>Rewind 10 seconds.</dd></div>
+                      <div><dt>Option/Alt + Shift + Right Arrow</dt><dd>Forward 10 seconds.</dd></div>
+                      <div><dt>Option/Alt + Shift + M</dt><dd>Mute or unmute.</dd></div>
+                      <div><dt>Option/Alt + Shift + C</dt><dd>Toggle closed captions.</dd></div>
+                      <div><dt>Option/Alt + Shift + T</dt><dd>Show or hide transcript.</dd></div>
+                      <div><dt>Option/Alt + Shift + D</dt><dd>Toggle detail description text panel.</dd></div>
+                      <div><dt>Option/Alt + Shift + A</dt><dd>Toggle audio description speech.</dd></div>
+                      <div><dt>Option/Alt + Shift + R</dt><dd>Reset playback to the beginning.</dd></div>
+                      <div><dt>Option/Alt + Shift + L</dt><dd>Toggle loop.</dd></div>
+                      <div><dt>Option/Alt + Shift + F</dt><dd>Toggle fullscreen for video players.</dd></div>
+                      <div><dt>Option/Alt + Shift + V</dt><dd>Hide or show video for video players.</dd></div>
+                      <div><dt>Escape</dt><dd>Close settings, panels, or exit fullscreen where applicable.</dd></div>
+                    </dl>
+                  </div>
+                </div>
               </div>
             </div>
             ${
               isVideo
-                ? `<button class="els-fullscreen els-btn-icon" aria-label="Enter fullscreen" data-tooltip="Fullscreen"></button>`
+                ? `<button class="els-fullscreen els-btn-icon" aria-label="Enter fullscreen" aria-keyshortcuts="Alt+Shift+F" data-tooltip="Fullscreen"></button>`
                 : ""
             }
           </div>
@@ -295,6 +324,7 @@ export default class ControlsManager {
     setIcon(".els-fullscreen", "fullscreen");
     setIcon(".els-speed-icon", "right_arrow");
     setIcon(".els-back-btn", "left_arrow");
+    setIcon(".els-shortcuts-back-btn", "left_arrow");
   }
 
   formatTime(seconds) {
@@ -499,6 +529,9 @@ export default class ControlsManager {
         const key = event.key;
 
         if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(key)) return;
+        if (event.altKey || event.shiftKey || event.ctrlKey || event.metaKey) {
+          return;
+        }
 
         const maxTime = getSeekMaxTime();
         if (!maxTime || isNaN(maxTime)) return;
@@ -802,6 +835,9 @@ export default class ControlsManager {
       const captionDockToggle = this.controls.querySelector(".els-caption-dock");
       const loopToggle = this.controls.querySelector(".els-loop");
       const speedMenu = this.controls.querySelector(".els-speed-display");
+      const shortcutsMenu = this.controls.querySelector(".els-shortcuts-display");
+      const shortcutsPanel = this.controls.querySelector(".els-shortcuts-panel");
+      const shortcutsBackBtn = this.controls.querySelector(".els-shortcuts-back-btn");
 
       const closeSettingsPanel = ({ restoreFocus = false } = {}) => {
         if (!settingsPanel?.classList.contains("active")) return;
@@ -815,6 +851,11 @@ export default class ControlsManager {
 
       const resetSettingsToMainMenu = () => {
         if (speedPanel) speedPanel.classList.remove("active");
+        if (shortcutsPanel) {
+          shortcutsPanel.classList.remove("active");
+          shortcutsPanel.setAttribute("aria-hidden", "true");
+        }
+        if (shortcutsMenu) shortcutsMenu.setAttribute("aria-expanded", "false");
         if (mainMenu) mainMenu.classList.remove("els-hidden");
       };
 
@@ -825,6 +866,7 @@ export default class ControlsManager {
           captionDockToggle,
           loopToggle,
           speedMenu,
+            shortcutsMenu,
         ].filter(Boolean);
         const firstVisible = candidates.find(
           (el) =>
@@ -894,6 +936,34 @@ export default class ControlsManager {
         mainMenu.classList.remove("els-hidden");
         speedMenu.focus();
       });
+
+      if (shortcutsMenu && shortcutsPanel) {
+        shortcutsMenu.addEventListener("click", () => {
+          mainMenu.classList.add("els-hidden");
+          shortcutsPanel.classList.add("active");
+          shortcutsPanel.setAttribute("aria-hidden", "false");
+          shortcutsMenu.setAttribute("aria-expanded", "true");
+          shortcutsBackBtn?.focus();
+        });
+      }
+
+      if (shortcutsBackBtn && shortcutsPanel) {
+        const closeShortcutsPanel = () => {
+          shortcutsPanel.classList.remove("active");
+          shortcutsPanel.setAttribute("aria-hidden", "true");
+          shortcutsMenu?.setAttribute("aria-expanded", "false");
+          mainMenu.classList.remove("els-hidden");
+          shortcutsMenu?.focus();
+        };
+
+        shortcutsBackBtn.addEventListener("click", closeShortcutsPanel);
+        shortcutsPanel.addEventListener("keydown", (event) => {
+          if (event.key !== "Escape") return;
+          event.preventDefault();
+          event.stopPropagation();
+          closeShortcutsPanel();
+        });
+      }
 
       const updateSpeedSelection = (newOption) => {
         const rate = parseFloat(newOption.dataset.speed);

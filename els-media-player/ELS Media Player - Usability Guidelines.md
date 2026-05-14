@@ -137,6 +137,31 @@ The following list reflects the intended feature set for EPUB integrations, alig
   - transcript toggle
   - escape/close behaviors in settings and panels
 
+## Keyboard Shortcuts
+
+Shortcut keys are scoped to the player. Letter shortcuts require `Alt + Shift` on Windows/Linux, or `Option + Shift` on macOS, plus the action key. Modified shortcuts work when focus is anywhere inside the player, except text entry fields.
+
+- `Space` / `Enter`: Play or pause when focus is on the player region, not on a button or link.
+- `Alt/Option + Shift + P`: Play or pause.
+- `Alt/Option + Shift + Left Arrow`: Rewind 10 seconds.
+- `Alt/Option + Shift + Right Arrow`: Forward 10 seconds.
+- `Alt/Option + Shift + M`: Mute or unmute.
+- `Alt/Option + Shift + C`: Toggle closed captions.
+- `Alt/Option + Shift + T`: Show or hide transcript.
+- `Alt/Option + Shift + D`: Toggle detail description text panel.
+- `Alt/Option + Shift + A`: Toggle audio description speech.
+- `Alt/Option + Shift + R`: Reset playback to the beginning.
+- `Alt/Option + Shift + L`: Toggle loop.
+- `Alt/Option + Shift + F`: Toggle fullscreen for video players.
+- `Alt/Option + Shift + V`: Hide or show video for video players.
+- `Escape`: Close settings/panels and exit fullscreen where applicable.
+
+Control-specific keyboard behavior:
+
+- Focused seek slider: `ArrowLeft`, `ArrowRight`, `Home`, and `End`.
+- Focused playback speed menu: `ArrowUp`, `ArrowDown`, `Enter`, `Space`, and `Escape`.
+- Focused transcript item: `Enter` or `Space` seeks to that transcript time.
+
 ## Authoring Checklist (Before Delivery)
 
 - [ ] Every media element is inside `.els-player`.

@@ -14,6 +14,12 @@
 .els-player.bordered {
   border: 1px solid #444;
 }
+
+.els-player:focus-visible {
+  outline: 2px solid #F07C00;
+  outline-offset: 2px;
+}
+
 /* When side-by-side panels are shown, allow the container to expand
    beyond 740px (video + 400px panel). */
 .els-player.els-layout--side {
@@ -587,12 +593,14 @@
   flex-shrink: 0;
 }
 
-.els-speed-panel{
+.els-speed-panel,
+.els-shortcuts-panel{
   display:none;
   width: 100%;
 }
 
-.els-speed-panel.active{
+.els-speed-panel.active,
+.els-shortcuts-panel.active{
   display:block;
 }
 
@@ -611,7 +619,8 @@
 }
 
 
-.els-back-btn{
+.els-back-btn,
+.els-shortcuts-back-btn{
   background:none;
   border:none;
   color:white;
@@ -623,6 +632,37 @@
   list-style: none;
   padding: 0;
   margin: 0;
+}
+
+.els-shortcuts-content {
+  max-height: 320px;
+  overflow: auto;
+  padding: 10px 15px 15px;
+}
+
+.els-shortcuts-note {
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.els-shortcuts-list {
+  margin: 0;
+}
+
+.els-shortcuts-list div {
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 8px 0;
+}
+
+.els-shortcuts-list dt {
+  font-weight: 700;
+}
+
+.els-shortcuts-list dd {
+  margin: 3px 0 0;
+  font-size: 13px;
+  line-height: 1.35;
 }
 
 .els-speed-options li,
@@ -867,8 +907,10 @@ input.els-volume::-moz-range-track {
 /* Custom tooltips: data-tooltip, show on hover + keyboard focus */
 .els-btn-icon[data-tooltip],
 .els-back-btn[data-tooltip],
+.els-shortcuts-back-btn[data-tooltip],
 .els-panel-close[data-tooltip],
 .els-speed-display[data-tooltip],
+.els-shortcuts-display[data-tooltip],
 .els-volume-tooltip-host[data-tooltip] {
   position: relative;
   overflow: visible;
@@ -881,8 +923,10 @@ input.els-volume::-moz-range-track {
 
 .els-btn-icon[data-tooltip]::after,
 .els-back-btn[data-tooltip]::after,
+.els-shortcuts-back-btn[data-tooltip]::after,
 .els-panel-close[data-tooltip]::after,
 .els-speed-display[data-tooltip]::after,
+.els-shortcuts-display[data-tooltip]::after,
 .els-volume-tooltip-host[data-tooltip]::after {
   content: attr(data-tooltip);
   position: absolute;
@@ -914,10 +958,14 @@ input.els-volume::-moz-range-track {
 .els-btn-icon[data-tooltip]:focus-visible::after,
 .els-back-btn[data-tooltip]:hover::after,
 .els-back-btn[data-tooltip]:focus-visible::after,
+.els-shortcuts-back-btn[data-tooltip]:hover::after,
+.els-shortcuts-back-btn[data-tooltip]:focus-visible::after,
 .els-panel-close[data-tooltip]:hover::after,
 .els-panel-close[data-tooltip]:focus-visible::after,
 .els-speed-display[data-tooltip]:hover::after,
 .els-speed-display[data-tooltip]:focus-visible::after,
+.els-shortcuts-display[data-tooltip]:hover::after,
+.els-shortcuts-display[data-tooltip]:focus-visible::after,
 .els-volume-tooltip-host[data-tooltip]:hover::after,
 .els-volume-tooltip-host[data-tooltip]:focus-within::after {
   opacity: 1;
@@ -936,7 +984,8 @@ input.els-volume::-moz-range-track {
   transform: translateX(0) translateY(0);
 }
 
-.els-back-btn[data-tooltip]::after {
+.els-back-btn[data-tooltip]::after,
+.els-shortcuts-back-btn[data-tooltip]::after {
   left: auto;
   right: calc(100% + 8px);
   top: 0;
@@ -945,7 +994,9 @@ input.els-volume::-moz-range-track {
 }
 
 .els-back-btn[data-tooltip]:hover::after,
-.els-back-btn[data-tooltip]:focus-visible::after {
+.els-back-btn[data-tooltip]:focus-visible::after,
+.els-shortcuts-back-btn[data-tooltip]:hover::after,
+.els-shortcuts-back-btn[data-tooltip]:focus-visible::after {
   transform: translateX(0) translateY(0);
 }
 
@@ -983,8 +1034,10 @@ input.els-volume::-moz-range-track {
 @media (prefers-reduced-motion: reduce) {
   .els-btn-icon[data-tooltip]::after,
   .els-back-btn[data-tooltip]::after,
+  .els-shortcuts-back-btn[data-tooltip]::after,
   .els-panel-close[data-tooltip]::after,
   .els-speed-display[data-tooltip]::after,
+  .els-shortcuts-display[data-tooltip]::after,
   .els-volume-tooltip-host[data-tooltip]::after,
   .els-seek-tooltip {
     transition: none;
@@ -995,10 +1048,14 @@ input.els-volume::-moz-range-track {
   .els-btn-icon[data-tooltip]:focus-visible::after,
   .els-back-btn[data-tooltip]:hover::after,
   .els-back-btn[data-tooltip]:focus-visible::after,
+  .els-shortcuts-back-btn[data-tooltip]:hover::after,
+  .els-shortcuts-back-btn[data-tooltip]:focus-visible::after,
   .els-panel-close[data-tooltip]:hover::after,
   .els-panel-close[data-tooltip]:focus-visible::after,
   .els-speed-display[data-tooltip]:hover::after,
   .els-speed-display[data-tooltip]:focus-visible::after,
+  .els-shortcuts-display[data-tooltip]:hover::after,
+  .els-shortcuts-display[data-tooltip]:focus-visible::after,
   .els-volume-tooltip-host[data-tooltip]:hover::after,
   .els-volume-tooltip-host[data-tooltip]:focus-within::after {
     transform: translateX(-50%);
@@ -1010,6 +1067,9 @@ input.els-volume::-moz-range-track {
   .els-back-btn[data-tooltip]::after,
   .els-back-btn[data-tooltip]:hover::after,
   .els-back-btn[data-tooltip]:focus-visible::after,
+  .els-shortcuts-back-btn[data-tooltip]::after,
+  .els-shortcuts-back-btn[data-tooltip]:hover::after,
+  .els-shortcuts-back-btn[data-tooltip]:focus-visible::after,
   .els-panel-close[data-tooltip]::after,
   .els-panel-close[data-tooltip]:hover::after,
   .els-panel-close[data-tooltip]:focus-visible::after,
@@ -1104,16 +1164,27 @@ input.els-progress:focus-visible{
   cursor: pointer;
 }
 
-.els-speed-menu {
+.els-speed-menu,
+.els-shortcuts-menu {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
-.els-speed-menu span:last-child {
+.els-speed-menu span:last-child,
+.els-shortcuts-menu span:last-child {
   display: flex;
   align-items: center;
   gap: 10px;
+}
+
+.els-shortcuts-display {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 4px;
+  color: #fff;
+  cursor: pointer;
+  padding: 3px 8px;
 }
 
 .els-speed-icon {
