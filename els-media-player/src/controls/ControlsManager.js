@@ -174,7 +174,7 @@ export default class ControlsManager {
                   </div>
                   <div class="els-setting-item els-shortcuts-menu">
                     <span>Keyboard Shortcuts</span>
-                    <button class="els-shortcuts-display" aria-haspopup="dialog" aria-expanded="false" aria-label="Show keyboard shortcuts" data-tooltip="Keyboard shortcuts">View</button>
+                    <button class="els-shortcuts-display" aria-haspopup="dialog" aria-expanded="false" aria-label="View keyboard shortcuts">View</button>
                   </div>
                 </div>
                 <div id="speed-menu" class="els-speed-panel" role="menu" aria-labelledby="speed-trigger">
