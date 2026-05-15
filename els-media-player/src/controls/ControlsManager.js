@@ -138,7 +138,7 @@ export default class ControlsManager {
             <button class="els-ad els-btn-icon" aria-label="Turn on audio description" aria-keyshortcuts="Alt+Shift+A" data-tooltip="Turn on audio description"></button>
             <button class="els-tr els-btn-icon" aria-label="Show transcript" aria-keyshortcuts="Alt+Shift+T" data-tooltip="Show transcript"></button>
             <div class="els-settings-container els-ctrl-container">
-              <button class="els-settings els-btn-icon" aria-label="Settings" aria-keyshortcuts="Alt+Shift+S" data-tooltip="Settings"></button>
+              <button class="els-settings els-btn-icon" aria-label="Settings" aria-keyshortcuts="Alt+Shift+O" data-tooltip="Settings"></button>
               <div class="els-settings-panel" role="region" aria-label="Playback settings">
                 <div class="els-settings-main">
                   <div class="els-setting-item dd">
@@ -211,7 +211,7 @@ export default class ControlsManager {
                       <div><dt>Option/Alt + Shift + D</dt><dd>Toggle detail description text panel.</dd></div>
                       <div><dt>Option/Alt + Shift + A</dt><dd>Toggle audio description speech.</dd></div>
                       <div><dt>Option/Alt + Shift + R</dt><dd>Reset playback to the beginning.</dd></div>
-                <div><dt>Option/Alt + Shift + S</dt><dd>Open or close settings.</dd></div>
+                <div><dt>Option/Alt + Shift + O</dt><dd>Open or close settings.</dd></div>
                       <div><dt>Option/Alt + Shift + L</dt><dd>Toggle loop.</dd></div>
                       <div><dt>Option/Alt + Shift + F</dt><dd>Toggle fullscreen for video players.</dd></div>
                       <div><dt>Option/Alt + Shift + V</dt><dd>Hide or show video for video players.</dd></div>

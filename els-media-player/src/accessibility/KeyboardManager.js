@@ -155,7 +155,7 @@ export default class KeyboardManager {
         this.activateControl(".els-reset");
         this.player.announce?.("Playback reset");
         break;
-      case "s":
+      case "o":
         event.preventDefault();
         this.activateControl(".els-settings");
         this.player.announce?.("Settings");

@@ -151,7 +151,7 @@ Shortcut keys are scoped to the player. Letter shortcuts require `Alt + Shift` o
 - `Alt/Option + Shift + D`: Toggle detail description text panel.
 - `Alt/Option + Shift + A`: Toggle audio description speech.
 - `Alt/Option + Shift + R`: Reset playback to the beginning.
-- `Alt/Option + Shift + S`: Open or close settings.
+- `Alt/Option + Shift + O`: Open or close settings.
 - `Alt/Option + Shift + L`: Toggle loop.
 - `Alt/Option + Shift + F`: Toggle fullscreen for video players.
 - `Alt/Option + Shift + V`: Hide or show video for video players.
