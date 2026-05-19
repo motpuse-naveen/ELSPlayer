@@ -148,7 +148,7 @@ Shortcut keys are scoped to the player. Letter shortcuts require `Alt + Shift` o
 - `Alt/Option + Shift + M`: Mute or unmute.
 - `Alt/Option + Shift + C`: Toggle closed captions.
 - `Alt/Option + Shift + T`: Show or hide transcript.
-- `Alt/Option + Shift + D`: Toggle detail description text panel.
+- `Alt/Option + Shift + G`: Toggle detail description text panel.
 - `Alt/Option + Shift + A`: Toggle audio description speech.
 - `Alt/Option + Shift + R`: Reset playback to the beginning.
 - `Alt/Option + Shift + O`: Open or close settings.

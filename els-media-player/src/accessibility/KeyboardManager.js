@@ -130,7 +130,7 @@ export default class KeyboardManager {
           );
         }
         break;
-      case "d":
+      case "g":
         if (this.player.audioDescription) {
           event.preventDefault();
           this.activateControl(".els-dd");

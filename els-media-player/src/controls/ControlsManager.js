@@ -143,7 +143,7 @@ export default class ControlsManager {
                 <div class="els-settings-main">
                   <div class="els-setting-item dd">
                     <span>Detail Description</span>
-                    <button class="els-dd els-btn-toggle" aria-pressed="false" aria-label="Toggle detail description" aria-keyshortcuts="Alt+Shift+D"></button>
+                    <button class="els-dd els-btn-toggle" aria-pressed="false" aria-label="Toggle detail description" aria-keyshortcuts="Alt+Shift+G"></button>
                   </div>
                   ${
                     isVideo
@@ -208,7 +208,7 @@ export default class ControlsManager {
                       <div><dt>Option/Alt + Shift + M</dt><dd>Mute or unmute.</dd></div>
                       <div><dt>Option/Alt + Shift + C</dt><dd>Toggle closed captions.</dd></div>
                       <div><dt>Option/Alt + Shift + T</dt><dd>Show or hide transcript.</dd></div>
-                      <div><dt>Option/Alt + Shift + D</dt><dd>Toggle detail description text panel.</dd></div>
+                      <div><dt>Option/Alt + Shift + G</dt><dd>Toggle detail description text panel.</dd></div>
                       <div><dt>Option/Alt + Shift + A</dt><dd>Toggle audio description speech.</dd></div>
                       <div><dt>Option/Alt + Shift + R</dt><dd>Reset playback to the beginning.</dd></div>
                 <div><dt>Option/Alt + Shift + O</dt><dd>Open or close settings.</dd></div>
