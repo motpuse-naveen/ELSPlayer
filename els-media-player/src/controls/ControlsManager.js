@@ -157,8 +157,8 @@ export default class ControlsManager {
                     isVideo &&
                     this.player.captions
                       ? `<div class="els-setting-item cd">
-                          <span>Captions below video</span>
-                          <button type="button" class="els-caption-dock els-btn-toggle" aria-pressed="false" aria-label="Show captions below video"></button>
+                          <span>Captions over video</span>
+                          <button type="button" class="els-captions-over els-btn-toggle" aria-pressed="false" aria-label="Show captions over video"></button>
                         </div>`
                       : ""
                   }
@@ -320,7 +320,7 @@ export default class ControlsManager {
     setIcon(".els-settings", "settings");
     setIcon(".els-dd", "dd");
     setIcon(".els-hide-video", "hideVideo");
-    setIcon(".els-caption-dock", "dd");
+    setIcon(".els-captions-over", "dd");
     setIcon(".els-loop", "loop");
     setIcon(".els-fullscreen", "fullscreen");
     setIcon(".els-speed-icon", "right_arrow");
@@ -418,25 +418,25 @@ export default class ControlsManager {
       });
     }
 
-    const captionDockBtn = this.controls.querySelector(".els-caption-dock");
+    const captionsOverBtn = this.controls.querySelector(".els-captions-over");
     if (
-      captionDockBtn &&
+      captionsOverBtn &&
       this.player.captions &&
       this.player.type === "video"
     ) {
-      const syncCaptionDockToggle = () => {
-        const docked = this.player.captions.isDocked();
-        captionDockBtn.setAttribute("aria-pressed", String(docked));
-        captionDockBtn.classList.toggle("active", docked);
-        captionDockBtn.setAttribute(
+      const syncCaptionsOverToggle = () => {
+        const overVideo = this.player.captions.isCaptionsOver();
+        captionsOverBtn.setAttribute("aria-pressed", String(overVideo));
+        captionsOverBtn.classList.toggle("active", overVideo);
+        captionsOverBtn.setAttribute(
           "aria-label",
-          docked ? "Show captions over video" : "Show captions below video"
+          overVideo ? "Show captions below video" : "Show captions over video"
         );
       };
-      syncCaptionDockToggle();
-      captionDockBtn.addEventListener("click", () => {
-        this.player.captions.setDocked(!this.player.captions.isDocked());
-        syncCaptionDockToggle();
+      syncCaptionsOverToggle();
+      captionsOverBtn.addEventListener("click", () => {
+        this.player.captions.setCaptionsOver(!this.player.captions.isCaptionsOver());
+        syncCaptionsOverToggle();
       });
     }
 
@@ -833,7 +833,7 @@ export default class ControlsManager {
       const settingsContainer = this.controls.querySelector(".els-settings-container");
       const ddToggle = this.controls.querySelector(".els-dd");
       const hideVideoToggle = this.controls.querySelector(".els-hide-video");
-      const captionDockToggle = this.controls.querySelector(".els-caption-dock");
+      const captionsOverToggle = this.controls.querySelector(".els-captions-over");
       const loopToggle = this.controls.querySelector(".els-loop");
       const speedMenu = this.controls.querySelector(".els-speed-display");
       const shortcutsMenu = this.controls.querySelector(".els-shortcuts-display");
@@ -864,7 +864,7 @@ export default class ControlsManager {
         const candidates = [
           ddToggle,
           hideVideoToggle,
-          captionDockToggle,
+          captionsOverToggle,
           loopToggle,
           speedMenu,
             shortcutsMenu,

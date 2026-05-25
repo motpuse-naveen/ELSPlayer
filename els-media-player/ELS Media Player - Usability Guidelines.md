@@ -100,21 +100,18 @@ The following list reflects the intended feature set for EPUB integrations, alig
 
 ## Caption Position Behavior
 
-- Default video caption panel is overlayed at bottom of frame.
-- Users can drag captions vertically when captions are active (video only).
-- During caption drag:
+- Default: captions appear **below** the video (no `els-captions-over` class).
+- **Captions over video** (settings toggle on, or `data-captionsover="true"`): captions overlay the frame and can be dragged vertically (video only).
+- During caption drag (over-video mode only):
   - If video was playing, player pauses.
   - On drag end, it resumes only if it was playing before drag.
-- If dock option is enabled for that video (`data-dockcaptions`), settings can expose caption docking:
-  - Overlay mode (absolute, draggable)
-  - Docked mode (in-flow below video)
 
 ## Markup Options (Supported Attributes)
 
 - `data-title` or `title`: accessible media/player naming.
 - `data-transcript`: transcript text file path.
 - `data-transcript-tracks`: controls cue-based transcript source (`captions`, `descriptions`, `both`).
-- `data-dockcaptions` (video only): shows "Captions below video" toggle in settings.
+- `data-captionsover` (video only): `"true"` turns on over-video captions on load (adds `els-captions-over`). Omitted or any other value keeps captions below the video. The settings **Captions over video** toggle uses the same meaning (on = over, off = below).
 - `data-poster`: fallback poster behavior.
 
 ## EPUB Reader-Specific Guidance

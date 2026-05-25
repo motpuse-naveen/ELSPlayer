@@ -5,8 +5,8 @@ export default class CaptionRenderer {
     this.player = player
     this.media = player.media
     this.enabled = false
-    /** Video only: captions in normal flow below the frame instead of overlay. */
-    this.docked = false
+    /** Video only: captions overlay the frame (false = below video, the default). */
+    this.captionsOver = false
   }
 
   init() {
@@ -24,7 +24,7 @@ export default class CaptionRenderer {
     this.createCaptionContainer()
     this.attachEvents()
     if (this.player.type === "video") {
-      this.setDocked(this.media.dataset.dockcaptions === "true")
+      this.setCaptionsOver(this.media.dataset.captionsover === "true")
       this.attachCaptionVerticalDragVideo()
     }
   }
@@ -79,7 +79,7 @@ export default class CaptionRenderer {
     }
 
     const onPointerDown = (e) => {
-      if (!this.enabled || this.docked) return
+      if (!this.enabled || !this.captionsOver) return
       if (e.button !== 0) return
       wasPlayingBeforeDrag = !this.media.paused
       if (wasPlayingBeforeDrag) {
@@ -165,19 +165,18 @@ export default class CaptionRenderer {
     return this.enabled
   }
 
-  isDocked() {
-    return this.docked
+  isCaptionsOver() {
+    return this.captionsOver
   }
 
-  setDocked(value) {
+  setCaptionsOver(value) {
     const next = !!value
-    if (next === this.docked) return
-    this.docked = next
+    this.captionsOver = next
     const container = this.player.container
     if (container && this.player.type === "video") {
-      container.classList.toggle("els-captions-docked", next)
+      container.classList.toggle("els-captions-over", next)
     }
-    if (next && this.captionPanel) {
+    if (!next && this.captionPanel) {
       this.captionPanel.style.bottom = ""
       this.captionPanel.classList.remove("els-captions-dragging")
     }

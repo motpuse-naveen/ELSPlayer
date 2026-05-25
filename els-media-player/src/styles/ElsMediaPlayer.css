@@ -268,42 +268,18 @@
 .els-captions-panel:empty {
   display: none;
 }
-.els-player.els-video .els-captions-panel{
-  position: absolute;
-  bottom: 0px;
-  left: 0;
-  right: 0;
-}
-
-/* Video: allow drag reposition when CC is on (panel is the hit target). */
-.els-player.els-video .els-captions-panel.active {
-  pointer-events: auto;
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-}
-
-/* Ensure drag starts even when pointer is directly over caption text. */
-.els-player.els-video .els-captions-panel.active .els-caption-text {
-  pointer-events: none;
-}
-
-.els-player.els-video .els-captions-panel.els-captions-dragging {
-  cursor: grabbing;
-}
-
-/* Captions below video (in flow under the frame) */
-.els-player.els-video.els-captions-docked .els-media-wrapper {
+/* Video: captions below the frame by default (in flow under the video). */
+.els-player.els-video .els-media-wrapper {
   display: flex;
   flex-direction: column;
 }
 
-.els-player.els-video.els-captions-docked .els-media-wrapper > video {
+.els-player.els-video .els-media-wrapper > video {
   flex-shrink: 0;
   width: 100%;
 }
 
-.els-player.els-video.els-captions-docked .els-captions-panel {
+.els-player.els-video .els-captions-panel {
   position: relative;
   bottom: auto;
   left: auto;
@@ -311,14 +287,45 @@
   width: 100%;
 }
 
-.els-player.els-video.els-captions-docked .els-captions-panel.active {
+.els-player.els-video .els-captions-panel.active {
   cursor: default;
   touch-action: auto;
   user-select: auto;
   min-height: 30px;
   overflow: auto;
-  padding: 10px 0px;
+  padding: 10px 0px 5px 0px;
   background: rgba(0, 0, 0);
+}
+
+/* Video: captions over the frame (overlay, draggable). */
+.els-player.els-video.els-captions-over .els-media-wrapper {
+  display: block;
+}
+
+.els-player.els-video.els-captions-over .els-captions-panel {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.els-player.els-video.els-captions-over .els-captions-panel.active {
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  min-height: 0;
+  overflow: visible;
+  padding: 10px;
+  background: transparent;
+}
+
+.els-player.els-video.els-captions-over .els-captions-panel.active .els-caption-text {
+  pointer-events: none;
+}
+
+.els-player.els-video.els-captions-over .els-captions-panel.els-captions-dragging {
+  cursor: grabbing;
 }
 
 .els-player.els-audio .els-media-wrapper{
