@@ -191,21 +191,21 @@ export default class ControlsManager {
                   <div class="els-shortcuts-content">
                     <p class="els-shortcuts-note">Mac: Option + Shift + key. Windows/Linux: Alt + Shift + key.</p>
                     <dl class="els-shortcuts-list">
-                      <div><dt>Space / Enter</dt><dd>Play or pause when focus is on the player region.</dd></div>
-                      <div><dt>Option/Alt + Shift + P</dt><dd>Play or pause.</dd></div>
-                      <div><dt>Option/Alt + Shift + Left Arrow</dt><dd>Rewind 10 seconds.</dd></div>
-                      <div><dt>Option/Alt + Shift + Right Arrow</dt><dd>Forward 10 seconds.</dd></div>
-                      <div><dt>Option/Alt + Shift + M</dt><dd>Mute or unmute.</dd></div>
-                      <div><dt>Option/Alt + Shift + C</dt><dd>Toggle closed captions.</dd></div>
-                      <div><dt>Option/Alt + Shift + T</dt><dd>Show or hide transcript.</dd></div>
-                      <div><dt>Option/Alt + Shift + G</dt><dd>Toggle detail description text panel.</dd></div>
-                      <div><dt>Option/Alt + Shift + A</dt><dd>Toggle audio description speech.</dd></div>
-                      <div><dt>Option/Alt + Shift + R</dt><dd>Reset playback to the beginning.</dd></div>
-                <div><dt>Option/Alt + Shift + O</dt><dd>Open or close settings.</dd></div>
-                      <div><dt>Option/Alt + Shift + L</dt><dd>Toggle loop.</dd></div>
-                      <div><dt>Option/Alt + Shift + F</dt><dd>Toggle fullscreen for video players.</dd></div>
-                      <div><dt>Option/Alt + Shift + V</dt><dd>Hide or show video for video players.</dd></div>
-                      <div><dt>Escape</dt><dd>Close settings, panels, or exit fullscreen where applicable.</dd></div>
+                      <dt>Space / Enter</dt><dd>Play or pause when focus is on the player region.</dd>
+                      <dt>Option/Alt + Shift + P</dt><dd>Play or pause.</dd>
+                      <dt>Option/Alt + Shift + Left Arrow</dt><dd>Rewind 10 seconds.</dd>
+                      <dt>Option/Alt + Shift + Right Arrow</dt><dd>Forward 10 seconds.</dd>
+                      <dt>Option/Alt + Shift + M</dt><dd>Mute or unmute.</dd>
+                      <dt>Option/Alt + Shift + C</dt><dd>Toggle closed captions.</dd>
+                      <dt>Option/Alt + Shift + T</dt><dd>Show or hide transcript.</dd>
+                      <dt>Option/Alt + Shift + G</dt><dd>Toggle detail description text panel.</dd>
+                      <dt>Option/Alt + Shift + A</dt><dd>Toggle audio description speech.</dd>
+                      <dt>Option/Alt + Shift + R</dt><dd>Reset playback to the beginning.</dd>
+                      <dt>Option/Alt + Shift + O</dt><dd>Open or close settings.</dd>
+                      <dt>Option/Alt + Shift + L</dt><dd>Toggle loop.</dd>
+                      <dt>Option/Alt + Shift + F</dt><dd>Toggle fullscreen for video players.</dd>
+                      <dt>Option/Alt + Shift + V</dt><dd>Hide or show video for video players.</dd>
+                      <dt>Escape</dt><dd>Close settings, panels, or exit fullscreen where applicable.</dd>
                     </dl>
                   </div>
                 </div>

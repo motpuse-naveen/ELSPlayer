@@ -555,7 +555,7 @@
   bottom: 72px;
   right: -45px;
   left: auto;
-  background: rgba(0,0,0,0.8);
+  background: #000000;
   color: white;
   border: 1px solid #444;
   border-radius: 20px;
@@ -657,17 +657,20 @@
   margin: 0;
 }
 
-.els-shortcuts-list div {
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
-  padding: 8px 0;
-}
-
 .els-shortcuts-list dt {
   font-weight: 700;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  padding-top: 8px;
+}
+
+.els-shortcuts-list dt:first-of-type {
+  border-top: none;
+  padding-top: 0;
 }
 
 .els-shortcuts-list dd {
   margin: 3px 0 0;
+  padding-bottom: 8px;
   font-size: 13px;
   line-height: 1.35;
 }
@@ -743,7 +746,7 @@
   transform: translateX(-50%);
   padding: 6px 10px;
   box-sizing: border-box;
-  background: rgba(0,0,0,0.8);
+  background: #000000;
   border: 1px solid #444;
   color: #fff;
   font-size: 12px;
@@ -943,7 +946,7 @@ input.els-volume::-moz-range-track {
   padding: 6px 10px;
   max-width: 240px;
   box-sizing: border-box;
-  background: rgba(20, 20, 20, 0.95);
+  background: #141414;
   color: #fff;
   font-size: 14px;
   line-height: 1.35;
