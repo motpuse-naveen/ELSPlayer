@@ -1,3 +1,5 @@
+import { setToolbarToggleIcon } from "../ui/iconUtils.js";
+
 export default class KeyboardManager {
   constructor(player) {
     this.player = player;
@@ -209,8 +211,9 @@ export default class KeyboardManager {
     if (settingsPanel) {
       settingsPanel.classList.remove("active");
       if (settingsBtn) {
-        settingsBtn.classList.remove("active");
         settingsBtn.setAttribute("aria-expanded", "false");
+        settingsPanel.setAttribute("aria-hidden", "true");
+        setToolbarToggleIcon(settingsBtn, "settings", false);
         settingsBtn.focus();
       }
       handled = true;

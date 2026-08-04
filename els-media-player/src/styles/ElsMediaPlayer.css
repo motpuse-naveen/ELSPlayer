@@ -892,7 +892,6 @@ input.els-volume::-moz-range-track {
 
 .els-controls .els-btn-icon:disabled,
 .els-controls .els-btn-toggle:disabled {
-  /*opacity: 0.6;*/
   cursor: not-allowed;
 }
 
@@ -900,7 +899,8 @@ input.els-volume::-moz-range-track {
   outline: 1px solid rgba(255, 255, 255, 0.8);
 }
 
-.els-btn-icon:disabled svg.els-icon{
+/* Disabled/active icons ship with inline fill/stroke on paths (no embedded <style>). */
+.els-btn-icon:disabled svg.els-icon:not(.els-icon-disabled) {
   opacity: 0.5;
 }
 .els-setting-item.els-setting-unavailable {
@@ -1100,13 +1100,10 @@ input.els-volume::-moz-range-track {
   transform: scaleX(-1);
 }
 
-.els-controls button.active .els-icon{
-  fill:#2a8f00;
-}
-
-/* Keep CC/AD icon color strictly tied to active state on touch devices. */
-.els-controls .els-cc:not(.active) .els-icon,
-.els-controls .els-ad:not(.active) .els-icon {
+.els-controls .els-cc:not(.active) .els-icon:not(.els-icon-active),
+.els-controls .els-ad:not(.active) .els-icon:not(.els-icon-active),
+.els-controls .els-tr:not(.active) .els-icon:not(.els-icon-active),
+.els-controls .els-settings:not(.active) .els-icon:not(.els-icon-active) {
   fill: #fff;
 }
 

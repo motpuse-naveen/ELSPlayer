@@ -8,7 +8,8 @@
     "build": "vite build --mode production",
     "build:debug": "vite build --mode debug",
     "build:all": "npm run build && npm run build:debug",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "generate:icons": "node scripts/generate-state-icons.js"
   },
   "devDependencies": {
     "vite": "^7.3.1"

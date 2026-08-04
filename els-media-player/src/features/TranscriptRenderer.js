@@ -1,4 +1,5 @@
 import { Icons } from "../ui/icons";
+import { setToolbarToggleIcon } from "../ui/iconUtils.js";
 import {
   normalizeTranscriptTrackMode,
   TRANSCRIPT_TRACK_BOTH,
@@ -41,8 +42,9 @@ export default class TranscriptRenderer {
     
     const transcriptPanel = document.createElement("div");
     transcriptPanel.className = "els-transcript-panel";
+    const panelId = `${this.media.id || "els-media"}-transcript-panel`;
+    transcriptPanel.id = panelId;
     transcriptPanel.setAttribute("role", "region");
-    //transcriptPanel.setAttribute("aria-modal", "false");
     transcriptPanel.setAttribute("aria-hidden", "true");
   
     // Header
@@ -54,8 +56,7 @@ export default class TranscriptRenderer {
     title.textContent = "Transcript";
     const titleId = `${this.media.id || "els-media"}-transcript-title`;
     title.id = titleId;
-    //transcriptPanel.setAttribute("aria-labelledby", titleId);
-    transcriptPanel.setAttribute("aria-label", title.textContent);
+    transcriptPanel.setAttribute("aria-labelledby", titleId);
   
     const closeBtn = document.createElement("button");
     closeBtn.className = "els-panel-close els-tr-close";
@@ -84,22 +85,41 @@ export default class TranscriptRenderer {
     this.transcriptBody = body;
     this.closeBtn = closeBtn;
 
-    // Close button behavior — keep toggle button state in sync and restore focus
+    // Close button behavior — keep toolbar button state in sync and restore focus
     closeBtn.addEventListener("click", () => {
       this.visible = false;
       transcriptPanel.classList.remove("active");
       transcriptPanel.setAttribute("aria-hidden", "true");
       this.player?.updatePanelsOpenState?.();
-      const trBtn = this.player.container.querySelector(".els-controls .els-tr");
-      if (trBtn) {
-        trBtn.setAttribute("aria-pressed", "false");
-        trBtn.setAttribute("aria-label", "Show transcript");
-        trBtn.setAttribute("data-tooltip", "Show transcript");
-        trBtn.classList.remove("active");
-        trBtn.focus();
-      }
+      this.syncToolbarButton({ focus: true });
     });
   
+  }
+
+  getPanelId() {
+    return (
+      this.transcriptPanel?.id ||
+      `${this.media.id || "els-media"}-transcript-panel`
+    );
+  }
+
+  syncToolbarButton({ focus = false } = {}) {
+    const trBtn = this.player?.container?.querySelector(".els-controls .els-tr");
+    if (!trBtn || trBtn.disabled) return;
+
+    const on = this.visible;
+    trBtn.removeAttribute("aria-pressed");
+    trBtn.setAttribute("aria-expanded", String(on));
+    trBtn.setAttribute("aria-controls", this.getPanelId());
+
+    const label = on ? "Hide transcript" : "Show transcript";
+    trBtn.setAttribute("aria-label", label);
+    trBtn.setAttribute("data-tooltip", label);
+    setToolbarToggleIcon(trBtn, "transcript", on);
+
+    if (focus) {
+      trBtn.focus();
+    }
   }
 
   getEmbeddedTranscript() {
@@ -294,16 +314,12 @@ export default class TranscriptRenderer {
     if (this.visible) {
       this.transcriptPanel.classList.add("active");
       this.transcriptPanel.setAttribute("aria-hidden", "false");
+      this.syncToolbarButton();
       this.closeBtn?.focus();
     } else {
       this.transcriptPanel.classList.remove("active");
       this.transcriptPanel.setAttribute("aria-hidden", "true");
-      const trBtn = this.player?.container?.querySelector(".els-controls .els-tr");
-      if (trBtn) {
-        trBtn.setAttribute("aria-label", "Show transcript");
-        trBtn.setAttribute("data-tooltip", "Show transcript");
-        trBtn.focus();
-      }
+      this.syncToolbarButton({ focus: true });
     }
     this.player?.updatePanelsOpenState?.();
   }

@@ -1,33 +1,23 @@
 import { Icons } from "../ui/icons";
-
-function normalizeSvgMarkup(markup) {
-  if (typeof markup !== "string") return markup;
-  return markup.replace(
-    /<svg\b(?![^>]*\bxmlns=)/i,
-    '<svg xmlns="http://www.w3.org/2000/svg"'
-  );
-}
-
-function ensureSvgXmlns(root) {
-  if (!root) return;
-  root.querySelectorAll("svg").forEach((svg) => {
-    if (!svg.hasAttribute("xmlns")) {
-      svg.setAttribute("xmlns", "http://www.w3.org/2000/svg");
-    }
-    if (!svg.hasAttribute("aria-hidden")) {
-      svg.setAttribute("aria-hidden", "true");
-    }
-  });
-}
+import {
+  ensureSvgXmlns,
+  normalizeSvgMarkup,
+  setButtonIcon,
+  setToolbarDisabledIcon,
+  setToolbarToggleIcon,
+} from "../ui/iconUtils.js";
 
 /** Keep control visible but non-interactive when the feature is missing. */
-function disableToolbarButton(btn, unavailableLabel) {
+function disableToolbarButton(btn, unavailableLabel, pairName) {
   if (!btn) return;
   btn.disabled = true;
   btn.removeAttribute("aria-pressed");
+  btn.removeAttribute("aria-expanded");
+  btn.removeAttribute("aria-controls");
   btn.classList.remove("active");
   btn.setAttribute("aria-label", unavailableLabel);
   btn.setAttribute("data-tooltip", unavailableLabel);
+  setToolbarDisabledIcon(btn, pairName);
 }
 
 export default class ControlsManager {
@@ -136,7 +126,7 @@ export default class ControlsManager {
           <div class="section-right">
             <button class="els-cc els-btn-icon" aria-label="Turn on closed captions" aria-keyshortcuts="Alt+Shift+C" data-tooltip="Turn on closed captions"></button>
             <button class="els-ad els-btn-icon" aria-label="Turn on audio description" aria-keyshortcuts="Alt+Shift+A" data-tooltip="Turn on audio description"></button>
-            <button class="els-tr els-btn-icon" aria-label="Show transcript" aria-keyshortcuts="Alt+Shift+T" data-tooltip="Show transcript"></button>
+            <button class="els-tr els-btn-icon" aria-label="Show transcript" aria-expanded="false" aria-keyshortcuts="Alt+Shift+T" data-tooltip="Show transcript"></button>
             <div class="els-settings-container els-ctrl-container">
               <button class="els-settings els-btn-icon" aria-label="Settings" aria-keyshortcuts="Alt+Shift+O" data-tooltip="Settings"></button>
               <div class="els-settings-panel" role="region" aria-label="Playback settings">
@@ -271,7 +261,7 @@ export default class ControlsManager {
     const trBtn = controls.querySelector(".els-tr");
 
     if (!this.media.querySelector('track[kind="captions"]')) {
-      disableToolbarButton(ccBtn, "Closed captions not available");
+      disableToolbarButton(ccBtn, "Closed captions not available", "cc");
     }
 
     const descTrack = this.media.querySelector('track[kind="descriptions"]');
@@ -286,7 +276,7 @@ export default class ControlsManager {
         if (ddToggle) ddToggle.classList.add("els-hidden");
       } else {
         // Video players: keep controls visible, but disable them when unavailable.
-        disableToolbarButton(adBtn, "Audio description not available");
+        disableToolbarButton(adBtn, "Audio description not available", "ad");
 
         const ddItem = controls.querySelector(".els-setting-item.dd");
         const ddToggle = controls.querySelector(".els-dd");
@@ -296,17 +286,14 @@ export default class ControlsManager {
     }
 
     if (!this.player.transcript) {
-      disableToolbarButton(trBtn, "Transcript not available");
+      disableToolbarButton(trBtn, "Transcript not available", "transcript");
     }
   }
 
   injectIcons() {
     const setIcon = (selector, icon) => {
       const el = this.controls.querySelector(selector);
-      if (el && Icons[icon]) {
-        el.innerHTML = normalizeSvgMarkup(Icons[icon]);
-        ensureSvgXmlns(el);
-      }
+      if (el) setButtonIcon(el, icon);
     };
 
     setIcon(".els-play", "play");
@@ -373,7 +360,7 @@ export default class ControlsManager {
         ccBtn.setAttribute("aria-pressed", String(on));
         ccBtn.setAttribute("aria-label", label);
         ccBtn.setAttribute("data-tooltip", label);
-        ccBtn.classList.toggle("active", on);
+        setToolbarToggleIcon(ccBtn, "cc", on);
       };
       syncCcButton();
       ccBtn.addEventListener("click", () => {
@@ -391,7 +378,7 @@ export default class ControlsManager {
         adBtn.setAttribute("aria-pressed", String(on));
         adBtn.setAttribute("aria-label", label);
         adBtn.setAttribute("data-tooltip", label);
-        adBtn.classList.toggle("active", on);
+        setToolbarToggleIcon(adBtn, "ad", on);
       };
       syncAdButton();
       adBtn.addEventListener("click", () => {
@@ -442,12 +429,7 @@ export default class ControlsManager {
 
     if (trBtn && this.player.transcript) {
       const syncTrButton = () => {
-        const on = this.player.transcript.isVisible();
-        const label = on ? "Hide transcript" : "Show transcript";
-        trBtn.setAttribute("aria-pressed", String(on));
-        trBtn.setAttribute("aria-label", label);
-        trBtn.setAttribute("data-tooltip", label);
-        trBtn.classList.toggle("active", on);
+        this.player.transcript.syncToolbarButton();
       };
       syncTrButton();
       trBtn.addEventListener("click", () => {
@@ -840,12 +822,16 @@ export default class ControlsManager {
       const shortcutsPanel = this.controls.querySelector(".els-shortcuts-panel");
       const shortcutsBackBtn = this.controls.querySelector(".els-shortcuts-back-btn");
 
+      const syncSettingsButton = (active) => {
+        settingsBtn.setAttribute("aria-expanded", String(active));
+        settingsPanel.setAttribute("aria-hidden", String(!active));
+        setToolbarToggleIcon(settingsBtn, "settings", active);
+      };
+
       const closeSettingsPanel = ({ restoreFocus = false } = {}) => {
         if (!settingsPanel?.classList.contains("active")) return;
         settingsPanel.classList.remove("active");
-        settingsBtn.classList.remove("active");
-        settingsBtn.setAttribute("aria-expanded", "false");
-        settingsPanel.setAttribute("aria-hidden", "true");
+        syncSettingsButton(false);
         resetSettingsToMainMenu();
         if (restoreFocus) settingsBtn.focus();
       };
@@ -880,13 +866,10 @@ export default class ControlsManager {
 
       settingsBtn.addEventListener("click", () => {
         const active = settingsPanel.classList.toggle("active");
-        settingsBtn.setAttribute("aria-expanded", String(active));
-        settingsPanel.setAttribute("aria-hidden", String(!active));
+        syncSettingsButton(active);
         if (active) {
-          settingsBtn.classList.add("active");
           focusFirstSettingsControl();
         } else {
-          settingsBtn.classList.remove("active");
           settingsBtn.focus();
         }
         if (!active) resetSettingsToMainMenu();

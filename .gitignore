@@ -1,4 +1,9 @@
-/els-media-player/public/svg-icons
+/els-media-player/public/svg-icons/*
+!/els-media-player/public/svg-icons/
+!/els-media-player/public/svg-icons/active/
+!/els-media-player/public/svg-icons/active/*.png
+!/els-media-player/public/svg-icons/disabled/
+!/els-media-player/public/svg-icons/disabled/*.png
 /els-media-player/public/media/*
 !/els-media-player/public/media/
 !/els-media-player/public/media/*.mp3

@@ -1,3 +1,6 @@
+import { ActiveIcons } from "./activeIcons.js";
+import { DisabledIcons } from "./disabledIcons.js";
+
 export const Icons = {
   play: `<svg class="els-icon" xmlns="http://www.w3.org/2000/svg" width="18.04" height="24" viewBox="-1.4 -0.2 20 24">
     <g id="Nor_Play">
@@ -228,3 +231,5 @@ export const Icons = {
       <path d="M9 3v12a3 3 0 1 0 2 2.83V8l8-2v9a3 3 0 1 0 2 2.83V3l-12 3z" fill="rgba(0,0,0,0.8)"/>
     </svg>`,
 };
+
+Object.assign(Icons, ActiveIcons, DisabledIcons);
