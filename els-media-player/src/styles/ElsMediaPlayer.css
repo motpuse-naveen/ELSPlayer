@@ -1038,7 +1038,9 @@ input.els-volume::-moz-range-track {
 .els-ad.els-btn-icon[data-tooltip]::after,
 .els-forward.els-btn-icon[data-tooltip]::after,
 .els-rewind.els-btn-icon[data-tooltip]::after{
-  width: 140px;
+  width: auto;
+  max-width: 280px;
+  min-width: 140px;
 }
 
 @media (prefers-reduced-motion: reduce) {

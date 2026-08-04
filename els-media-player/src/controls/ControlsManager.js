@@ -8,17 +8,24 @@ import {
 } from "../ui/iconUtils.js";
 
 /** Keep control visible but non-interactive when the feature is missing. */
-function disableToolbarButton(btn, unavailableLabel, pairName) {
+function disableToolbarButton(btn, ariaLabel, pairName, tooltip) {
   if (!btn) return;
   btn.disabled = true;
   btn.removeAttribute("aria-pressed");
   btn.removeAttribute("aria-expanded");
   btn.removeAttribute("aria-controls");
   btn.classList.remove("active");
-  btn.setAttribute("aria-label", unavailableLabel);
-  btn.setAttribute("data-tooltip", unavailableLabel);
+  btn.setAttribute("aria-label", ariaLabel);
+  btn.setAttribute("data-tooltip", tooltip ?? ariaLabel);
   setToolbarDisabledIcon(btn, pairName);
 }
+
+const TooltipMessages = {
+  adUnavailable:
+    "Audio description not available. Videos without speech must include a descriptions track that describes the video content.",
+  adRequiredNoCaptions:
+    "Turn on audio description. Required for videos without speech or closed captions.",
+};
 
 export default class ControlsManager {
   constructor(player) {
@@ -260,7 +267,9 @@ export default class ControlsManager {
     const adBtn = controls.querySelector(".els-ad");
     const trBtn = controls.querySelector(".els-tr");
 
-    if (!this.media.querySelector('track[kind="captions"]')) {
+    const captionsUnavailable = !this.media.querySelector('track[kind="captions"]');
+
+    if (captionsUnavailable) {
       disableToolbarButton(ccBtn, "Closed captions not available", "cc");
     }
 
@@ -276,12 +285,25 @@ export default class ControlsManager {
         if (ddToggle) ddToggle.classList.add("els-hidden");
       } else {
         // Video players: keep controls visible, but disable them when unavailable.
-        disableToolbarButton(adBtn, "Audio description not available", "ad");
+        const adUnavailableTooltip = captionsUnavailable
+          ? TooltipMessages.adUnavailable
+          : undefined;
+        disableToolbarButton(
+          adBtn,
+          "Audio description not available",
+          "ad",
+          adUnavailableTooltip
+        );
 
         const ddItem = controls.querySelector(".els-setting-item.dd");
         const ddToggle = controls.querySelector(".els-dd");
         if (ddItem) ddItem.classList.add("els-setting-unavailable");
-        disableToolbarButton(ddToggle, "Detail description not available");
+        disableToolbarButton(
+          ddToggle,
+          "Detail description not available",
+          undefined,
+          adUnavailableTooltip
+        );
       }
     }
 
@@ -370,14 +392,19 @@ export default class ControlsManager {
     }
 
     if (adBtn && this.player.audioDescription) {
+      const captionsUnavailable = !this.media.querySelector('track[kind="captions"]');
       const syncAdButton = () => {
         const on = this.player.audioDescription.isSpeechEnabled();
         const label = on
           ? "Turn off audio description"
           : "Turn on audio description";
+        const tooltip =
+          !on && captionsUnavailable
+            ? TooltipMessages.adRequiredNoCaptions
+            : label;
         adBtn.setAttribute("aria-pressed", String(on));
         adBtn.setAttribute("aria-label", label);
-        adBtn.setAttribute("data-tooltip", label);
+        adBtn.setAttribute("data-tooltip", tooltip);
         setToolbarToggleIcon(adBtn, "ad", on);
       };
       syncAdButton();
