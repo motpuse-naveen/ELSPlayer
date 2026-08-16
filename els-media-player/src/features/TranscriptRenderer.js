@@ -72,6 +72,8 @@ export default class TranscriptRenderer {
     bodyWrap.className = "els-trans-body-wrapper";
     const body = document.createElement("div");
     body.className = "els-panel-body";
+    body.setAttribute("tabindex", "-1");
+    body.setAttribute("aria-label", "Transcript");
   
     bodyWrap.appendChild(body);
     transcriptPanel.appendChild(header);
@@ -90,6 +92,7 @@ export default class TranscriptRenderer {
       this.visible = false;
       transcriptPanel.classList.remove("active");
       transcriptPanel.setAttribute("aria-hidden", "true");
+      this.syncScrollableTabIndex();
       this.player?.updatePanelsOpenState?.();
       this.syncToolbarButton({ focus: true });
     });
@@ -308,6 +311,11 @@ export default class TranscriptRenderer {
     this.generateTranscriptFromTracks();
   }
 
+  syncScrollableTabIndex() {
+    if (!this.transcriptBody) return;
+    this.transcriptBody.setAttribute("tabindex", this.visible ? "0" : "-1");
+  }
+
   toggle() {
     this.refreshTranscriptOnDemand();
     this.visible = !this.visible;
@@ -315,11 +323,13 @@ export default class TranscriptRenderer {
     if (this.visible) {
       this.transcriptPanel.classList.add("active");
       this.transcriptPanel.setAttribute("aria-hidden", "false");
+      this.syncScrollableTabIndex();
       this.syncToolbarButton();
       this.closeBtn?.focus();
     } else {
       this.transcriptPanel.classList.remove("active");
       this.transcriptPanel.setAttribute("aria-hidden", "true");
+      this.syncScrollableTabIndex();
       this.syncToolbarButton({ focus: true });
     }
     this.player?.updatePanelsOpenState?.();

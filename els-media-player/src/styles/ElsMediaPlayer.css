@@ -459,6 +459,11 @@
   padding: 10px 10px;
 }
 
+.els-transcript-panel .els-panel-body:focus-visible {
+  outline: 2px solid #F07C00;
+  outline-offset: 2px;
+}
+
 .els-description-panel .els-panel-body {
   background-color: #000000;
   min-height: 25px;
