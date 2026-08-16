@@ -109,12 +109,13 @@ export default class TranscriptRenderer {
 
     const on = this.visible;
     trBtn.removeAttribute("aria-pressed");
+    trBtn.setAttribute("aria-label", "Transcript");
     trBtn.setAttribute("aria-expanded", String(on));
     trBtn.setAttribute("aria-controls", this.getPanelId());
-
-    const label = on ? "Hide transcript" : "Show transcript";
-    trBtn.setAttribute("aria-label", label);
-    trBtn.setAttribute("data-tooltip", label);
+    trBtn.setAttribute(
+      "data-tooltip",
+      on ? "Hide transcript" : "Show transcript"
+    );
     setToolbarToggleIcon(trBtn, "transcript", on);
 
     if (focus) {

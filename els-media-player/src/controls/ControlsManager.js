@@ -117,7 +117,7 @@ export default class ControlsManager {
             </div>
             <button class="els-reset els-btn-icon" aria-label="Reset" aria-keyshortcuts="Alt+Shift+R" data-tooltip="Reset"></button>
             <div class="els-volume-container els-ctrl-container">
-              <button class="els-mute els-btn-icon" aria-label="Mute" aria-keyshortcuts="Alt+Shift+M" data-tooltip="Mute"></button>
+              <button class="els-mute els-btn-icon" aria-label="Mute" aria-pressed="false" aria-keyshortcuts="Alt+Shift+M" data-tooltip="Mute"></button>
               <div class="els-volume-tooltip-host" data-tooltip="Adjust volume">
               <input class="els-volume" type="range" 
                 min="0" max="1" step="0.1"
@@ -131,9 +131,9 @@ export default class ControlsManager {
             </div>
           </div>
           <div class="section-right">
-            <button class="els-cc els-btn-icon" aria-label="Turn on closed captions" aria-keyshortcuts="Alt+Shift+C" data-tooltip="Turn on closed captions"></button>
-            <button class="els-ad els-btn-icon" aria-label="Turn on audio description" aria-keyshortcuts="Alt+Shift+A" data-tooltip="Turn on audio description"></button>
-            <button class="els-tr els-btn-icon" aria-label="Show transcript" aria-expanded="false" aria-keyshortcuts="Alt+Shift+T" data-tooltip="Show transcript"></button>
+            <button class="els-cc els-btn-icon" aria-label="Closed captions" aria-pressed="false" aria-keyshortcuts="Alt+Shift+C" data-tooltip="Turn on closed captions"></button>
+            <button class="els-ad els-btn-icon" aria-label="Audio description" aria-pressed="false" aria-keyshortcuts="Alt+Shift+A" data-tooltip="Turn on audio description"></button>
+            <button class="els-tr els-btn-icon" aria-label="Transcript" aria-expanded="false" aria-keyshortcuts="Alt+Shift+T" data-tooltip="Show transcript"></button>
             <div class="els-settings-container els-ctrl-container">
               <button class="els-settings els-btn-icon" aria-label="Settings" aria-keyshortcuts="Alt+Shift+O" data-tooltip="Settings"></button>
               <div class="els-settings-panel" role="region" aria-label="Playback settings">
@@ -220,7 +220,7 @@ export default class ControlsManager {
             </div>
             ${
               isVideo
-                ? `<button class="els-fullscreen els-btn-icon" aria-label="Enter fullscreen" aria-keyshortcuts="Alt+Shift+F" data-tooltip="Fullscreen"></button>`
+                ? `<button class="els-fullscreen els-btn-icon" aria-label="Fullscreen" aria-pressed="false" aria-keyshortcuts="Alt+Shift+F" data-tooltip="Enter fullscreen"></button>`
                 : ""
             }
           </div>
@@ -270,7 +270,12 @@ export default class ControlsManager {
     const captionsUnavailable = !this.media.querySelector('track[kind="captions"]');
 
     if (captionsUnavailable) {
-      disableToolbarButton(ccBtn, "Closed captions not available", "cc");
+      disableToolbarButton(
+        ccBtn,
+        "Closed captions",
+        "cc",
+        "Closed captions not available"
+      );
     }
 
     const descTrack = this.media.querySelector('track[kind="descriptions"]');
@@ -290,9 +295,11 @@ export default class ControlsManager {
           : undefined;
         disableToolbarButton(
           adBtn,
-          "Audio description not available",
+          "Audio description",
           "ad",
-          adUnavailableTooltip
+          captionsUnavailable
+            ? TooltipMessages.adUnavailable
+            : "Audio description not available"
         );
 
         const ddItem = controls.querySelector(".els-setting-item.dd");
@@ -308,7 +315,12 @@ export default class ControlsManager {
     }
 
     if (!this.player.transcript) {
-      disableToolbarButton(trBtn, "Transcript not available", "transcript");
+      disableToolbarButton(
+        trBtn,
+        "Transcript",
+        "transcript",
+        "Transcript not available"
+      );
     }
   }
 
@@ -376,12 +388,12 @@ export default class ControlsManager {
     if (ccBtn && this.player.captions) {
       const syncCcButton = () => {
         const on = this.player.captions.isEnabled();
-        const label = on
-          ? "Turn off closed captions"
-          : "Turn on closed captions";
+        ccBtn.setAttribute("aria-label", "Closed captions");
         ccBtn.setAttribute("aria-pressed", String(on));
-        ccBtn.setAttribute("aria-label", label);
-        ccBtn.setAttribute("data-tooltip", label);
+        ccBtn.setAttribute(
+          "data-tooltip",
+          on ? "Turn off closed captions" : "Turn on closed captions"
+        );
         setToolbarToggleIcon(ccBtn, "cc", on);
       };
       syncCcButton();
@@ -395,15 +407,14 @@ export default class ControlsManager {
       const captionsUnavailable = !this.media.querySelector('track[kind="captions"]');
       const syncAdButton = () => {
         const on = this.player.audioDescription.isSpeechEnabled();
-        const label = on
-          ? "Turn off audio description"
-          : "Turn on audio description";
         const tooltip =
           !on && captionsUnavailable
             ? TooltipMessages.adRequiredNoCaptions
-            : label;
+            : on
+              ? "Turn off audio description"
+              : "Turn on audio description";
+        adBtn.setAttribute("aria-label", "Audio description");
         adBtn.setAttribute("aria-pressed", String(on));
-        adBtn.setAttribute("aria-label", label);
         adBtn.setAttribute("data-tooltip", tooltip);
         setToolbarToggleIcon(adBtn, "ad", on);
       };
@@ -632,19 +643,13 @@ export default class ControlsManager {
 
     const syncMuteButtonUI = () => {
       if (!muteBtn) return;
-      if (this.media.muted) {
-        muteBtn.innerHTML = normalizeSvgMarkup(Icons.unmute);
-        ensureSvgXmlns(muteBtn);
-        muteBtn.classList.add("unmute");
-        muteBtn.setAttribute("aria-label", "Unmute");
-        muteBtn.setAttribute("data-tooltip", "Unmute");
-      } else {
-        muteBtn.innerHTML = normalizeSvgMarkup(Icons.mute1);
-        ensureSvgXmlns(muteBtn);
-        muteBtn.classList.remove("unmute");
-        muteBtn.setAttribute("aria-label", "Mute");
-        muteBtn.setAttribute("data-tooltip", "Mute");
-      }
+      const muted = this.media.muted;
+      muteBtn.innerHTML = normalizeSvgMarkup(muted ? Icons.unmute : Icons.mute1);
+      ensureSvgXmlns(muteBtn);
+      muteBtn.classList.toggle("unmute", muted);
+      muteBtn.setAttribute("aria-label", "Mute");
+      muteBtn.setAttribute("aria-pressed", String(muted));
+      muteBtn.setAttribute("data-tooltip", muted ? "Unmute" : "Mute");
     };
 
     this.media.addEventListener("volumechange", () => {
@@ -1066,21 +1071,21 @@ export default class ControlsManager {
 
       document.addEventListener("fullscreenchange", () => {
         if (document.fullscreenElement === this.player.container) {
-          //fsBtn.textContent = "Exit FS";
           fsBtn.innerHTML = normalizeSvgMarkup(Icons.fullscreen_exit);
           ensureSvgXmlns(fsBtn);
           fsBtn.classList.add("fullscreen");
-          fsBtn.setAttribute("aria-label", "Exit fullscreen");
+          fsBtn.setAttribute("aria-label", "Fullscreen");
+          fsBtn.setAttribute("aria-pressed", "true");
           fsBtn.setAttribute("data-tooltip", "Exit fullscreen");
           this.player.container.classList.add("els-fullscreen");
           this.player.announce?.("Entered fullscreen");
         } else {
-          //fsBtn.textContent = "⛶";
           fsBtn.innerHTML = normalizeSvgMarkup(Icons.fullscreen);
           ensureSvgXmlns(fsBtn);
           fsBtn.classList.remove("fullscreen");
-          fsBtn.setAttribute("aria-label", "Enter fullscreen");
-          fsBtn.setAttribute("data-tooltip", "Fullscreen");
+          fsBtn.setAttribute("aria-label", "Fullscreen");
+          fsBtn.setAttribute("aria-pressed", "false");
+          fsBtn.setAttribute("data-tooltip", "Enter fullscreen");
           this.player.container.classList.remove("els-fullscreen");
           this.player.announce?.("Exited fullscreen");
         }
