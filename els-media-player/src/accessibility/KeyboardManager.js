@@ -203,6 +203,13 @@ export default class KeyboardManager {
   handleEscape(event) {
     let handled = false;
 
+    if (this.player.transcript?.isVisible?.()) {
+      this.player.transcript.close({ focusTrigger: true });
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
+
     // Close settings panel if open
     const settingsPanel =
       this.player.container.querySelector(".els-settings-panel.active");

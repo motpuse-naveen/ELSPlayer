@@ -87,16 +87,61 @@ export default class TranscriptRenderer {
     this.transcriptBody = body;
     this.closeBtn = closeBtn;
 
-    // Close button behavior — keep toolbar button state in sync and restore focus
     closeBtn.addEventListener("click", () => {
-      this.visible = false;
-      transcriptPanel.classList.remove("active");
-      transcriptPanel.setAttribute("aria-hidden", "true");
-      this.syncScrollableTabIndex();
-      this.player?.updatePanelsOpenState?.();
-      this.syncToolbarButton({ focus: true });
+      this.close({ focusTrigger: true });
     });
-  
+
+    transcriptPanel.addEventListener("keydown", (event) => {
+      this.handlePanelKeyDown(event);
+    });
+  }
+
+  getFocusableElements() {
+    return [this.closeBtn, this.transcriptBody].filter(Boolean);
+  }
+
+  handlePanelKeyDown(event) {
+    if (!this.visible) return;
+
+    if (event.key === "Escape") {
+      event.preventDefault();
+      event.stopPropagation();
+      this.close({ focusTrigger: true });
+      return;
+    }
+
+    if (event.key !== "Tab") return;
+
+    const focusables = this.getFocusableElements();
+    if (focusables.length === 0) return;
+
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    const active = document.activeElement;
+    const onLast = active === last || last.contains(active);
+    const onFirst = active === first;
+
+    if (event.shiftKey) {
+      if (onFirst || !this.transcriptPanel.contains(active)) {
+        event.preventDefault();
+        last.focus();
+      }
+    } else if (onLast) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
+  close({ focusTrigger = false } = {}) {
+    if (!this.visible && !this.transcriptPanel?.classList.contains("active")) {
+      return;
+    }
+    this.visible = false;
+    this.transcriptPanel?.classList.remove("active");
+    this.transcriptPanel?.setAttribute("aria-hidden", "true");
+    this.syncScrollableTabIndex();
+    this.player?.updatePanelsOpenState?.();
+    this.syncToolbarButton({ focus: focusTrigger });
   }
 
   getPanelId() {
@@ -327,10 +372,8 @@ export default class TranscriptRenderer {
       this.syncToolbarButton();
       this.closeBtn?.focus();
     } else {
-      this.transcriptPanel.classList.remove("active");
-      this.transcriptPanel.setAttribute("aria-hidden", "true");
-      this.syncScrollableTabIndex();
-      this.syncToolbarButton({ focus: true });
+      this.close({ focusTrigger: true });
+      return;
     }
     this.player?.updatePanelsOpenState?.();
   }
