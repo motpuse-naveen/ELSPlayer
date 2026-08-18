@@ -1,4 +1,4 @@
-import { setToolbarToggleIcon } from "../ui/iconUtils.js";
+import { isControlDisabled, setToolbarToggleIcon } from "../ui/iconUtils.js";
 
 export default class KeyboardManager {
   constructor(player) {
@@ -182,7 +182,11 @@ export default class KeyboardManager {
 
   activateControl(selector) {
     const control = this.player.container.querySelector(selector);
-    if (control && !control.disabled && !control.classList.contains("els-hidden")) {
+    if (
+      control &&
+      !isControlDisabled(control) &&
+      !control.classList.contains("els-hidden")
+    ) {
       control.click();
       return true;
     }

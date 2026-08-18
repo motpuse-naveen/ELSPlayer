@@ -237,7 +237,7 @@
 .els-controls .els-row{
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   width: 100%;
 }
 
@@ -510,6 +510,7 @@
   display: flex;
   align-items: flex-start;
   gap: 20px;
+  height: 28px;
 }
 
 .section-left .group1{

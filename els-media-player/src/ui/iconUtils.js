@@ -20,7 +20,14 @@ export function ensureSvgXmlns(root) {
   });
 }
 
-/** Apply one icon key from Icons to a button/element. */
+/** True when a control is native-disabled or marked aria-disabled. */
+export function isControlDisabled(element) {
+  return (
+    !element ||
+    element.disabled ||
+    element.getAttribute("aria-disabled") === "true"
+  );
+}
 export function setButtonIcon(element, iconKey) {
   if (!element || !Icons[iconKey]) return;
   element.innerHTML = normalizeSvgMarkup(Icons[iconKey]);
@@ -32,7 +39,7 @@ export function setButtonIcon(element, iconKey) {
  * Pair keys follow `<name>`, `<name>Active`, `<name>Disabled` in icons.js.
  */
 export function setToggleButtonIcon(element, normalKey, activeKey, isActive) {
-  if (!element || element.disabled) return;
+  if (isControlDisabled(element)) return;
   element.classList.toggle("active", !!isActive);
   setButtonIcon(element, isActive ? activeKey : normalKey);
 }
@@ -50,7 +57,7 @@ export const ToolbarIconPairs = {
 
 export function setToolbarToggleIcon(element, pairName, isActive) {
   const pair = ToolbarIconPairs[pairName];
-  if (!pair || element?.disabled) return;
+  if (!pair || isControlDisabled(element)) return;
   setToggleButtonIcon(element, pair.normal, pair.active, isActive);
 }
 

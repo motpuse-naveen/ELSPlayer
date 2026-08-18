@@ -1,6 +1,7 @@
 import { Icons } from "../ui/icons";
 import {
   ensureSvgXmlns,
+  isControlDisabled,
   normalizeSvgMarkup,
   setButtonIcon,
   setToolbarDisabledIcon,
@@ -8,24 +9,18 @@ import {
 } from "../ui/iconUtils.js";
 
 /** Keep control visible but non-interactive when the feature is missing. */
-function disableToolbarButton(btn, ariaLabel, pairName, tooltip) {
+function disableToolbarButton(btn, ariaLabel, pairName) {
   if (!btn) return;
   btn.disabled = true;
+  btn.removeAttribute("aria-disabled");
   btn.removeAttribute("aria-pressed");
   btn.removeAttribute("aria-expanded");
   btn.removeAttribute("aria-controls");
   btn.classList.remove("active");
   btn.setAttribute("aria-label", ariaLabel);
-  btn.setAttribute("data-tooltip", tooltip ?? ariaLabel);
+  btn.setAttribute("data-tooltip", ariaLabel);
   setToolbarDisabledIcon(btn, pairName);
 }
-
-const TooltipMessages = {
-  adUnavailable:
-    "Audio description not available. Videos without speech must include a descriptions track that describes the video content.",
-  adRequiredNoCaptions:
-    "Turn on audio description. Required for videos without speech or closed captions.",
-};
 
 export default class ControlsManager {
   constructor(player) {
@@ -131,9 +126,9 @@ export default class ControlsManager {
             </div>
           </div>
           <div class="section-right">
-            <button class="els-cc els-btn-icon" aria-label="Closed captions" aria-pressed="false" aria-keyshortcuts="Alt+Shift+C" data-tooltip="Turn on closed captions"></button>
-            <button class="els-ad els-btn-icon" aria-label="Audio description" aria-pressed="false" aria-keyshortcuts="Alt+Shift+A" data-tooltip="Turn on audio description"></button>
-            <button class="els-tr els-btn-icon" aria-label="Transcript" aria-expanded="false" aria-keyshortcuts="Alt+Shift+T" data-tooltip="Show transcript"></button>
+            <button class="els-cc els-btn-icon" aria-label="Closed captions" aria-pressed="false" aria-keyshortcuts="Alt+Shift+C" data-tooltip="Closed captions"></button>
+            <button class="els-ad els-btn-icon" aria-label="Audio description" aria-pressed="false" aria-keyshortcuts="Alt+Shift+A" data-tooltip="Audio description"></button>
+            <button class="els-tr els-btn-icon" aria-label="Transcript" aria-expanded="false" aria-keyshortcuts="Alt+Shift+T" data-tooltip="Transcript"></button>
             <div class="els-settings-container els-ctrl-container">
               <button class="els-settings els-btn-icon" aria-label="Settings" aria-keyshortcuts="Alt+Shift+O" data-tooltip="Settings"></button>
               <div class="els-settings-panel" role="region" aria-label="Playback settings">
@@ -220,7 +215,7 @@ export default class ControlsManager {
             </div>
             ${
               isVideo
-                ? `<button class="els-fullscreen els-btn-icon" aria-label="Fullscreen" aria-pressed="false" aria-keyshortcuts="Alt+Shift+F" data-tooltip="Enter fullscreen"></button>`
+                ? `<button class="els-fullscreen els-btn-icon" aria-label="Fullscreen" aria-pressed="false" aria-keyshortcuts="Alt+Shift+F" data-tooltip="Fullscreen"></button>`
                 : ""
             }
           </div>
@@ -270,12 +265,7 @@ export default class ControlsManager {
     const captionsUnavailable = !this.media.querySelector('track[kind="captions"]');
 
     if (captionsUnavailable) {
-      disableToolbarButton(
-        ccBtn,
-        "Closed captions",
-        "cc",
-        "Closed captions not available"
-      );
+      disableToolbarButton(ccBtn, "Closed captions", "cc");
     }
 
     const descTrack = this.media.querySelector('track[kind="descriptions"]');
@@ -290,37 +280,17 @@ export default class ControlsManager {
         if (ddToggle) ddToggle.classList.add("els-hidden");
       } else {
         // Video players: keep controls visible, but disable them when unavailable.
-        const adUnavailableTooltip = captionsUnavailable
-          ? TooltipMessages.adUnavailable
-          : undefined;
-        disableToolbarButton(
-          adBtn,
-          "Audio description",
-          "ad",
-          captionsUnavailable
-            ? TooltipMessages.adUnavailable
-            : "Audio description not available"
-        );
+        disableToolbarButton(adBtn, "Audio description", "ad");
 
         const ddItem = controls.querySelector(".els-setting-item.dd");
         const ddToggle = controls.querySelector(".els-dd");
         if (ddItem) ddItem.classList.add("els-setting-unavailable");
-        disableToolbarButton(
-          ddToggle,
-          "Detail description not available",
-          undefined,
-          adUnavailableTooltip
-        );
+        disableToolbarButton(ddToggle, "Detail description");
       }
     }
 
     if (!this.player.transcript) {
-      disableToolbarButton(
-        trBtn,
-        "Transcript",
-        "transcript",
-        "Transcript not available"
-      );
+      disableToolbarButton(trBtn, "Transcript", "transcript");
     }
   }
 
@@ -390,10 +360,7 @@ export default class ControlsManager {
         const on = this.player.captions.isEnabled();
         ccBtn.setAttribute("aria-label", "Closed captions");
         ccBtn.setAttribute("aria-pressed", String(on));
-        ccBtn.setAttribute(
-          "data-tooltip",
-          on ? "Turn off closed captions" : "Turn on closed captions"
-        );
+        ccBtn.setAttribute("data-tooltip", "Closed captions");
         setToolbarToggleIcon(ccBtn, "cc", on);
       };
       syncCcButton();
@@ -404,18 +371,11 @@ export default class ControlsManager {
     }
 
     if (adBtn && this.player.audioDescription) {
-      const captionsUnavailable = !this.media.querySelector('track[kind="captions"]');
       const syncAdButton = () => {
         const on = this.player.audioDescription.isSpeechEnabled();
-        const tooltip =
-          !on && captionsUnavailable
-            ? TooltipMessages.adRequiredNoCaptions
-            : on
-              ? "Turn off audio description"
-              : "Turn on audio description";
         adBtn.setAttribute("aria-label", "Audio description");
         adBtn.setAttribute("aria-pressed", String(on));
-        adBtn.setAttribute("data-tooltip", tooltip);
+        adBtn.setAttribute("data-tooltip", "Audio description");
         setToolbarToggleIcon(adBtn, "ad", on);
       };
       syncAdButton();
@@ -649,7 +609,7 @@ export default class ControlsManager {
       muteBtn.classList.toggle("unmute", muted);
       muteBtn.setAttribute("aria-label", "Mute");
       muteBtn.setAttribute("aria-pressed", String(muted));
-      muteBtn.setAttribute("data-tooltip", muted ? "Unmute" : "Mute");
+      muteBtn.setAttribute("data-tooltip", "Mute");
     };
 
     this.media.addEventListener("volumechange", () => {
@@ -889,7 +849,7 @@ export default class ControlsManager {
         ].filter(Boolean);
         const firstVisible = candidates.find(
           (el) =>
-            !el.disabled &&
+            !isControlDisabled(el) &&
             !el.classList.contains("els-hidden") &&
             !el.closest(".els-hidden")
         );
@@ -1085,7 +1045,7 @@ export default class ControlsManager {
           fsBtn.classList.remove("fullscreen");
           fsBtn.setAttribute("aria-label", "Fullscreen");
           fsBtn.setAttribute("aria-pressed", "false");
-          fsBtn.setAttribute("data-tooltip", "Enter fullscreen");
+          fsBtn.setAttribute("data-tooltip", "Fullscreen");
           this.player.container.classList.remove("els-fullscreen");
           this.player.announce?.("Exited fullscreen");
         }

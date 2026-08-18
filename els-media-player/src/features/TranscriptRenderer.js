@@ -1,5 +1,5 @@
 import { Icons } from "../ui/icons";
-import { setToolbarToggleIcon } from "../ui/iconUtils.js";
+import { isControlDisabled, setToolbarToggleIcon } from "../ui/iconUtils.js";
 import {
   normalizeTranscriptTrackMode,
   TRANSCRIPT_TRACK_BOTH,
@@ -153,17 +153,14 @@ export default class TranscriptRenderer {
 
   syncToolbarButton({ focus = false } = {}) {
     const trBtn = this.player?.container?.querySelector(".els-controls .els-tr");
-    if (!trBtn || trBtn.disabled) return;
+    if (isControlDisabled(trBtn)) return;
 
     const on = this.visible;
     trBtn.removeAttribute("aria-pressed");
     trBtn.setAttribute("aria-label", "Transcript");
     trBtn.setAttribute("aria-expanded", String(on));
     trBtn.setAttribute("aria-controls", this.getPanelId());
-    trBtn.setAttribute(
-      "data-tooltip",
-      on ? "Hide transcript" : "Show transcript"
-    );
+    trBtn.setAttribute("data-tooltip", "Transcript");
     setToolbarToggleIcon(trBtn, "transcript", on);
 
     if (focus) {
