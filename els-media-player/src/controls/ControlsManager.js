@@ -1036,7 +1036,7 @@ export default class ControlsManager {
           fsBtn.classList.add("fullscreen");
           fsBtn.setAttribute("aria-label", "Fullscreen");
           fsBtn.setAttribute("aria-pressed", "true");
-          fsBtn.setAttribute("data-tooltip", "Exit fullscreen");
+          fsBtn.setAttribute("data-tooltip", "Fullscreen");
           this.player.container.classList.add("els-fullscreen");
           this.player.announce?.("Entered fullscreen");
         } else {

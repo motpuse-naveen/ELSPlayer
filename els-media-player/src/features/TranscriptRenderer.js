@@ -367,12 +367,29 @@ export default class TranscriptRenderer {
       this.transcriptPanel.setAttribute("aria-hidden", "false");
       this.syncScrollableTabIndex();
       this.syncToolbarButton();
-      this.closeBtn?.focus();
+      // Show the panel column before focusing Close. In fullscreen the
+      // transcript lives in .els-layout-panels, which is display:none until
+      // els-panels-open is applied — focus would otherwise stay on Transcript.
+      this.player?.updatePanelsOpenState?.();
+      this.focusCloseButton();
     } else {
       this.close({ focusTrigger: true });
       return;
     }
-    this.player?.updatePanelsOpenState?.();
+  }
+
+  focusCloseButton() {
+    const btn = this.closeBtn;
+    if (!btn) return;
+    const tryFocus = () => {
+      if (!this.visible) return;
+      btn.focus();
+    };
+    tryFocus();
+    if (document.activeElement === btn) return;
+    requestAnimationFrame(() => {
+      requestAnimationFrame(tryFocus);
+    });
   }
 
   isVisible() {
